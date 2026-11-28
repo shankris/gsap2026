@@ -1,30 +1,51 @@
 /* src/demos/dropdown-02/Demo.jsx */
 "use client";
 
-import { useRef, useState } from "react";
-import styles from "./Demo.module.css";
+import { useState } from "react";
+import { ArrowLeft, ChevronDown, ChevronRight, Code, FileText, Folder, Globe, HardDrive, Headphones, Image as ImageIcon, Keyboard, Laptop, LogOut, Mouse, Rocket, Server, Smartphone, UserCircle } from "lucide-react";
 
-const menuItems = [
-  {
-    name: "build",
-    subItems: ["description", "folder", "article"],
-  },
-  {
-    name: "devices",
-    subItems: ["storage", "mouse", "keyboard", "headphones"],
-  },
-  {
-    name: "logout",
-  },
-];
+import styles from "./Demo.module.css";
+import menuItems from "./data.json";
+
+const PANEL_WIDTH = 230;
+const ITEM_HEIGHT = 56;
+
+const iconMap = {
+  account_circle: UserCircle,
+  expand_more: ChevronDown,
+  chevron_right: ChevronRight,
+  arrow_back: ArrowLeft,
+  build: Code,
+  code: Code,
+  description: FileText,
+  folder: Folder,
+  image: ImageIcon,
+  globe: Globe,
+  server: Server,
+  rocket: Rocket,
+  smartphone: Smartphone,
+  storage: HardDrive,
+  mouse: Mouse,
+  keyboard: Keyboard,
+  headphones: Headphones,
+  laptop: Laptop,
+  logout: LogOut,
+};
 
 function Icon({ icon, className = "" }) {
+  const LucideIcon = iconMap[icon];
+
   return (
     <span
-      className={`${styles.icon} ${className}`}
+      className={`${styles.iconSlot} ${className}`}
       aria-hidden='true'
     >
-      {icon}
+      {LucideIcon && (
+        <LucideIcon
+          size={20}
+          strokeWidth={1.8}
+        />
+      )}
     </span>
   );
 }
@@ -36,7 +57,8 @@ function MenuButton({ name, icon, hasSubItems = false, onClick }) {
       className={styles.menuButton}
       onClick={onClick}
     >
-      <Icon icon={icon || name} />
+      <Icon icon={icon} />
+
       <span>{name}</span>
 
       {hasSubItems && (
@@ -49,65 +71,30 @@ function MenuButton({ name, icon, hasSubItems = false, onClick }) {
   );
 }
 
-function MenuItem({ item, index, activeSubMenu, onSubMenuClick }) {
-  const subMenuRef = useRef(null);
-  const isActive = activeSubMenu === index;
-  const hasSubItems = Boolean(item.subItems?.length);
-
-  return (
-    <>
-      <MenuButton
-        name={item.name}
-        hasSubItems={hasSubItems}
-        onClick={hasSubItems ? () => onSubMenuClick(index, subMenuRef.current) : undefined}
-      />
-
-      {hasSubItems && (
-        <div
-          ref={subMenuRef}
-          className={`${styles.subMenu} ${isActive ? styles.subMenuOpen : ""}`}
-        >
-          <MenuButton
-            name={item.name}
-            icon='arrow_back'
-            onClick={() => onSubMenuClick(-1)}
-          />
-
-          {item.subItems.map((subItem) => (
-            <MenuButton
-              key={subItem}
-              name={subItem}
-            />
-          ))}
-        </div>
-      )}
-    </>
-  );
-}
-
 export default function Demo({ userName = "Kim Wilson", items = menuItems }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeSubMenu, setActiveSubMenu] = useState(-1);
-  const [menuHeight, setMenuHeight] = useState(168);
+  const [menuPath, setMenuPath] = useState([]);
 
-  const handleSubMenuClick = (index, subMenuElement) => {
-    if (index === -1) {
-      setActiveSubMenu(-1);
-      setMenuHeight(168);
-      return;
+  const levels = [items, ...menuPath.map((item) => item.subItems)];
+
+  const currentLevel = levels.length - 1;
+  const currentItems = levels[currentLevel];
+
+  const menuHeight = (currentItems.length + (currentLevel > 0 ? 1 : 0)) * ITEM_HEIGHT;
+
+  const openSubMenu = (item) => {
+    if (item.subItems?.length) {
+      setMenuPath((currentPath) => [...currentPath, item]);
     }
+  };
 
-    setActiveSubMenu(index);
-
-    if (subMenuElement) {
-      setMenuHeight(subMenuElement.scrollHeight);
-    }
+  const goBack = () => {
+    setMenuPath((currentPath) => currentPath.slice(0, -1));
   };
 
   const closeMenu = () => {
     setIsOpen(false);
-    setActiveSubMenu(-1);
-    setMenuHeight(168);
+    setMenuPath([]);
   };
 
   return (
@@ -126,7 +113,9 @@ export default function Demo({ userName = "Kim Wilson", items = menuItems }) {
           }}
         >
           <Icon icon='account_circle' />
+
           <span>{userName}</span>
+
           <Icon
             icon='expand_more'
             className={styles.chevron}
@@ -137,18 +126,37 @@ export default function Demo({ userName = "Kim Wilson", items = menuItems }) {
           className={styles.menu}
           style={{ height: `${menuHeight}px` }}
         >
-          <div className={`${styles.menuInner} ${activeSubMenu > -1 ? styles.menuInnerOpen : ""}`}>
-            <div className={styles.mainMenu}>
-              {items.map((item, index) => (
-                <MenuItem
-                  key={item.name}
-                  item={item}
-                  index={index}
-                  activeSubMenu={activeSubMenu}
-                  onSubMenuClick={handleSubMenuClick}
-                />
-              ))}
-            </div>
+          <div
+            className={styles.menuInner}
+            style={{
+              width: `${levels.length * PANEL_WIDTH}px`,
+              transform: `translateX(-${currentLevel * PANEL_WIDTH}px)`,
+            }}
+          >
+            {levels.map((levelItems, levelIndex) => (
+              <div
+                key={levelIndex}
+                className={styles.menuPanel}
+              >
+                {levelIndex > 0 && (
+                  <MenuButton
+                    name={menuPath[levelIndex - 1].name}
+                    icon='arrow_back'
+                    onClick={goBack}
+                  />
+                )}
+
+                {levelItems.map((item) => (
+                  <MenuButton
+                    key={item.name}
+                    name={item.name}
+                    icon={item.icon}
+                    hasSubItems={Boolean(item.subItems?.length)}
+                    onClick={() => openSubMenu(item)}
+                  />
+                ))}
+              </div>
+            ))}
           </div>
         </div>
       </div>

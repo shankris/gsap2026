@@ -1,0 +1,94 @@
+[
+  {
+    "name": "build",
+    "icon": "build",
+    "subItems": [
+      {
+        "name": "description",
+        "icon": "description"
+      },
+      {
+        "name": "folder",
+        "icon": "folder",
+        "subItems": [
+          {
+            "name": "documents",
+            "icon": "description"
+          },
+          {
+            "name": "images",
+            "icon": "image"
+          },
+          {
+            "name": "projects",
+            "icon": "folder",
+            "subItems": [
+              {
+                "name": "website",
+                "icon": "globe",
+                "subItems": [
+                  {
+                    "name": "frontend",
+                    "icon": "code"
+                  },
+                  {
+                    "name": "backend",
+                    "icon": "server"
+                  },
+                  {
+                    "name": "deployment",
+                    "icon": "rocket"
+                  }
+                ]
+              },
+              {
+                "name": "mobile app",
+                "icon": "smartphone",
+                "subItems": [
+                  {
+                    "name": "ios",
+                    "icon": "smartphone"
+                  },
+                  {
+                    "name": "android",
+                    "icon": "smartphone"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "article",
+        "icon": "description"
+      }
+    ]
+  },
+  {
+    "name": "devices",
+    "icon": "laptop",
+    "subItems": [
+      {
+        "name": "storage",
+        "icon": "storage"
+      },
+      {
+        "name": "mouse",
+        "icon": "mouse"
+      },
+      {
+        "name": "keyboard",
+        "icon": "keyboard"
+      },
+      {
+        "name": "headphones",
+        "icon": "headphones"
+      }
+    ]
+  },
+  {
+    "name": "logout",
+    "icon": "logout"
+  }
+]

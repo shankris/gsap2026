@@ -1,5 +1,4 @@
 /* src/demos/dropdown-02/Demo.module.css */
-@import url("https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined");
 
 .page {
   display: grid;
@@ -42,18 +41,17 @@
   background: #6f3dcd !important;
 }
 
-.icon {
-  flex: 0 0 auto;
-  font-family: "Material Symbols Outlined";
-  font-size: 24px;
-  font-weight: normal;
-  font-style: normal;
-  line-height: 1;
-  letter-spacing: normal;
-  text-transform: none;
-  white-space: nowrap;
-  direction: ltr;
-  -webkit-font-smoothing: antialiased;
+.iconSlot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+}
+
+.iconSlot svg {
+  display: block;
 }
 
 .chevron {
@@ -91,24 +89,14 @@
 }
 
 .menuInner {
-  position: relative;
   display: flex;
-  width: 460px;
-  transition: translate 0.4s ease;
+  align-items: flex-start;
+  transition: transform 0.4s ease;
 }
 
-.menuInnerOpen {
-  translate: -230px 0;
-}
-
-.mainMenu,
-.subMenu {
+.menuPanel {
   flex: 0 0 230px;
   width: 230px;
-}
-
-.mainMenu {
-  position: relative;
 }
 
 .menu .menuButton {
@@ -120,22 +108,6 @@
 .menu .menuButton:hover {
   color: #f9f9f9;
   background: #393646;
-}
-
-.subMenu {
-  position: absolute;
-  top: 0;
-  left: 230px;
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.3s ease,
-    visibility 0.3s ease;
-}
-
-.subMenuOpen {
-  opacity: 1;
-  visibility: visible;
 }
 
 @media (max-width: 480px) {

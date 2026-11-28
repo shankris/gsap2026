@@ -90,6 +90,7 @@ import Slider01 from "./slider-01/Demo";
 import SliderNocturne from "./slider-nocturne/Demo";
 import SplitScreen01 from "./split-screen-01/Demo";
 import Sort01 from "./sort-01/Demo";
+import Tab01 from "./tab-01/Demo";
 import Table01 from "./table-01/Demo";
 import Text01Scramble from "./text-01-scramble/Demo";
 import Users01 from "./users-01/Demo";
@@ -182,6 +183,7 @@ const demos = {
   "slider-01": Slider01,
   "slider-nocturne": SliderNocturne,
   "split-screen-01": SplitScreen01,
+  "tab-01": Tab01,
   "table-01": Table01,
   "welcome-loader": WelcomeLoader,
   "widget-01": Widget01,

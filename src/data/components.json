@@ -1183,5 +1183,18 @@
     "date": "2026-11-28",
     "golive": false,
     "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-100",
+    "slug": "tab-01",
+    "name": "Vertical Tabs",
+    "description": "A vertical tab menu with active states and smoothly sliding content panels.",
+    "tech": "CSS",
+    "star": 1,
+    "category": "Tabs",
+    "status": "ready",
+    "date": "2026-11-28",
+    "golive": false,
+    "ribbon": "WIP"
   }
 ]
