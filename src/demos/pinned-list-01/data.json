@@ -1,0 +1,22 @@
+[
+  { "id": "inbox", "name": "Inbox", "pinned": true },
+  { "id": "projects", "name": "Projects", "pinned": true },
+  { "id": "design", "name": "Design", "pinned": true },
+  { "id": "development", "name": "Development", "pinned": true },
+  { "id": "documents", "name": "Documents", "pinned": false },
+  { "id": "research", "name": "Research", "pinned": false },
+  { "id": "inspiration", "name": "Inspiration", "pinned": true },
+  { "id": "bookmarks", "name": "Bookmarks", "pinned": false },
+  { "id": "photography", "name": "Photography", "pinned": false },
+  { "id": "marketing", "name": "Marketing", "pinned": false },
+  { "id": "archive", "name": "Archive", "pinned": false },
+  { "id": "finance", "name": "Finance", "pinned": false },
+  { "id": "personal", "name": "Personal", "pinned": true },
+  { "id": "learning", "name": "Learning", "pinned": false },
+  { "id": "travel", "name": "Travel", "pinned": false },
+  { "id": "resources", "name": "Resources", "pinned": false },
+  { "id": "drafts", "name": "Drafts", "pinned": false },
+  { "id": "meetings", "name": "Meetings", "pinned": false },
+  { "id": "favorites", "name": "Favorites", "pinned": true },
+  { "id": "trash", "name": "Trash", "pinned": false }
+]

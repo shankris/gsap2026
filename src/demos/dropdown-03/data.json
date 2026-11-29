@@ -1,0 +1,42 @@
+[
+  {
+    "label": "Apple",
+    "value": "apple"
+  },
+  {
+    "label": "Banana",
+    "value": "banana"
+  },
+  {
+    "label": "Blueberry",
+    "value": "blueberry"
+  },
+  {
+    "label": "Grapes",
+    "value": "grapes"
+  },
+  {
+    "label": "Pineapple",
+    "value": "pineapple"
+  },
+  {
+    "label": "Strawberry",
+    "value": "strawberry"
+  },
+  {
+    "label": "Watermelon",
+    "value": "watermelon"
+  },
+  {
+    "label": "Mango",
+    "value": "mango"
+  },
+  {
+    "label": "Orange",
+    "value": "orange"
+  },
+  {
+    "label": "Peach",
+    "value": "peach"
+  }
+]

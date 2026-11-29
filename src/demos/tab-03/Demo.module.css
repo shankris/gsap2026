@@ -1,0 +1,321 @@
+/* src/demos/tab-03/Demo.module.css */
+
+.demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 32px 16px;
+  box-sizing: border-box;
+  background: #f5f5f2;
+  color: #242424;
+}
+
+.stage {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  height: 480px;
+}
+
+.playground {
+  width: 100%;
+  max-width: 720px;
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.controlGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.controlLabel {
+  color: #888;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.segmentedControl {
+  display: inline-flex;
+  padding: 3px;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  background: #f1f1f1;
+  gap: 2px;
+}
+
+.segmentedControl button {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #777;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition:
+    color 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.segmentedControl button.selected {
+  background: #fff;
+  color: #222;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+}
+
+/* Tabs layout */
+
+.tabs {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 10px;
+}
+
+.tabs.vertical {
+  flex-direction: row;
+  align-items: stretch;
+}
+
+/* Tabs list */
+
+.tabsList {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 36px;
+  padding: 3px;
+  gap: 2px;
+  box-sizing: border-box;
+}
+
+.defaultVariant {
+  border-radius: 9px;
+  background: #eeeeef;
+}
+
+.lineVariant {
+  gap: 4px;
+  border-bottom: 1px solid #e6e6e6;
+  border-radius: 0;
+  background: transparent;
+}
+
+.vertical .tabsList {
+  flex-direction: column;
+  align-items: stretch;
+  width: 130px;
+  min-width: 130px;
+  height: fit-content;
+}
+
+.tabTrigger {
+  position: relative;
+  display: inline-flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  height: 30px;
+  padding: 4px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background: transparent;
+  color: #777;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  gap: 7px;
+  transition:
+    color 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.tabTrigger:hover {
+  color: #222;
+}
+
+.tabTrigger.active {
+  background: #fff;
+  color: #222;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 9%);
+}
+
+.lineVariant .tabTrigger {
+  height: 34px;
+  margin-bottom: -4px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.lineVariant .tabTrigger.active {
+  color: #222;
+}
+
+.lineVariant .tabTrigger:hover {
+  background: transparent;
+}
+
+.vertical .tabTrigger {
+  justify-content: flex-start;
+  width: 100%;
+}
+
+.lineVariant.vertical .tabTrigger {
+  margin-bottom: 0;
+  margin-right: -4px;
+}
+
+.indicator {
+  position: absolute;
+  right: 0;
+  bottom: -4px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: #242424;
+}
+
+.vertical .indicator {
+  top: 0;
+  right: -4px;
+  bottom: 0;
+  left: auto;
+  width: 2px;
+  height: auto;
+}
+
+/* Content panel */
+
+.panel {
+  flex: 1;
+  min-width: 0;
+}
+
+.panelContent {
+  overflow: hidden;
+  border: 1px solid #e7e7e7;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.cardHeader {
+  padding: 18px 18px 14px;
+}
+
+.cardHeader h3 {
+  margin: 0 0 6px;
+  color: #222;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cardHeader p {
+  max-width: 440px;
+  margin: 0;
+  color: #858585;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.cardContent {
+  padding: 13px 18px 17px;
+  border-top: 1px solid #eeeeee;
+  color: #777;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.metrics {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 18px 14px;
+  gap: 0;
+}
+
+.metricRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 31px;
+  border-top: 1px solid #f0f0f0;
+  color: #858585;
+  font-size: 12px;
+}
+
+.metricRow strong {
+  color: #333;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Vertical layout */
+
+.vertical .panel {
+  flex: 1;
+}
+
+@media (max-width: 540px) {
+  .toolbar {
+    flex-direction: column;
+  }
+
+  .tabsList {
+    width: 100%;
+  }
+
+  .tabTrigger {
+    padding: 0 7px;
+    font-size: 11px;
+    gap: 5px;
+  }
+
+  .tabTrigger svg {
+    width: 13px;
+    height: 13px;
+  }
+
+  .tabs.vertical {
+    flex-direction: column;
+  }
+
+  .vertical .tabsList {
+    flex-direction: row;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .vertical .tabTrigger {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .tabTrigger,
+  .segmentedControl button {
+    transition: none;
+  }
+}
+
+.panelInner {
+  min-height: 160px;
+}

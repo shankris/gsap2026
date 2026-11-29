@@ -45,6 +45,7 @@ import Doc01 from "./doc-01/Demo";
 import Drawer01 from "./drawer-01/Demo";
 import Dropdown01 from "./dropdown-01/Demo";
 import Dropdown02 from "./dropdown-02/Demo";
+import Dropdown03 from "./dropdown-03/Demo";
 import ElectricBorder from "./electric-border/Demo";
 import Filter01 from "./filter-01/Demo";
 import FlipAccordion01 from "./flip-accordion-01/Demo";
@@ -63,6 +64,7 @@ import Landing02 from "./landing-02/Demo";
 import Landing03 from "./landing-03/Demo";
 import Landing04 from "./landing-04/Demo";
 import MacosDock01 from "./macos-dock-01/Demo";
+import Mcq01 from "./mcq-01/Demo";
 import Menu01 from "./menu-01/Demo";
 import Menu02 from "./menu-02/Demo";
 import Menu03 from "./menu-03/Demo";
@@ -83,6 +85,8 @@ import NumberRoll02 from "./number-roll-02/Demo";
 import NumberRoll03 from "./number-roll-03/Demo";
 import NumberRoll04 from "./number-roll-04/Demo";
 import PaperCraft from "./paper-craft/Demo";
+import PinnedList01 from "./pinned-list-01/Demo";
+import Popover01 from "./popover-01/Demo";
 import Preloader01 from "./preloader-01/Demo";
 import Preloader02 from "./preloader-02/Demo";
 import Ripple01 from "./ripple-01/Demo";
@@ -98,12 +102,15 @@ import Sort01 from "./sort-01/Demo";
 import Stepper01 from "./stepper-01/Demo";
 import Tab01 from "./tab-01/Demo";
 import Tab02 from "./tab-02/Demo";
+import Tab03 from "./tab-03/Demo";
 import Table01 from "./table-01/Demo";
 import Telephone01 from "./telephone-01/Demo";
 import Text01Scramble from "./text-01-scramble/Demo";
+import Toast01 from "./toast-01/Demo";
 import Users01 from "./users-01/Demo";
 import Users02Mac from "./users-02-mac/Demo";
 import Users03 from "./users-03/Demo";
+import Users04 from "./users-04/Demo";
 import WelcomeLoader from "./welcome-loader/Demo";
 import Widget01 from "./widget-01/Demo";
 import Widget02 from "./widget-02/Demo";
@@ -150,6 +157,7 @@ const demos = {
   "datepicker-01": Datepicker01,
   "dropdown-01": Dropdown01,
   "dropdown-02": Dropdown02,
+  "dropdown-03": Dropdown03,
   "electric-border": ElectricBorder,
   "filter-01": Filter01,
   "flip-accordion-01": FlipAccordion01,
@@ -168,6 +176,7 @@ const demos = {
   "landing-03": Landing03,
   "landing-04": Landing04,
   "macos-dock-01": MacosDock01,
+  "mcq-01": Mcq01,
   "menu-01": Menu01,
   "menu-02": Menu02,
   "menu-03": Menu03,
@@ -185,6 +194,7 @@ const demos = {
   "number-roll-03": NumberRoll03,
   "number-roll-04": NumberRoll04,
   "paper-craft": PaperCraft,
+  "popover-01": Popover01,
   "preloader-01": Preloader01,
   "preloader-02": Preloader02,
   "scroll-01": Scroll01,
@@ -197,7 +207,10 @@ const demos = {
   "slider-nocturne": SliderNocturne,
   "split-screen-01": SplitScreen01,
   "tab-01": Tab01,
+  "tab-02": Tab02,
+  "tab-03": Tab03,
   "table-01": Table01,
+  "toast-01": Toast01,
   "welcome-loader": WelcomeLoader,
   "widget-01": Widget01,
   "mis-02-progress": Mis02Progress,
@@ -212,11 +225,12 @@ const demos = {
   "users-01": Users01,
   "users-02-mac": Users02Mac,
   "users-03": Users03,
+  "users-04": Users04,
   "cards-06": Cards06,
   "doc-01": Doc01,
-  "tab-02": Tab02,
   "stepper-01": Stepper01,
   "telephone-01": Telephone01,
+  "pinned-list-01": PinnedList01,
 };
 
 export default demos;

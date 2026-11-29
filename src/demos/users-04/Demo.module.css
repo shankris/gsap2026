@@ -1,0 +1,144 @@
+/* src/demos/users-04/Demo.module.css */
+
+.demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 48px 16px;
+  box-sizing: border-box;
+  overflow: visible;
+}
+
+.avatarGroup {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 12px;
+  overflow: visible;
+}
+
+.avatarWrapper {
+  position: relative;
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  margin-left: -12px;
+  border-radius: 50%;
+  cursor: pointer;
+  outline: none;
+}
+
+.avatarWrapper:first-child {
+  margin-left: 0;
+}
+
+.avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-sizing: border-box;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+  user-select: none;
+  outline: none;
+  transition: box-shadow 180ms ease;
+}
+
+.avatar:focus-visible {
+  box-shadow: 0 0 0 3px #777;
+}
+
+/* Avatar colors */
+
+.rose .avatar {
+  background: #f43f5e;
+}
+
+.amber .avatar {
+  background: #f59e0b;
+}
+
+.emerald .avatar {
+  background: #10b981;
+}
+
+.sky .avatar {
+  background: #0ea5e9;
+}
+
+.violet .avatar {
+  background: #8b5cf6;
+}
+
+.fuchsia .avatar {
+  background: #d946ef;
+}
+
+/* Shared tooltip */
+
+.tooltip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 12px);
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px 12px;
+  border-radius: 6px;
+  background: #202124;
+  color: #fff;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 14%);
+  white-space: nowrap;
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.tooltip p {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.tooltipArrow {
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  width: 10px;
+  height: 10px;
+  background: #202124;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+@media (max-width: 380px) {
+
+  .avatarWrapper,
+  .avatar {
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
+  }
+
+  .avatarWrapper {
+    margin-left: -11px;
+  }
+
+  .avatarWrapper:first-child {
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar {
+    transition: none;
+  }
+}

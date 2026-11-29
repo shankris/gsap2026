@@ -1,0 +1,338 @@
+/* src/demos/popover-01/Demo.module.css */
+
+.demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px 20px;
+  box-sizing: border-box;
+  background: #f5f5f2;
+  color: #20242b;
+  font-family: inherit;
+}
+
+.playground {
+  width: 100%;
+  max-width: 540px;
+}
+
+.heading {
+  margin-bottom: 38px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #89919e;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.heading h2 {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 650;
+  letter-spacing: -1px;
+}
+
+.heading p {
+  margin: 8px 0 0;
+  color: #858c98;
+  font-size: 14px;
+}
+
+.triggerArea {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 46px;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  min-width: 160px;
+  justify-content: space-between;
+  padding: 11px 14px 11px 18px;
+  border: 1px solid #dfe3e9;
+  border-radius: 9px;
+  background: #fff;
+  color: #303640;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgb(20 30 50 / 4%);
+  transition:
+    border-color 160ms ease,
+    background 160ms ease,
+    box-shadow 160ms ease;
+}
+
+.trigger:hover,
+.triggerActive {
+  border-color: #aeb8c7;
+  background: #fbfcfd;
+  box-shadow: 0 3px 10px rgb(20 30 50 / 7%);
+}
+
+.triggerIcon {
+  display: grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 6px;
+  background: #f0f2f5;
+  color: #626c7b;
+  font-size: 17px;
+  line-height: 1;
+}
+
+.controls {
+  display: grid;
+  gap: 20px;
+  padding: 22px;
+  border: 1px solid #e8ebef;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.controlGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.controlGroup>label {
+  color: #6e7785;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.segmented {
+  display: flex;
+  gap: 5px;
+  padding: 4px;
+  border-radius: 8px;
+  background: #f3f5f7;
+}
+
+.segmented button {
+  flex: 1;
+  min-width: 0;
+  padding: 8px 5px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #747d8a;
+  font: inherit;
+  font-size: 11px;
+  text-transform: capitalize;
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.segmented button:hover {
+  color: #303640;
+}
+
+.segmented button.selected {
+  background: #fff;
+  color: #20242b;
+  box-shadow: 0 1px 4px rgb(20 30 50 / 10%);
+}
+
+.offsetControls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.controlGroup input {
+  width: 100%;
+  height: 36px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  border: 1px solid #e1e5eb;
+  border-radius: 7px;
+  outline: none;
+  background: #fff;
+  color: #303640;
+  font: inherit;
+  font-size: 12px;
+}
+
+.controlGroup input:focus,
+.field input:focus {
+  border-color: #9aa8bb;
+  box-shadow: 0 0 0 3px rgb(130 150 180 / 12%);
+}
+
+.hint {
+  margin-top: 15px;
+  color: #9aa1ac;
+  font-size: 11px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Popover */
+
+.popover {
+  z-index: 9999;
+  width: 320px;
+  box-sizing: border-box;
+  padding: 17px;
+  border: 1px solid #e6e9ee;
+  border-radius: 11px;
+  background: #fff;
+  color: #252a32;
+  box-shadow:
+    0 12px 35px rgb(25 35 50 / 12%),
+    0 2px 7px rgb(25 35 50 / 5%);
+}
+
+.popoverHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.popoverHeader h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: -0.2px;
+}
+
+.popoverHeader p {
+  margin: 5px 0 0;
+  color: #8a929e;
+  font-size: 11px;
+}
+
+.closeButton {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: #f4f5f7;
+  color: #777f8b;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.closeButton:hover {
+  background: #e9ecf0;
+}
+
+.fields {
+  display: grid;
+  gap: 12px;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 105px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+}
+
+.field span {
+  color: #626b78;
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.field input {
+  width: 100%;
+  height: 32px;
+  box-sizing: border-box;
+  padding: 0 9px;
+  border: 1px solid #e3e6eb;
+  border-radius: 6px;
+  outline: none;
+  background: #fff;
+  color: #414956;
+  font: inherit;
+  font-size: 11px;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.popoverFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 13px;
+  border-top: 1px solid #eff1f4;
+}
+
+.popoverFooter span {
+  color: #a0a6b0;
+  font-size: 9px;
+}
+
+.popoverFooter button {
+  padding: 7px 13px;
+  border: 0;
+  border-radius: 6px;
+  background: #252a32;
+  color: #fff;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.popoverFooter button:hover {
+  background: #414956;
+}
+
+@media (max-width: 520px) {
+  .demo {
+    padding: 32px 16px;
+  }
+
+  .controls {
+    padding: 17px;
+  }
+
+  .popover {
+    width: min(320px, calc(100vw - 24px));
+  }
+
+  .field {
+    grid-template-columns: 90px minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .trigger,
+  .segmented button,
+  .controlGroup input,
+  .closeButton,
+  .popoverFooter button {
+    transition: none;
+  }
+}
