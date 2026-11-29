@@ -1264,5 +1264,31 @@
     "date": "2026-11-29",
     "golive": false,
     "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-105",
+    "slug": "telephone-01",
+    "name": "Animated International Phone Input",
+    "description": "An international phone input with a searchable country selector, floating label, and animated number entry.",
+    "tech": "Motion",
+    "star": 3,
+    "category": "Inputs",
+    "status": "ready",
+    "date": "2026-11-29",
+    "golive": false,
+    "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-106",
+    "slug": "darkMode-02",
+    "name": "Theme Toggler",
+    "description": "A three-state theme switch with a circular View Transitions API wipe that reveals the selected theme across the page.",
+    "tech": "Motion",
+    "star": 3,
+    "category": "Buttons",
+    "status": "ready",
+    "date": "2026-11-29",
+    "golive": false,
+    "ribbon": "WIP"
   }
 ]

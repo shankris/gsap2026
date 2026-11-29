@@ -1,0 +1,480 @@
+/* src/demos/telephone-01/Demo.module.css */
+
+.demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px 16px;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+}
+
+.wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  max-width: 390px;
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  height: 60px;
+}
+
+/* Country selector */
+
+.countryTrigger {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 8px;
+  height: 60px;
+  padding: 14px 8px 14px 16px;
+  border: none;
+  background: #fff;
+  color: #1f2123;
+  cursor: pointer;
+  user-select: none;
+  transition: opacity 0.2s ease;
+}
+
+.countryTrigger:hover {
+  opacity: 0.95;
+}
+
+.countryTrigger:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.triggerBorder {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.dialCode {
+  position: relative;
+  z-index: 1;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: normal;
+  white-space: nowrap;
+}
+
+.chevron {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  color: #050505;
+}
+
+.chevron svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+
+/* Phone input */
+
+.inputContainer {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 60px;
+  cursor: text;
+  user-select: none;
+}
+
+.inputBorder {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.floatingLabel {
+  position: absolute;
+  top: 0;
+  left: 16px;
+  z-index: 2;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+  transform-origin: left top;
+}
+
+.characterDisplay {
+  position: absolute;
+  top: 29.5px;
+  right: 36px;
+  left: 16px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: 19px;
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 19px;
+  color: #1f2123;
+  white-space: nowrap;
+  pointer-events: none;
+  font-feature-settings: "ordn"1, "salt"1, "lnum"1, "pnum"1;
+}
+
+.character {
+  display: inline-block;
+  flex-shrink: 0;
+  height: 19px;
+  line-height: 19px;
+  white-space: pre;
+}
+
+.customCaret {
+  position: absolute;
+  top: 29.5px;
+  left: 0;
+  z-index: 3;
+  width: 1.5px;
+  height: 19px;
+  border-radius: 999px;
+  background: #1f2123;
+  pointer-events: none;
+}
+
+.nativeInput {
+  position: absolute;
+  top: 29.5px;
+  left: 16px;
+  z-index: 2;
+  width: calc(100% - 52px);
+  height: 19px;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 19px;
+  color: transparent;
+  caret-color: transparent;
+  font-feature-settings: "ordn"1, "salt"1, "lnum"1, "pnum"1;
+  selection-background-color: rgb(31 33 35 / 15%);
+}
+
+.nativeInput::selection {
+  color: transparent;
+  background: rgb(31 33 35 / 15%);
+}
+
+.nativeInput:disabled {
+  cursor: not-allowed;
+}
+
+/* Right-side input actions */
+
+.inputActions {
+  position: absolute;
+  top: 50%;
+  right: 12px;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  transform: translateY(-50%);
+}
+
+.autoTypeButton,
+.clearButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.autoTypeButton {
+  width: 24px;
+  height: 24px;
+  background: transparent;
+  color: #b0b7c3;
+}
+
+.autoTypeButton:hover {
+  background: #f1f3f7;
+  color: #626467;
+}
+
+.autoTypeButton svg {
+  width: 13px;
+  height: 13px;
+  transition: transform 0.2s ease;
+}
+
+.autoTypeButton:hover svg {
+  transform: scale(1.1);
+}
+
+.autoTypeButton:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.clearButton {
+  width: 24px;
+  height: 24px;
+  background: #f1f3f7;
+  color: #98a2b3;
+}
+
+.clearButton:hover {
+  background: #e4e7ec;
+  color: #626467;
+}
+
+.clearButton svg {
+  width: 18px;
+  height: 18px;
+  color: #727272;
+}
+
+/* Country dropdown */
+
+.dropdown {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid #626467;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+}
+
+/* Search */
+
+.searchHeader {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 12px;
+  border-bottom: 1px solid #b7babd;
+  background: #fff;
+}
+
+.searchIcon {
+  display: flex;
+  flex: 0 0 20px;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: #62646a;
+}
+
+.searchIcon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.searchInput {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #1f2123;
+}
+
+.searchInput::placeholder {
+  color: #62646a;
+}
+
+.clearSearch {
+  display: flex;
+  flex: 0 0 18px;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: #e4e7ec;
+  color: #62646a;
+  cursor: pointer;
+}
+
+.clearSearch:hover {
+  background: #d0d5dd;
+}
+
+.clearSearch svg {
+  width: 8px;
+  height: 8px;
+}
+
+/* Country list */
+
+.countryList {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  max-height: 220px;
+  padding: 6px 8px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #d0d5dd transparent;
+}
+
+.countryList::-webkit-scrollbar {
+  width: 6px;
+}
+
+.countryList::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: #d0d5dd;
+}
+
+.noResults {
+  padding: 24px 12px;
+  font-size: 13px;
+  text-align: center;
+  color: #62646a;
+}
+
+.countryOption {
+  display: flex;
+  flex: 0 0 44px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  height: 44px;
+  padding: 0 12px;
+  border: none;
+  border-radius: 8px;
+  background: #fff;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.countryOption:hover,
+.selectedCountry {
+  background: #f5f6f7;
+}
+
+.regionBadge {
+  display: flex;
+  flex: 0 0 28px;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 22px;
+  border: 1px solid #d7dadd;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 0.05em;
+  color: #62646a;
+}
+
+.countryName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  color: #1f2123;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.countryDialCode {
+  flex-shrink: 0;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 20px;
+  text-align: right;
+  color: #62646a;
+}
+
+.selectedCheck {
+  display: flex;
+  flex: 0 0 20px;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  color: #1f2123;
+}
+
+.selectedCheck svg {
+  width: 20px;
+  height: 20px;
+}
+
+/* Small screens */
+
+@media (max-width: 420px) {
+  .demo {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .countryTrigger {
+    padding-left: 12px;
+    padding-right: 6px;
+    gap: 5px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .countryTrigger,
+  .autoTypeButton,
+  .clearButton,
+  .countryOption {
+    transition: none;
+  }
+}

@@ -39,6 +39,7 @@ import Carousel07Pics from "./carousel-07-pics/Demo";
 import Clock01World from "./clock-01-world/Demo";
 import Counter01 from "./counter-01/Demo";
 import DarkMode01 from "./darkMode-01/Demo";
+import DarkMode02 from "./darkMode-02/Demo";
 import Datepicker01 from "./datepicker-01/Demo";
 import Doc01 from "./doc-01/Demo";
 import Drawer01 from "./drawer-01/Demo";
@@ -95,6 +96,7 @@ import Stepper01 from "./stepper-01/Demo";
 import Tab01 from "./tab-01/Demo";
 import Tab02 from "./tab-02/Demo";
 import Table01 from "./table-01/Demo";
+import Telephone01 from "./telephone-01/Demo";
 import Text01Scramble from "./text-01-scramble/Demo";
 import Users01 from "./users-01/Demo";
 import Users02Mac from "./users-02-mac/Demo";
@@ -141,6 +143,7 @@ const demos = {
   "clock-01-world": Clock01World,
   "counter-01": Counter01,
   "darkMode-01": DarkMode01,
+  "darkMode-02": DarkMode02,
   "datepicker-01": Datepicker01,
   "dropdown-01": Dropdown01,
   "dropdown-02": Dropdown02,
@@ -207,6 +210,7 @@ const demos = {
   "doc-01": Doc01,
   "tab-02": Tab02,
   "stepper-01": Stepper01,
+  "telephone-01": Telephone01,
 };
 
 export default demos;
