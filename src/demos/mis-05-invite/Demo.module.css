@@ -1,0 +1,246 @@
+/* src/demos/mis-05-invite/Demo.module.css */
+
+.demo {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 40px 20px;
+  background: #f5f5f2;
+  overflow: hidden;
+}
+
+.inviteWidget {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 52px;
+}
+
+.avatarStack {
+  display: flex;
+  align-items: center;
+  padding-left: 2px;
+}
+
+.avatar {
+  position: relative;
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  margin-left: -11px;
+  overflow: hidden;
+  border: 2px solid #ffffff;
+  border-radius: 50%;
+  background: #e9edf2;
+  box-shadow: 0 1px 3px rgba(20, 25, 35, 0.1);
+}
+
+.avatar:first-child {
+  margin-left: 0;
+}
+
+.avatarImage {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.avatarInitials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: -0.3px;
+}
+
+.colorOne {
+  background: linear-gradient(135deg, #d97757, #a74364);
+}
+
+.colorTwo {
+  background: linear-gradient(135deg, #6384c7, #4555a4);
+}
+
+.colorThree {
+  background: linear-gradient(135deg, #4d9b88, #287568);
+}
+
+.colorFour {
+  background: linear-gradient(135deg, #a47ac4, #7451a0);
+}
+
+.colorFive {
+  background: linear-gradient(135deg, #d39a52, #b66a43);
+}
+
+.colorSix {
+  background: linear-gradient(135deg, #5e9db8, #42728f);
+}
+
+.actionPill {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  height: 44px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #eef1f4;
+}
+
+.inviteButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 0 18px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: #242a32;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 180ms ease;
+}
+
+.inviteButton:hover:not(:disabled) {
+  background: #e4e8ed;
+}
+
+.inviteButton:disabled {
+  cursor: default;
+  opacity: 0.55;
+}
+
+.inputArea {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  padding: 0 7px 0 15px;
+  color: #737d89;
+}
+
+.inputArea input {
+  min-width: 0;
+  flex: 1;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #242a32;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+.inputArea input::placeholder {
+  color: #929ba6;
+}
+
+.sendButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #252c35;
+  color: #ffffff;
+  cursor: pointer;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease,
+    background 180ms ease;
+}
+
+.sendButton:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #111820;
+}
+
+.sendButton:disabled {
+  cursor: default;
+  opacity: 0.35;
+}
+
+.submitSweep {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.65) 45%,
+      rgba(255, 255, 255, 0.9) 50%,
+      transparent 100%);
+  backdrop-filter: blur(6px);
+}
+
+.resetButton {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #8b929c;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: color 180ms ease;
+}
+
+.resetButton:hover {
+  color: #333b45;
+}
+
+@media (max-width: 480px) {
+  .demo {
+    min-height: 360px;
+    padding: 32px 12px;
+  }
+
+  .inviteWidget {
+    gap: 9px;
+  }
+
+  .avatar {
+    flex-basis: 36px;
+    width: 36px;
+    height: 36px;
+  }
+
+  .actionPill {
+    height: 42px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .inviteButton,
+  .sendButton,
+  .resetButton {
+    transition: none;
+  }
+}

@@ -17,6 +17,8 @@ import Background02 from "./background-02/Demo";
 import Button01 from "./button-01/Demo";
 import Button02 from "./button-02/Demo";
 import Button03Float from "./button-03-float/Demo";
+import Button04Toggle from "./button-04-toggle/Demo";
+import Button05Icon from "./button-05-icon/Demo";
 import Calendar01 from "./calendar-01/Demo";
 import Calendar02 from "./calendar-02/Demo";
 import CardStack01 from "./card-stack-01/Demo";
@@ -41,6 +43,7 @@ import Counter01 from "./counter-01/Demo";
 import DarkMode01 from "./darkMode-01/Demo";
 import DarkMode02 from "./darkMode-02/Demo";
 import Datepicker01 from "./datepicker-01/Demo";
+import Details01 from "./details-01/Demo";
 import Doc01 from "./doc-01/Demo";
 import Drawer01 from "./drawer-01/Demo";
 import Dropdown01 from "./dropdown-01/Demo";
@@ -73,6 +76,7 @@ import Mis01Radar from "./mis-01-radar/Demo";
 import Mis02Progress from "./mis-02-progress/Demo";
 import Mis03Sign from "./mis-03-sign/Demo";
 import Mis04Heart from "./mis-04-heart/Demo";
+import Mis05Invite from "./mis-05-invite/Demo";
 import Nav01 from "./nav-01/Demo";
 import Nav02 from "./nav-02/Demo";
 import Nav03 from "./nav-03/Demo";
@@ -84,6 +88,7 @@ import NumberRoll01 from "./number-roll-01/Demo";
 import NumberRoll02 from "./number-roll-02/Demo";
 import NumberRoll03 from "./number-roll-03/Demo";
 import NumberRoll04 from "./number-roll-04/Demo";
+import Pagination01 from "./pagination-01/Demo";
 import PaperCraft from "./paper-craft/Demo";
 import PinnedList01 from "./pinned-list-01/Demo";
 import Popover01 from "./popover-01/Demo";
@@ -100,6 +105,7 @@ import SliderNocturne from "./slider-nocturne/Demo";
 import SplitScreen01 from "./split-screen-01/Demo";
 import Sort01 from "./sort-01/Demo";
 import Stepper01 from "./stepper-01/Demo";
+import Star01Github from "./star-01-github/Demo";
 import Tab01 from "./tab-01/Demo";
 import Tab02 from "./tab-02/Demo";
 import Tab03 from "./tab-03/Demo";
@@ -107,6 +113,7 @@ import Table01 from "./table-01/Demo";
 import Telephone01 from "./telephone-01/Demo";
 import Text01Scramble from "./text-01-scramble/Demo";
 import Toast01 from "./toast-01/Demo";
+import Tooltip01 from "./tooltip-01/Demo";
 import Users01 from "./users-01/Demo";
 import Users02Mac from "./users-02-mac/Demo";
 import Users03 from "./users-03/Demo";
@@ -134,6 +141,8 @@ const demos = {
   "button-01": Button01,
   "button-02": Button02,
   "button-03-float": Button03Float,
+  "button-04-toggle": Button04Toggle,
+  "button-05-icon": Button05Icon,
   "card-stack-01": CardStack01,
   "card-stack-02": CardStack02,
   "card-stack-03": CardStack03,
@@ -155,6 +164,7 @@ const demos = {
   "darkMode-01": DarkMode01,
   "darkMode-02": DarkMode02,
   "datepicker-01": Datepicker01,
+  "details-01": Details01,
   "dropdown-01": Dropdown01,
   "dropdown-02": Dropdown02,
   "dropdown-03": Dropdown03,
@@ -182,6 +192,7 @@ const demos = {
   "menu-03": Menu03,
   "mis-01-pixel-transition": Mis01PixelTransition,
   "mis-01-radar": Mis01Radar,
+  "mis-05-invite": Mis05Invite,
   "nav-01": Nav01,
   "nav-02": Nav02,
   "nav-03": Nav03,
@@ -193,6 +204,7 @@ const demos = {
   "number-roll-02": NumberRoll02,
   "number-roll-03": NumberRoll03,
   "number-roll-04": NumberRoll04,
+  "pagination-01": Pagination01,
   "paper-craft": PaperCraft,
   "popover-01": Popover01,
   "preloader-01": Preloader01,
@@ -200,17 +212,19 @@ const demos = {
   "scroll-01": Scroll01,
   "showcase-01": Showcase01,
   showcase1: Showcase1,
-  "sort-01": Sort01,
   "site-01": Site01,
+  "sort-01": Sort01,
   "skill-nexus": SkillNexus,
   "slider-01": Slider01,
   "slider-nocturne": SliderNocturne,
   "split-screen-01": SplitScreen01,
+  "star-01-github": Star01Github,
   "tab-01": Tab01,
   "tab-02": Tab02,
   "tab-03": Tab03,
   "table-01": Table01,
   "toast-01": Toast01,
+  "tooltip-01": Tooltip01,
   "welcome-loader": WelcomeLoader,
   "widget-01": Widget01,
   "mis-02-progress": Mis02Progress,

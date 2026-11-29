@@ -1,0 +1,184 @@
+/* src/demos/star-01-github/Demo.module.css */
+
+.demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 32px 16px;
+  box-sizing: border-box;
+  background: #f5f5f2;
+  color: #242424;
+}
+
+.playground {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 360px;
+  gap: 24px;
+}
+
+.repository {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.githubLogo {
+  width: 34px;
+  height: 34px;
+  color: #242424;
+}
+
+.repositoryInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.eyebrow {
+  color: #999;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+
+.repositoryName {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #777;
+  font-size: 14px;
+}
+
+.repositoryName strong {
+  color: #242424;
+  font-weight: 600;
+}
+
+.slash {
+  color: #bbb;
+}
+
+.starRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 245px;
+  padding: 12px 14px;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  background: #fff;
+}
+
+.starLabel {
+  color: #777;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.starButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 9px;
+  border: 1px solid #e5e5e5;
+  border-radius: 7px;
+  background: #f7f7f7;
+  color: #333;
+  cursor: pointer;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.starButton:hover {
+  background: #eee;
+  border-color: #d4d4d4;
+}
+
+.starButton:focus-visible {
+  outline: 3px solid rgba(59, 130, 246, 0.3);
+  outline-offset: 2px;
+}
+
+.count {
+  min-width: 42px;
+  color: #444;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.starIconWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+}
+
+.starIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #eab308;
+}
+
+.starSvg {
+  stroke: currentColor;
+}
+
+.starred {
+  border-color: #f1d58b;
+  background: #fff9e9;
+}
+
+.starred:hover {
+  background: #fff4d5;
+}
+
+.starred .count {
+  color: #8a6500;
+}
+
+.hint {
+  color: #999;
+  font-size: 11px;
+}
+
+/* Particle burst */
+
+.particles {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 5;
+  width: 1px;
+  height: 1px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: block;
+  border-radius: 50%;
+  background: #eab308;
+  box-shadow: 0 0 5px rgba(234, 179, 8, 0.35);
+  pointer-events: none;
+}
+
+@media (max-width: 480px) {
+  .playground {
+    gap: 20px;
+  }
+}

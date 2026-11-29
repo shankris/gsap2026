@@ -1,0 +1,137 @@
+/* src/demos/pagination-01/Demo.module.css */
+
+.demo {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 40px 20px;
+  background: #f5f5f2;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.navButton,
+.pageButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #343b45;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    opacity 180ms ease;
+}
+
+.navButton {
+  gap: 8px;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+
+.navButton:hover:not(:disabled),
+.pageButton:hover:not(.active) {
+  background: #f3f4f6;
+}
+
+.navButton:disabled {
+  color: #b6bbc2;
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.pageList {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.pageButton {
+  width: 36px;
+  flex: 0 0 36px;
+  padding: 0;
+}
+
+.pageButton.active {
+  color: #171b21;
+}
+
+.activeOutline {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #cbd0d7;
+  border-radius: 7px;
+  background: #ffffff;
+}
+
+.pageNumber {
+  position: relative;
+  z-index: 1;
+}
+
+.ellipsis {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 36px;
+  color: #7e8792;
+}
+
+.pageStatus {
+  margin: 0;
+  color: #8b929c;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+@media (max-width: 480px) {
+  .demo {
+    min-height: 320px;
+    padding: 32px 8px;
+  }
+
+  .pagination {
+    gap: 2px;
+  }
+
+  .navButton {
+    gap: 5px;
+    padding: 0 6px;
+    font-size: 12px;
+  }
+
+  .pageButton {
+    width: 32px;
+    flex-basis: 32px;
+  }
+
+  .ellipsis {
+    width: 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .navButton,
+  .pageButton {
+    transition: none;
+  }
+}

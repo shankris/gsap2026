@@ -1,0 +1,27 @@
+[
+  {
+    "id": "bold",
+    "label": "Bold",
+    "shortcut": "⌘B"
+  },
+  {
+    "id": "italic",
+    "label": "Italic",
+    "shortcut": "⌘I"
+  },
+  {
+    "id": "underline",
+    "label": "Underline",
+    "shortcut": "⌘U"
+  },
+  {
+    "id": "strikethrough",
+    "label": "Strikethrough",
+    "shortcut": "⌘⇧X"
+  },
+  {
+    "id": "link",
+    "label": "Insert link",
+    "shortcut": "⌘K"
+  }
+]

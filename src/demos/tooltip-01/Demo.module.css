@@ -1,0 +1,251 @@
+/* src/demos/tooltip-01/Demo.module.css */
+
+.demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 36px 18px;
+  box-sizing: border-box;
+  background: #f8f9fb;
+  color: #252a32;
+}
+
+.playground {
+  width: 100%;
+  max-width: 460px;
+}
+
+.heading {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.eyebrow {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: #929aa6;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+}
+
+.heading h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 650;
+  letter-spacing: -0.8px;
+}
+
+.heading p {
+  margin: 8px 0 0;
+  color: #858e9b;
+  font-size: 13px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 0 auto 36px;
+  padding: 5px;
+  border: 1px solid #e5e8ed;
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgb(25 35 50 / 4%);
+}
+
+.toolButton {
+  display: grid;
+  width: 40px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 7px;
+  outline: none;
+  background: transparent;
+  color: #747e8c;
+  cursor: pointer;
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.toolButton:hover,
+.toolButton:focus-visible,
+.toolButton.toolActive {
+  background: #f0f2f5;
+  color: #252a32;
+}
+
+.toolButton:focus-visible {
+  box-shadow: inset 0 0 0 1px #b9c2ce;
+}
+
+.settings {
+  display: grid;
+  gap: 15px;
+  padding: 19px;
+  border: 1px solid #e8ebef;
+  border-radius: 11px;
+  background: #fff;
+}
+
+.settingsHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.settingsHeading>span:first-child {
+  color: #626c79;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.settingsHint {
+  color: #a0a7b1;
+  font-size: 10px;
+}
+
+.settingsGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.setting {
+  display: grid;
+  gap: 7px;
+  min-width: 0;
+}
+
+.setting>span {
+  color: #747e8c;
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.setting select,
+.setting input {
+  width: 100%;
+  height: 35px;
+  box-sizing: border-box;
+  padding: 0 9px;
+  border: 1px solid #e3e6eb;
+  border-radius: 7px;
+  outline: none;
+  background: #fff;
+  color: #414956;
+  font: inherit;
+  font-size: 11px;
+}
+
+.setting select:focus,
+.setting input:focus {
+  border-color: #9aa8bb;
+  box-shadow: 0 0 0 3px rgb(130 150 180 / 12%);
+}
+
+.hint {
+  margin: 14px 0 0;
+  color: #9aa1ac;
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* Shared tooltip */
+
+.tooltipLayer {
+  position: relative;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.tooltip {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 130px;
+  height: 34px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  border-radius: 6px;
+  background: #252a32;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 550;
+  white-space: nowrap;
+  box-shadow: 0 3px 9px rgb(0 0 0 / 14%);
+}
+
+.shortcut {
+  color: rgb(255 255 255 / 55%);
+  font-size: 10px;
+  font-weight: 450;
+}
+
+.arrow {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #252a32;
+  transform: rotate(45deg);
+}
+
+.tooltip[data-side="top"] .arrow {
+  bottom: -4px;
+}
+
+.tooltip[data-side="bottom"] .arrow {
+  top: -4px;
+}
+
+.tooltip[data-side="left"] .arrow {
+  right: -4px;
+}
+
+.tooltip[data-side="right"] .arrow {
+  left: -4px;
+}
+
+.tooltip[data-side="top"] .arrow,
+.tooltip[data-side="bottom"] .arrow {
+  left: calc(50% - 4px);
+}
+
+.tooltip[data-side="left"] .arrow,
+.tooltip[data-side="right"] .arrow {
+  top: calc(50% - 4px);
+}
+
+@media (max-width: 420px) {
+  .demo {
+    padding: 28px 14px;
+  }
+
+  .settings {
+    padding: 15px;
+  }
+
+  .toolButton {
+    width: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolButton {
+    transition: none;
+  }
+}

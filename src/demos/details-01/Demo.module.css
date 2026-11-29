@@ -1,0 +1,229 @@
+/* src/demos/details-01/Demo.module.css */
+
+.demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 32px 16px;
+  box-sizing: border-box;
+  background: #f5f5f2;
+  color: #252a32;
+}
+
+.card {
+  width: 100%;
+  max-width: 380px;
+  padding: 20px;
+  border: 1px solid #e8ebef;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 5px 20px rgb(25 35 50 / 4%);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.eyebrow {
+  display: block;
+  margin-bottom: 6px;
+  color: #9aa1ac;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.header h3 {
+  margin: 0;
+  color: #252a32;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.3px;
+}
+
+.toggleButton {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid #e8ebef;
+  border-radius: 8px;
+  background: #fff;
+  color: #697382;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease,
+    transform 300ms ease;
+}
+
+.toggleButton:hover {
+  border-color: #d5dae2;
+  background: #f7f8fa;
+  color: #252a32;
+}
+
+.toggleActive svg {
+  transform: rotate(180deg);
+}
+
+.toggleButton svg {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.statusRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 13px;
+  border: 1px solid #e9ecf0;
+  border-radius: 8px;
+  background: #fafbfc;
+}
+
+.statusLabel {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #727b89;
+  font-size: 12px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #28734b;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.statusDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #36a36b;
+  box-shadow: 0 0 0 3px rgb(54 163 107 / 10%);
+}
+
+.details {
+  overflow: hidden;
+}
+
+.detailsInner {
+  display: grid;
+  gap: 0;
+  padding-top: 17px;
+}
+
+.detailBlock {
+  padding: 13px 0;
+  border-bottom: 1px solid #edf0f3;
+}
+
+.detailHeading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  color: #697382;
+}
+
+.detailHeading h4 {
+  margin: 0;
+  color: #353c47;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.detailBlock p {
+  margin: 4px 0 0 23px;
+  color: #838c99;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.itemRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-left: 23px;
+  color: #626c79;
+  font-size: 11px;
+}
+
+.quantity {
+  color: #89919d;
+  font-weight: 600;
+}
+
+.detailFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 15px;
+  color: #858d99;
+  font-size: 11px;
+}
+
+.detailFooter strong {
+  color: #303741;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.bottomToggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  margin-top: 15px;
+  padding: 10px 0 0;
+  border: 0;
+  border-top: 1px solid #edf0f3;
+  background: transparent;
+  color: #747e8c;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: color 160ms ease;
+}
+
+.bottomToggle:hover {
+  color: #252a32;
+}
+
+.bottomToggle svg {
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bottomToggle svg.rotated {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 420px) {
+  .card {
+    padding: 17px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .toggleButton,
+  .toggleButton svg,
+  .bottomToggle,
+  .bottomToggle svg {
+    transition: none;
+  }
+}

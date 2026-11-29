@@ -1,0 +1,227 @@
+/* src/demos/button-04-icon/Demo.module.css */
+
+.demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 32px 16px;
+  box-sizing: border-box;
+  background: #f5f5f2;
+  color: #242424;
+}
+
+.playground {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 42px;
+  width: 100%;
+  max-width: 440px;
+}
+
+.buttonStage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+  width: 100%;
+}
+
+.iconButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  cursor: pointer;
+  outline: none;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.iconButton:focus-visible {
+  outline: 3px solid rgba(59, 130, 246, 0.35);
+  outline-offset: 2px;
+}
+
+.iconButton:disabled {
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.sm {
+  width: 32px;
+  height: 32px;
+}
+
+.default {
+  width: 36px;
+  height: 36px;
+}
+
+.lg {
+  width: 40px;
+  height: 40px;
+}
+
+.iconButton.sm .icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.iconButton.default .icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+.iconButton.lg .icon svg {
+  width: 19px;
+  height: 19px;
+}
+
+/* Variants */
+
+.iconButton.default {
+  background: #242424;
+  color: #fff;
+}
+
+.iconButton.default:hover {
+  background: #3a3a3a;
+}
+
+.iconButton.accent {
+  background: #e9e9ef;
+  color: #242424;
+}
+
+.iconButton.accent:hover {
+  background: #dcdce5;
+}
+
+.iconButton.outline {
+  background: #fff;
+  border-color: #dedede;
+  color: #333;
+}
+
+.iconButton.outline:hover {
+  background: #f1f1f1;
+}
+
+.iconButton.ghost {
+  background: transparent;
+  color: #333;
+}
+
+.iconButton.ghost:hover {
+  background: #ededed;
+}
+
+.heart {
+  color: inherit;
+  transition: color 200ms ease;
+}
+
+.likedHeart {
+  color: #ef4444;
+  transition: color 200ms ease;
+}
+
+/* Particle burst */
+
+.particles {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1px;
+  height: 1px;
+  z-index: 5;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.particle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ef4444;
+  box-shadow: 0 0 4px rgba(239, 68, 68, 0.3);
+  pointer-events: none;
+}
+
+/* Controls */
+
+.controls {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.controlGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.controlLabel {
+  color: #777;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.option {
+  padding: 7px 11px;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  background: #fff;
+  color: #666;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.option:hover {
+  border-color: #bbb;
+  color: #222;
+}
+
+.option.selected {
+  border-color: #242424;
+  background: #242424;
+  color: #fff;
+}
+
+@media (max-width: 480px) {
+  .playground {
+    gap: 32px;
+  }
+}
