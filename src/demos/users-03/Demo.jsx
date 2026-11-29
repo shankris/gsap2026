@@ -89,110 +89,112 @@ export default function Demo() {
 
   return (
     <div className={styles.demo}>
-      <motion.div
-        ref={containerRef}
-        layout
-        initial={false}
-        animate={{ height: isExpanded ? 208 : 48 }}
-        transition={smoothTransition}
-        className={styles.card}
-        onClick={() => setIsExpanded((previous) => !previous)}
-      >
-        <AnimatePresence
-          mode='wait'
+      <div className={styles.cardStage}>
+        <motion.div
+          ref={containerRef}
+          // layout
           initial={false}
+          animate={{ height: isExpanded ? 208 : 48 }}
+          transition={smoothTransition}
+          className={styles.card}
+          onClick={() => setIsExpanded((previous) => !previous)}
         >
-          {!isExpanded ? (
-            <motion.div
-              key='collapsed'
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2, ease: "easeInOut" }}
-              className={styles.collapsed}
-            >
-              <div className={styles.avatarStack}>
-                {firstFour.map((person) => (
-                  <Avatar
-                    key={person.id}
-                    person={person}
-                    layoutId={`large-stack-avatar-${person.id}`}
-                  />
-                ))}
-
-                <motion.div
-                  className={styles.moreCount}
-                  initial={{ opacity: 0, scale: 0.8 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={smoothTransition}
-                >
-                  +{remainingParticipants.length}
-                </motion.div>
-              </div>
-
+          <AnimatePresence
+            mode='wait'
+            initial={false}
+          >
+            {!isExpanded ? (
               <motion.div
-                layoutId='large-stack-chevron'
-                transition={smoothTransition}
+                key='collapsed'
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.2, ease: "easeInOut" }}
+                className={styles.collapsed}
               >
-                <ChevronIcon isExpanded={false} />
-              </motion.div>
-            </motion.div>
-          ) : (
-            <motion.div
-              key='expanded'
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.4, ease: "easeInOut" }}
-              className={styles.expanded}
-            >
-              <div className={styles.header}>
-                <span className={styles.title}>Voted for Pizza</span>
+                <div className={styles.avatarStack}>
+                  {firstFour.map((person) => (
+                    <Avatar
+                      key={person.id}
+                      person={person}
+                      layoutId={`large-stack-avatar-${person.id}`}
+                    />
+                  ))}
+
+                  <motion.div
+                    className={styles.moreCount}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={smoothTransition}
+                  >
+                    +{remainingParticipants.length}
+                  </motion.div>
+                </div>
 
                 <motion.div
                   layoutId='large-stack-chevron'
                   transition={smoothTransition}
                 >
-                  <ChevronIcon isExpanded />
+                  <ChevronIcon isExpanded={false} />
                 </motion.div>
-              </div>
+              </motion.div>
+            ) : (
+              <motion.div
+                key='expanded'
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.4, ease: "easeInOut" }}
+                className={styles.expanded}
+              >
+                <div className={styles.header}>
+                  <span className={styles.title}>Voted for Pizza</span>
 
-              <div className={styles.participantGrid}>
-                {participants.map((person, index) => {
-                  const isBottomRow = index >= 4;
+                  <motion.div
+                    layoutId='large-stack-chevron'
+                    transition={smoothTransition}
+                  >
+                    <ChevronIcon isExpanded />
+                  </motion.div>
+                </div>
 
-                  return (
-                    <motion.div
-                      key={person.id}
-                      initial={{
-                        opacity: 0,
-                        y: isBottomRow ? 55 : 10,
-                      }}
-                      animate={{
-                        opacity: 1,
-                        y: 0,
-                      }}
-                      transition={{
-                        duration: isBottomRow ? 0.65 : 0.45,
-                        ease: [0.22, 1, 0.36, 1],
-                        delay: isBottomRow ? 0.25 + (index - 4) * 0.15 : 0.07,
-                      }}
-                      className={styles.participant}
-                    >
-                      <Avatar
-                        person={person}
-                        layoutId={index < 4 ? `large-stack-avatar-${person.id}` : undefined}
-                      />
+                <div className={styles.participantGrid}>
+                  {participants.map((person, index) => {
+                    const isBottomRow = index >= 4;
 
-                      <span>{person.name}</span>
-                    </motion.div>
-                  );
-                })}
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </motion.div>
+                    return (
+                      <motion.div
+                        key={person.id}
+                        initial={{
+                          opacity: 0,
+                          y: isBottomRow ? 55 : 10,
+                        }}
+                        animate={{
+                          opacity: 1,
+                          y: 0,
+                        }}
+                        transition={{
+                          duration: isBottomRow ? 0.65 : 0.45,
+                          ease: [0.22, 1, 0.36, 1],
+                          delay: isBottomRow ? 0.25 + (index - 4) * 0.15 : 0.07,
+                        }}
+                        className={styles.participant}
+                      >
+                        <Avatar
+                          person={person}
+                          layoutId={index < 4 ? `large-stack-avatar-${person.id}` : undefined}
+                        />
+
+                        <span>{person.name}</span>
+                      </motion.div>
+                    );
+                  })}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </motion.div>
+      </div>
     </div>
   );
 }
