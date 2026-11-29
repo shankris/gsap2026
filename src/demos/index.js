@@ -19,6 +19,8 @@ import Button02 from "./button-02/Demo";
 import Button03Float from "./button-03-float/Demo";
 import Button04Toggle from "./button-04-toggle/Demo";
 import Button05Icon from "./button-05-icon/Demo";
+import Button06Copy from "./button-06-copy/Demo";
+import Button07Ani from "./button-07-ani/Demo";
 import Calendar01 from "./calendar-01/Demo";
 import Calendar02 from "./calendar-02/Demo";
 import CardStack01 from "./card-stack-01/Demo";
@@ -77,6 +79,7 @@ import Mis02Progress from "./mis-02-progress/Demo";
 import Mis03Sign from "./mis-03-sign/Demo";
 import Mis04Heart from "./mis-04-heart/Demo";
 import Mis05Invite from "./mis-05-invite/Demo";
+import Mis06MotionGrid from "./mis-06-motion-grid/Demo";
 import Nav01 from "./nav-01/Demo";
 import Nav02 from "./nav-02/Demo";
 import Nav03 from "./nav-03/Demo";
@@ -88,6 +91,7 @@ import NumberRoll01 from "./number-roll-01/Demo";
 import NumberRoll02 from "./number-roll-02/Demo";
 import NumberRoll03 from "./number-roll-03/Demo";
 import NumberRoll04 from "./number-roll-04/Demo";
+import NumberRoll05 from "./number-roll-05/Demo";
 import Pagination01 from "./pagination-01/Demo";
 import PaperCraft from "./paper-craft/Demo";
 import PinnedList01 from "./pinned-list-01/Demo";
@@ -143,6 +147,8 @@ const demos = {
   "button-03-float": Button03Float,
   "button-04-toggle": Button04Toggle,
   "button-05-icon": Button05Icon,
+  "button-06-copy": Button06Copy,
+  "button-07-ani": Button07Ani,
   "card-stack-01": CardStack01,
   "card-stack-02": CardStack02,
   "card-stack-03": CardStack03,
@@ -193,6 +199,7 @@ const demos = {
   "mis-01-pixel-transition": Mis01PixelTransition,
   "mis-01-radar": Mis01Radar,
   "mis-05-invite": Mis05Invite,
+  "mis-06-motion-grid": Mis06MotionGrid,
   "nav-01": Nav01,
   "nav-02": Nav02,
   "nav-03": Nav03,
@@ -204,6 +211,7 @@ const demos = {
   "number-roll-02": NumberRoll02,
   "number-roll-03": NumberRoll03,
   "number-roll-04": NumberRoll04,
+  "number-roll-05": NumberRoll05,
   "pagination-01": Pagination01,
   "paper-craft": PaperCraft,
   "popover-01": Popover01,

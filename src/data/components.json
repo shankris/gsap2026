@@ -1511,5 +1511,57 @@
     "date": "2026-11-29",
     "golive": false,
     "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-124",
+    "slug": "number-roll-05",
+    "name": "Sliding Number",
+    "description": "A rolling number display with independently animated digits and thousands separators.",
+    "tech": "Motion",
+    "star": 2,
+    "category": "Text",
+    "status": "ready",
+    "date": "2026-11-29",
+    "golive": false,
+    "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-125",
+    "slug": "mis-06-motion-grid",
+    "name": "Motion Grid",
+    "description": "An animated 5×5 dot matrix with cycling activity patterns and rotating status labels.",
+    "tech": "Motion",
+    "star": 1,
+    "category": "Text",
+    "status": "ready",
+    "date": "2026-11-29",
+    "golive": false,
+    "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-126",
+    "slug": "button-06-copy",
+    "name": "Copy Button",
+    "description": "A clipboard button that swaps its copy icon for a checkmark when text is copied.",
+    "tech": "Motion",
+    "star": 1,
+    "category": "Buttons",
+    "status": "ready",
+    "date": "2026-11-29",
+    "golive": false,
+    "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-127",
+    "slug": "button-07-ani",
+    "name": "Liquid Button",
+    "description": "A button with a liquid-style color fill that rises from the bottom on hover.",
+    "tech": "Motion",
+    "star": 3,
+    "category": "Buttons",
+    "status": "ready",
+    "date": "2026-11-29",
+    "golive": false,
+    "ribbon": "WIP"
   }
 ]

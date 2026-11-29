@@ -2,11 +2,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
+import { animate, motion, useMotionValue, useReducedMotion, useSpring, useTransform } from "motion/react";
 import { Star } from "lucide-react";
 import styles from "./Demo.module.css";
 
-const initialStars = 3200;
+const initialStars = 8246;
+const digitPlaces = [1000, 100, 10, 1];
 
 const particles = Array.from({ length: 12 }, (_, index) => ({
   id: index,
@@ -47,20 +48,74 @@ function StarParticles({ burstKey, reducedMotion }) {
   );
 }
 
-function StarCount({ value }) {
-  const count = useMotionValue(value);
-  const rounded = useTransform(count, (latest) => Math.round(latest).toLocaleString("en-US"));
+function RollingDigit({ count, place, maxValue }) {
+  // Extract this digit's position from the continuously changing count.
+  const digitValue = useTransform(count, (latest) => Math.floor(latest / place));
+
+  // Give each digit its own spring.
+  const springDigit = useSpring(digitValue, {
+    stiffness: 200,
+    damping: 20,
+    mass: 0.4,
+  });
+
+  const y = useTransform(springDigit, (latest) => `${-latest}em`);
+
+  // Extra rows allow the spring to settle without reaching the end.
+  const rowCount = Math.floor(maxValue / place) + 11;
+
+  return (
+    <span className={styles.digitWindow}>
+      <motion.span
+        className={styles.digitTrack}
+        style={{ y }}
+      >
+        {Array.from({ length: rowCount }, (_, index) => (
+          <span
+            className={styles.digit}
+            key={index}
+          >
+            {index % 10}
+          </span>
+        ))}
+      </motion.span>
+    </span>
+  );
+}
+
+function StarCount({ value, reduce }) {
+  const count = useMotionValue(0);
 
   useEffect(() => {
+    if (reduce) {
+      count.set(value);
+      return;
+    }
+
     const controls = animate(count, value, {
-      duration: 0.65,
-      ease: [0.16, 1, 0.3, 1],
+      type: "spring",
+      stiffness: 90,
+      damping: 50,
     });
 
     return () => controls.stop();
-  }, [count, value]);
+  }, [count, value, reduce]);
 
-  return <motion.span>{rounded}</motion.span>;
+  return (
+    <span
+      className={styles.rollingCount}
+      aria-label={String(value)}
+    >
+      {digitPlaces.map((place) => (
+        <RollingDigit
+          key={place}
+          count={count}
+          place={place}
+          maxValue={Math.max(initialStars, value)}
+        />
+      ))}
+    </span>
+  );
 }
 
 export default function Star01Github() {
@@ -115,7 +170,10 @@ export default function Star01Github() {
             aria-pressed={starred}
           >
             <span className={styles.count}>
-              <StarCount value={starCount} />
+              <StarCount
+                value={starCount}
+                reduce={reduce}
+              />
             </span>
 
             <span className={styles.starIconWrap}>

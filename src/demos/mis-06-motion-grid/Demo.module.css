@@ -1,0 +1,74 @@
+/* src/demos/mis-06-motion-grid/Demo.module.css */
+
+.demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 360px;
+  padding: 40px 20px;
+  background: #f8f8f7;
+  color: #171717;
+}
+
+.statusButton {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  width: 160px;
+  height: 52px;
+  padding: 0 13px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 9px;
+  background: #171717;
+  color: #fff;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  flex: 0 0 auto;
+  grid-template-columns: repeat(5, 3px);
+  grid-template-rows: repeat(5, 3px);
+  gap: 3px;
+  width: 27px;
+  height: 27px;
+}
+
+.cell {
+  display: block;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+}
+
+.labelWindow {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: 24px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.label {
+  display: block;
+  color: #f5f5f5;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+@media (max-width: 480px) {
+  .demo {
+    min-height: 320px;
+  }
+}
