@@ -54,6 +54,7 @@ import Graph01 from "./graph-01/Demo";
 import Graph02 from "./graph-02/Demo";
 import Heatmap01 from "./heatmap-01/Demo";
 import Heatmap02 from "./heatmap-02/Demo";
+import Heart01 from "./heart-01/Demo";
 import Hover01 from "./hover-01/Demo";
 import Icon01 from "./icon-01/Demo";
 import IosDock01 from "./ios-dock-01/Demo";
@@ -76,6 +77,7 @@ import Nav03 from "./nav-03/Demo";
 import Nav04 from "./nav-04/Demo";
 import Nav05 from "./nav-05/Demo";
 import Norden from "./norden/Demo";
+import NumberCount01 from "./number-count-01/Demo";
 import NumberRoll01 from "./number-roll-01/Demo";
 import NumberRoll02 from "./number-roll-02/Demo";
 import NumberRoll03 from "./number-roll-03/Demo";
@@ -157,6 +159,7 @@ const demos = {
   "graph-02": Graph02,
   "heatmap-01": Heatmap01,
   "heatmap-02": Heatmap02,
+  "heart-01": Heart01,
   "hover-01": Hover01,
   "icon-01": Icon01,
   "ios-dock-01": IosDock01,
@@ -176,6 +179,7 @@ const demos = {
   "nav-04": Nav04,
   "nav-05": Nav05,
   norden: Norden,
+  "number-count-01": NumberCount01,
   "number-roll-01": NumberRoll01,
   "number-roll-02": NumberRoll02,
   "number-roll-03": NumberRoll03,

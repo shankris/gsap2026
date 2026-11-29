@@ -1,0 +1,125 @@
+/* src/demos/heart-01/Demo.module.css */
+
+.demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px;
+  box-sizing: border-box;
+}
+
+.buttonWrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+}
+
+.likeButton {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-width: 94px;
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid #d8dee9;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #30343a;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.likeButton:hover {
+  background: #f5f6f8;
+  border-color: #c5cbd4;
+}
+
+.likeButton:active {
+  background: #eef0f3;
+}
+
+.likeButton:focus-visible {
+  outline: 2px solid #3977e8;
+  outline-offset: 3px;
+}
+
+.heartIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  position: relative;
+}
+
+.unlikedHeart {
+  color: #555b65;
+  transition: color 200ms ease;
+}
+
+.likedHeart {
+  color: #ef4444;
+  transition: color 200ms ease;
+}
+
+.label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  min-width: 34px;
+  overflow: hidden;
+}
+
+.particleLayer {
+  position: absolute;
+  top: 50%;
+  left: 22px;
+  /* Adjust to the heart's center */
+  width: 1px;
+  height: 1px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ef4444;
+  pointer-events: none;
+}
+
+.particle:nth-child(3n) {
+  width: 5px;
+  height: 5px;
+}
+
+.particle:nth-child(4n) {
+  width: 4px;
+  height: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .likeButton,
+  .unlikedHeart,
+  .likedHeart {
+    transition: none;
+  }
+}

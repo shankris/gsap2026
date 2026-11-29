@@ -1303,5 +1303,31 @@
     "date": "2026-11-29",
     "golive": false,
     "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-108",
+    "slug": "heart-01",
+    "name": "Particle Heart Like",
+    "description": "An animated like button with a heart pulse and a burst of particles when clicked.",
+    "tech": "Motion",
+    "star": 1,
+    "category": "Effects",
+    "status": "ready",
+    "date": "2026-11-29",
+    "golive": false,
+    "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-109",
+    "slug": "number-count-01",
+    "name": "Counting Number",
+    "description": "A smooth counting animation that transitions from a starting value to a target number, with support for decimals and replay.",
+    "tech": "Motion",
+    "star": 1,
+    "category": "Text",
+    "status": "ready",
+    "date": "2026-11-29",
+    "golive": false,
+    "ribbon": "WIP"
   }
 ]
