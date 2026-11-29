@@ -1251,5 +1251,18 @@
     "date": "2026-11-29",
     "golive": false,
     "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-104",
+    "slug": "stepper-01",
+    "name": "Animated Number Stepper",
+    "description": "A compact number stepper with plus and minus controls and a smooth directional sliding animation.",
+    "tech": "Motion",
+    "star": 1,
+    "category": "Buttons",
+    "status": "ready",
+    "date": "2026-11-29",
+    "golive": false,
+    "ribbon": "WIP"
   }
 ]

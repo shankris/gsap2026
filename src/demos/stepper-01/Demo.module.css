@@ -1,0 +1,79 @@
+/* src/demos/stepper-01/Demo.module.css */
+
+.demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+.stepper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 203px;
+  min-width: 203px;
+  height: 52px;
+  overflow: hidden;
+  border: 1px solid #d8dee9;
+  border-radius: 12px;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.button {
+  position: relative;
+  display: flex;
+  flex: 0 0 56px;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 100%;
+  padding: 14px 16px;
+  overflow: hidden;
+  border: none;
+  outline: none;
+  background: #e6e9ec;
+  color: #2d264b;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.button svg {
+  display: block;
+  flex: 0 0 auto;
+}
+
+.countDisplay {
+  position: relative;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  min-width: 40px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.count {
+  position: absolute;
+  margin: 0;
+  color: #1f2123;
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: normal;
+  white-space: nowrap;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

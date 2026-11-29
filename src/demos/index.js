@@ -91,6 +91,7 @@ import Slider01 from "./slider-01/Demo";
 import SliderNocturne from "./slider-nocturne/Demo";
 import SplitScreen01 from "./split-screen-01/Demo";
 import Sort01 from "./sort-01/Demo";
+import Stepper01 from "./stepper-01/Demo";
 import Tab01 from "./tab-01/Demo";
 import Tab02 from "./tab-02/Demo";
 import Table01 from "./table-01/Demo";
@@ -205,6 +206,7 @@ const demos = {
   "cards-06": Cards06,
   "doc-01": Doc01,
   "tab-02": Tab02,
+  "stepper-01": Stepper01,
 };
 
 export default demos;
