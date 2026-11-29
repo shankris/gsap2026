@@ -1,0 +1,42 @@
+[
+  {
+    "id": "james",
+    "name": "James",
+    "avatar": "/demos/users-03/1m.jpg"
+  },
+  {
+    "id": "oliver",
+    "name": "Oliver",
+    "avatar": "/demos/users-03/2m.jpg"
+  },
+  {
+    "id": "emma",
+    "name": "Emma",
+    "avatar": "/demos/users-03/3f.jpg"
+  },
+  {
+    "id": "lucas",
+    "name": "Lucas",
+    "avatar": "/demos/users-03/4m.jpg"
+  },
+  {
+    "id": "sophie",
+    "name": "Sophie",
+    "avatar": "/demos/users-03/7f.jpg"
+  },
+  {
+    "id": "henry",
+    "name": "Henry",
+    "avatar": "/demos/users-03/6m.jpg"
+  },
+  {
+    "id": "rahul",
+    "name": "Rahul",
+    "avatar": "/demos/users-03/8m.jpg"
+  },
+  {
+    "id": "anna",
+    "name": "Anna",
+    "avatar": "/demos/users-03/9f.jpg"
+  }
+]

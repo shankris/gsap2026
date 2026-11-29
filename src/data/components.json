@@ -1151,7 +1151,7 @@
   {
     "id": "GSAP-096",
     "slug": "users-01",
-    "name": "User Avatar Stack",
+    "name": "User Avatar Stack 1",
     "description": "An overlapping user avatar stack with interactive hover scaling and name labels.",
     "tech": "GSAP",
     "star": 2,
@@ -1164,7 +1164,7 @@
   {
     "id": "GSAP-097",
     "slug": "users-02-mac",
-    "name": "macOS Avatar Stack",
+    "name": "User Avatar Stack 2 - MacOS Inspired",
     "description": "An interactive avatar stack inspired by the macOS Dock, with spring expansion and proximity-based magnification.",
     "tech": "Framer Motion",
     "star": 2,
@@ -1210,6 +1210,45 @@
     "category": "Tabs",
     "status": "ready",
     "date": "2026-11-28",
+    "golive": false,
+    "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-101",
+    "slug": "users-03",
+    "name": "User Avatar Stack 3",
+    "description": "An animated participant card that expands from a compact avatar stack into a grid of attendees, with shared layout transitions and a speaking indicator.",
+    "tech": "Motion",
+    "star": 4,
+    "category": "Users",
+    "status": "ready",
+    "date": "2026-11-29",
+    "golive": false,
+    "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-102",
+    "slug": "doc-01",
+    "name": "PDF Action Card",
+    "description": "An interactive PDF file card with animated actions to view file details, download or delete a document, and confirm deletion.",
+    "tech": "Motion",
+    "star": 3,
+    "category": "Cards",
+    "status": "ready",
+    "date": "2026-11-29",
+    "golive": false,
+    "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-103",
+    "slug": "tab-02",
+    "name": "Four Item Tabs",
+    "description": "A four-item tab navigation component with a smooth sliding active indicator.",
+    "tech": "Motion",
+    "star": 1,
+    "category": "Tabs",
+    "status": "ready",
+    "date": "2026-11-29",
     "golive": false,
     "ribbon": "WIP"
   }

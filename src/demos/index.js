@@ -40,6 +40,7 @@ import Clock01World from "./clock-01-world/Demo";
 import Counter01 from "./counter-01/Demo";
 import DarkMode01 from "./darkMode-01/Demo";
 import Datepicker01 from "./datepicker-01/Demo";
+import Doc01 from "./doc-01/Demo";
 import Drawer01 from "./drawer-01/Demo";
 import Dropdown01 from "./dropdown-01/Demo";
 import Dropdown02 from "./dropdown-02/Demo";
@@ -91,10 +92,12 @@ import SliderNocturne from "./slider-nocturne/Demo";
 import SplitScreen01 from "./split-screen-01/Demo";
 import Sort01 from "./sort-01/Demo";
 import Tab01 from "./tab-01/Demo";
+import Tab02 from "./tab-02/Demo";
 import Table01 from "./table-01/Demo";
 import Text01Scramble from "./text-01-scramble/Demo";
 import Users01 from "./users-01/Demo";
 import Users02Mac from "./users-02-mac/Demo";
+import Users03 from "./users-03/Demo";
 import WelcomeLoader from "./welcome-loader/Demo";
 import Widget01 from "./widget-01/Demo";
 import Widget02 from "./widget-02/Demo";
@@ -198,7 +201,10 @@ const demos = {
   "ripple-01": Ripple01,
   "users-01": Users01,
   "users-02-mac": Users02Mac,
+  "users-03": Users03,
   "cards-06": Cards06,
+  "doc-01": Doc01,
+  "tab-02": Tab02,
 };
 
 export default demos;
