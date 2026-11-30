@@ -1,0 +1,89 @@
+/* src/demos/text-08-swap/Demo.module.css */
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 32px;
+  width: 100%;
+  min-height: 100vh;
+  background: #f5f5f2;
+  padding: 40px 24px;
+}
+
+.demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 90px;
+}
+
+.wordContainer {
+  display: inline-grid;
+  justify-items: start;
+  color: #292930;
+  font-size: 42px;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.sizer {
+  grid-column: 1;
+  grid-row: 1;
+  visibility: hidden;
+  white-space: nowrap;
+}
+
+.animatedWord {
+  grid-column: 1;
+  grid-row: 1;
+  display: block;
+  width: 0;
+  white-space: nowrap;
+}
+
+.word {
+  display: inline-flex;
+  overflow: hidden;
+}
+
+.character {
+  display: inline-block;
+  white-space: pre;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.controls label {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  color: #777780;
+  font-size: 11px;
+}
+
+.controls select {
+  height: 32px;
+  min-width: 85px;
+  padding: 0 8px;
+  border: 1px solid #dedee3;
+  border-radius: 6px;
+  background: #fff;
+  color: #33333b;
+  font-family: inherit;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .wordContainer {
+    font-size: 34px;
+  }
+}

@@ -1,0 +1,111 @@
+/* src/demos/text-03-split/Demo.module.css */
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  width: 100%;
+  min-height: 100vh;
+  background: #f5f5f2;
+  padding: 40px 24px;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.controlGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 3px;
+  border: 1px solid #e3e3e8;
+  border-radius: 7px;
+  background: #f7f7f8;
+}
+
+.controlGroup button {
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #777780;
+  font-family: inherit;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.controlGroup button.active {
+  background: #fff;
+  color: #292930;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 10%);
+}
+
+.demo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 120px;
+}
+
+.text {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  color: #292930;
+  font-size: 38px;
+  font-weight: 650;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.text span {
+  display: inline-block;
+  transform-origin: center;
+}
+
+.lines {
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.replay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid #dedee3;
+  border-radius: 6px;
+  background: transparent;
+  color: #33333b;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.replay:hover {
+  background: #f3f3f5;
+}
+
+@media (max-width: 600px) {
+  .text {
+    font-size: 30px;
+  }
+
+  .lines {
+    font-size: 17px;
+  }
+}

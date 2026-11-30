@@ -32,6 +32,7 @@ import Cards03 from "./cards-03/Demo";
 import Cards04 from "./cards-04/Demo";
 import Cards05 from "./cards-05/Demo";
 import Cards06 from "./cards-06/Demo";
+import Cards07Stagger from "./cards-07-stagger/Demo";
 import Carousel01 from "./carousel-01/Demo";
 import Carousel02 from "./carousel-02/Demo";
 import Carousel03 from "./carousel-03/Demo";
@@ -51,7 +52,6 @@ import Dropdown01 from "./dropdown-01/Demo";
 import Dropdown02 from "./dropdown-02/Demo";
 import Dropdown03 from "./dropdown-03/Demo";
 import Dropdown04 from "./dropdown-04/Demo";
-import Dropdown05 from "./dropdown-05/Demo";
 import ElectricBorder from "./electric-border/Demo";
 import Filter01 from "./filter-01/Demo";
 import FlipAccordion01 from "./flip-accordion-01/Demo";
@@ -117,9 +117,17 @@ import Star01Github from "./star-01-github/Demo";
 import Tab01 from "./tab-01/Demo";
 import Tab02 from "./tab-02/Demo";
 import Tab03 from "./tab-03/Demo";
+import Tab04 from "./tab-04/Demo";
 import Table01 from "./table-01/Demo";
 import Telephone01 from "./telephone-01/Demo";
 import Text01Scramble from "./text-01-scramble/Demo";
+import Text02Highlight from "./text-02-highlight/Demo";
+import Text03Split from "./text-03-split/Demo";
+import Text04Shimmer from "./text-04-shimmer/Demo";
+import Text05Rotate from "./text-05-rotate/Demo";
+import Text06Gradient from "./text-06-gradient/Demo";
+import Text07Split from "./text-07-split/Demo";
+import Text08Swap from "./text-08-swap/Demo";
 import Toast01 from "./toast-01/Demo";
 import Tooltip01 from "./tooltip-01/Demo";
 import Users01 from "./users-01/Demo";
@@ -161,6 +169,7 @@ const demos = {
   "cards-03": Cards03,
   "cards-04": Cards04,
   "cards-05": Cards05,
+  "cards-07-stagger": Cards07Stagger,
   "carousel-01": Carousel01,
   "carousel-02": Carousel02,
   "carousel-03": Carousel03,
@@ -178,7 +187,7 @@ const demos = {
   "dropdown-02": Dropdown02,
   "dropdown-03": Dropdown03,
   "dropdown-04": Dropdown04,
-  "dropdown-05": Dropdown05,
+
   "electric-border": ElectricBorder,
   "filter-01": Filter01,
   "flip-accordion-01": FlipAccordion01,
@@ -238,7 +247,15 @@ const demos = {
   "tab-01": Tab01,
   "tab-02": Tab02,
   "tab-03": Tab03,
+  "tab-04": Tab04,
   "table-01": Table01,
+  "text-02-highlight": Text02Highlight,
+  "text-03-split": Text03Split,
+  "text-04-shimmer": Text04Shimmer,
+  "text-05-rotate": Text05Rotate,
+  "text-06-gradient": Text06Gradient,
+  "text-07-split": Text07Split,
+  "text-08-swap": Text08Swap,
   "toast-01": Toast01,
   "tooltip-01": Tooltip01,
   "welcome-loader": WelcomeLoader,

@@ -1,0 +1,66 @@
+/* src/demos/cards-07-stagger/Demo.module.css */
+
+.stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  width: 100%;
+  min-height: 100vh;
+  background: #f5f5f2;
+  padding: 40px 24px;
+}
+
+.cards {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 80px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: var(--accent, #e9e9ef);
+  color: var(--accent-foreground, #34343d);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.replay {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid #dedee3;
+  border-radius: 6px;
+  background: transparent;
+  color: #33333b;
+  font-family: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 200ms ease;
+}
+
+.replay:hover {
+  background: #f5f5f7;
+}
+
+@media (max-width: 480px) {
+  .cards {
+    gap: 8px;
+  }
+
+  .card {
+    width: 88px;
+    height: 76px;
+  }
+}
