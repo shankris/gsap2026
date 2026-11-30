@@ -1,0 +1,851 @@
+/* src/demos/sidebar-02/Demo.module.css */
+
+.demo {
+  width: 100%;
+  min-height: 100vh;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f5f5f2;
+  color: #202124;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.appShell {
+  position: relative;
+  display: flex;
+  width: 100%;
+  max-width: 1050px;
+  height: 600px;
+  overflow: hidden;
+  background: #fff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.sidebar {
+  position: relative;
+  z-index: 5;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  height: 100%;
+  overflow: visible;
+  background: #fff;
+  border-right: 1px solid #e8e9ec;
+}
+
+.sidebarHeader {
+  padding: 12px 10px 10px;
+}
+
+.teamArea,
+.userArea {
+  position: relative;
+}
+
+.teamButton,
+.userButton {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #24262b;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.teamButton {
+  min-height: 48px;
+  gap: 9px;
+  padding: 6px;
+}
+
+.teamButton:hover,
+.userButton:hover {
+  background: #f3f4f6;
+}
+
+.teamLogo {
+  display: flex;
+  flex: 0 0 34px;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 7px;
+  background: #202124;
+  color: #fff;
+}
+
+.teamInfo,
+.userInfo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.teamInfo strong,
+.userInfo strong {
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.teamInfo small,
+.userInfo small {
+  overflow: hidden;
+  margin-top: 3px;
+  color: #858991;
+  font-size: 10px;
+  text-overflow: ellipsis;
+}
+
+.teamChevron {
+  flex: 0 0 auto;
+  margin-left: auto;
+  color: #777d86;
+}
+
+.sidebarContent {
+  flex: 1;
+  min-height: 0;
+  padding: 8px 10px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.sidebarContent::-webkit-scrollbar {
+  display: none;
+}
+
+.groupLabel,
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 9px;
+  color: #92969e;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.mainNav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.navGroup {
+  min-width: 0;
+}
+
+.navButton,
+.projectButton,
+.moreProjects {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  height: 34px;
+  gap: 10px;
+  padding: 0 9px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #555a63;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color 0.18s ease,
+    background 0.18s ease;
+}
+
+.navButton>svg,
+.projectButton>svg,
+.moreProjects>svg {
+  flex: 0 0 auto;
+  color: #777d86;
+}
+
+.navButton:hover,
+.projectButton:hover,
+.moreProjects:hover {
+  background: #f4f5f6;
+  color: #202124;
+}
+
+.navButtonOpen {
+  color: #25272c;
+}
+
+.navButtonOpen>svg:first-child {
+  color: #454951;
+}
+
+.navButton>span:nth-child(2),
+.projectButton>span,
+.moreProjects>span {
+  overflow: hidden;
+  flex: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.navChevron {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  color: #92969e;
+}
+
+.submenu {
+  overflow: hidden;
+}
+
+.submenuInner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 3px 0 5px 17px;
+  padding: 1px 0 1px 13px;
+}
+
+.submenuInner::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 1px;
+  background: #e7e8eb;
+  content: "";
+}
+
+.submenuButton {
+  display: block;
+  width: 100%;
+  height: 29px;
+  padding: 0 10px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #777c85;
+  font-size: 11px;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: 0.18s ease;
+}
+
+.submenuButton:hover {
+  background: #f4f5f6;
+  color: #292c31;
+}
+
+.submenuActive {
+  background: #f0f1f3;
+  color: #202124;
+  font-weight: 600;
+}
+
+.projectsSection {
+  margin-top: 18px;
+}
+
+.sectionHeading {
+  justify-content: space-between;
+  height: 28px;
+  margin-bottom: 2px;
+}
+
+.projectRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.projectButton {
+  flex: 1;
+  height: 33px;
+}
+
+.projectActions {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.moreButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 25px;
+  height: 25px;
+  margin-right: 4px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #858991;
+  opacity: 0;
+  cursor: pointer;
+  transition: 0.18s ease;
+}
+
+.projectRow:hover .moreButton,
+.moreButton:focus-visible {
+  opacity: 1;
+}
+
+.moreButton:hover {
+  background: #e9eaed;
+  color: #303238;
+}
+
+.moreProjects {
+  margin-top: 2px;
+  color: #777c85;
+}
+
+.sidebarFooter {
+  padding: 10px;
+  border-top: 1px solid #eceef0;
+}
+
+.userButton {
+  min-height: 46px;
+  gap: 9px;
+  padding: 5px;
+}
+
+.avatar {
+  display: flex;
+  flex: 0 0 32px;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid #e1e3e6;
+  border-radius: 7px;
+  background: #e9e9ec;
+  color: #555963;
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.userButton>svg {
+  flex: 0 0 auto;
+  color: #777d86;
+}
+
+/* Dropdowns */
+
+.dropdown {
+  position: absolute;
+  z-index: 30;
+  min-width: 190px;
+  padding: 5px;
+  border: 1px solid #e6e7e9;
+  border-radius: 8px;
+  background: #fff;
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.1),
+    0 2px 5px rgba(0, 0, 0, 0.04);
+  transform-origin: top left;
+}
+
+.teamDropdown {
+  top: 54px;
+  left: 0;
+  width: 225px;
+}
+
+.projectDropdown {
+  top: 28px;
+  right: 0;
+  width: 180px;
+}
+
+.userDropdown {
+  bottom: 54px;
+  left: 0;
+  width: 225px;
+}
+
+.dropdownLabel {
+  padding: 7px 9px;
+  color: #969aa2;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.teamOption {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: 34px;
+  gap: 8px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #444850;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.teamOption:hover,
+.dropdownOption:hover {
+  background: #f3f4f6;
+}
+
+.teamOption small {
+  margin-left: auto;
+  color: #a0a3aa;
+  font-size: 10px;
+}
+
+.teamOptionIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 23px;
+  height: 23px;
+  border: 1px solid #e6e7e9;
+  border-radius: 5px;
+  color: #60656e;
+}
+
+.optionCheck {
+  margin-left: auto;
+  color: #4c8b65;
+}
+
+.dropdownOption {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 32px;
+  gap: 9px;
+  padding: 0 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #4e535c;
+  font-size: 11px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dropdownOption svg {
+  flex: 0 0 auto;
+  color: #777d86;
+}
+
+.dropdownOption span {
+  flex: 1;
+}
+
+.dropdownOption.danger,
+.dropdownOption.danger svg {
+  color: #c34c4c;
+}
+
+.dropdownDivider {
+  height: 1px;
+  margin: 5px 2px;
+  background: #eceef0;
+}
+
+.userDropdownHeader {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 6px 9px;
+}
+
+.userDropdownHeader>span:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.userDropdownHeader strong {
+  color: #35383e;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.userDropdownHeader small {
+  margin-top: 3px;
+  color: #8a8e96;
+  font-size: 10px;
+}
+
+/* Main content */
+
+.main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  background: #fff;
+}
+
+.topbar {
+  display: flex;
+  flex: 0 0 52px;
+  align-items: center;
+  gap: 14px;
+  padding: 0 20px;
+  border-bottom: 1px solid #eceef0;
+}
+
+.toggleButton,
+.topbarIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #656a73;
+  cursor: pointer;
+  transition: background 0.18s ease;
+}
+
+.toggleButton:hover,
+.topbarIcon:hover {
+  background: #f1f2f4;
+  color: #25272c;
+}
+
+.breadcrumb {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  gap: 7px;
+  color: #969aa2;
+  font-size: 11px;
+}
+
+.breadcrumb strong {
+  overflow: hidden;
+  color: #3d4148;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.topbarRight {
+  display: flex;
+  gap: 5px;
+  margin-left: auto;
+}
+
+.topbarIcon {
+  width: 29px;
+  height: 29px;
+}
+
+.mainContent {
+  flex: 1;
+  padding: 38px 34px;
+  overflow-y: auto;
+}
+
+.welcomeEyebrow {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #92969e;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+}
+
+.statusDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #69a77c;
+}
+
+.mainContent h2 {
+  margin: 13px 0 7px;
+  color: #25272c;
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.mainContent>p {
+  margin: 0;
+  color: #858a93;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.contentCards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 30px;
+}
+
+.contentCard {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 125px;
+  padding: 14px;
+  border: 1px solid #e9eaed;
+  border-radius: 8px;
+  background: #fff;
+}
+
+.cardIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 29px;
+  height: 29px;
+  margin-bottom: 12px;
+  border-radius: 6px;
+  background: #f1f2f4;
+  color: #656a73;
+}
+
+.contentCard>small {
+  color: #858a93;
+  font-size: 10px;
+}
+
+.contentCard>strong {
+  margin-top: 4px;
+  color: #272a30;
+  font-size: 21px;
+  font-weight: 600;
+}
+
+.cardFoot {
+  margin-top: 5px;
+  color: #a0a3aa;
+  font-size: 9px;
+}
+
+.activityCard {
+  margin-top: 22px;
+  padding: 16px;
+  border: 1px solid #e9eaed;
+  border-radius: 8px;
+}
+
+.activityHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.activityHeader>div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.activityHeader strong {
+  color: #34373d;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.activityHeader small {
+  color: #969aa2;
+  font-size: 9px;
+}
+
+.activityHeader button {
+  border: 0;
+  background: transparent;
+  color: #656a73;
+  font-size: 10px;
+  cursor: pointer;
+}
+
+.activityRow {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  gap: 10px;
+  border-top: 1px solid #f0f1f3;
+}
+
+.activityIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 27px;
+  height: 27px;
+  border-radius: 6px;
+  background: #f3f4f6;
+  color: #747984;
+}
+
+.activityText {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+}
+
+.activityText strong {
+  overflow: hidden;
+  color: #4b5058;
+  font-size: 10px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.activityText small {
+  color: #999da5;
+  font-size: 9px;
+}
+
+.activityRow time {
+  flex: 0 0 auto;
+  color: #a0a3aa;
+  font-size: 9px;
+}
+
+.mobileBackdrop {
+  display: none;
+}
+
+/* Collapsed sidebar */
+
+.collapsed .sidebarHeader {
+  padding-right: 8px;
+  padding-left: 8px;
+}
+
+.collapsed .sidebarContent {
+  padding-right: 8px;
+  padding-left: 8px;
+}
+
+.collapsed .sidebarFooter {
+  padding-right: 7px;
+  padding-left: 7px;
+}
+
+.collapsed .teamButton,
+.collapsed .userButton {
+  justify-content: center;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.collapsed .navButton,
+.collapsed .projectButton,
+.collapsed .moreProjects {
+  justify-content: center;
+  padding-right: 0;
+  padding-left: 0;
+}
+
+.collapsed .projectsSection {
+  margin-top: 18px;
+}
+
+.collapsed .projectRow {
+  justify-content: center;
+}
+
+.collapsed .projectButton {
+  flex: 0 0 100%;
+}
+
+/* Responsive */
+
+@media (max-width: 700px) {
+  .demo {
+    min-height: 580px;
+    padding: 10px;
+  }
+
+  .appShell {
+    height: 560px;
+  }
+
+  .sidebar {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    width: 252px !important;
+    transform: translateX(-100%);
+    transition: transform 0.25s ease;
+  }
+
+  .sidebar.mobileOpen {
+    transform: translateX(0);
+  }
+
+  .mobileBackdrop {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    display: block;
+    border: 0;
+    background: rgba(20, 22, 26, 0.25);
+  }
+
+  .mainContent {
+    padding: 28px 20px;
+  }
+
+  .contentCards {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 22px;
+  }
+
+  .contentCard {
+    min-height: 100px;
+  }
+
+  .topbar {
+    padding: 0 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .activityRow time {
+    display: none;
+  }
+
+  .mainContent h2 {
+    font-size: 21px;
+  }
+}

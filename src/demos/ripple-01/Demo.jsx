@@ -11,6 +11,7 @@ const rippleButtons = [
   { id: "radial", label: "Radial Gradient" },
   { id: "polygon", label: "Polygon Ripple" },
   { id: "linear", label: "Linear Gradient" },
+  { id: "animate", label: "Ripple Button" },
 ];
 
 function RippleButton({ id, label }) {
@@ -167,6 +168,66 @@ function RippleButton({ id, label }) {
   );
 }
 
+function AnimateRippleButton({ label, tapScale = 0.97 }) {
+  const buttonRef = useRef(null);
+
+  const handleClick = (event) => {
+    const button = buttonRef.current;
+    if (!button) return;
+
+    const rect = button.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+
+    const radius = Math.hypot(Math.max(x, rect.width - x), Math.max(y, rect.height - y));
+
+    const ripple = document.createElement("span");
+
+    ripple.className = styles.animateRipple;
+
+    gsap.set(ripple, {
+      width: radius * 2,
+      height: radius * 2,
+      left: x - radius,
+      top: y - radius,
+      scale: 0,
+      opacity: 0.65,
+    });
+
+    button.appendChild(ripple);
+
+    gsap.to(ripple, {
+      scale: 1,
+      opacity: 0,
+      duration: 0.75,
+      ease: "power1.out",
+      onComplete: () => {
+        ripple.remove();
+      },
+    });
+  };
+
+  return (
+    <button
+      ref={buttonRef}
+      className={styles.animateButton}
+      type='button'
+      onClick={handleClick}
+      onPointerDown={(event) => {
+        event.currentTarget.style.transform = `scale(${tapScale})`;
+      }}
+      onPointerUp={(event) => {
+        event.currentTarget.style.transform = "scale(1)";
+      }}
+      onPointerLeave={(event) => {
+        event.currentTarget.style.transform = "scale(1)";
+      }}
+    >
+      <span className={styles.buttonLabel}>{label}</span>
+    </button>
+  );
+}
+
 export default function Demo() {
   return (
     <main className={styles.stage}>
@@ -178,13 +239,20 @@ export default function Demo() {
         </header>
 
         <div className={styles.buttonGrid}>
-          {rippleButtons.map((button) => (
-            <RippleButton
-              key={button.id}
-              id={button.id}
-              label={button.label}
-            />
-          ))}
+          {rippleButtons.map((button) =>
+            button.id === "animate" ? (
+              <AnimateRippleButton
+                key={button.id}
+                label={button.label}
+              />
+            ) : (
+              <RippleButton
+                key={button.id}
+                id={button.id}
+                label={button.label}
+              />
+            ),
+          )}
         </div>
       </section>
     </main>

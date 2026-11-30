@@ -3,7 +3,6 @@
 import components from "@/data/components.json";
 import styles from "./page.module.css";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowUpRight } from "lucide-react";
 import Screenshot from "@/components/Screenshot";
 import CardMetadata from "@/components/CardMetadata";
@@ -24,6 +23,32 @@ function formatDate(dateString) {
 }
 
 /* --------------------------------------------------
+Component Statistics
+-------------------------------------------------- */
+
+// Total number of components
+const totalComponents = components.length;
+
+// Components added in the last 10 calendar days
+function getNewComponents() {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const cutoff = new Date(today);
+  cutoff.setDate(today.getDate() - 9);
+
+  return components.filter((component) => {
+    if (!component.date) return false;
+
+    const addedDate = new Date(`${component.date}T00:00:00`);
+
+    return !Number.isNaN(addedDate.getTime()) && addedDate >= cutoff && addedDate <= today;
+  }).length;
+}
+
+const newComponents = getNewComponents();
+
+/* --------------------------------------------------
 Main Page
 -------------------------------------------------- */
 
@@ -32,17 +57,20 @@ export default function HomePage() {
     <main className={styles.page}>
       <header className={styles.header}>
         <div>
-          <p className={styles.eyebrow}>COMPONENT LIBRARY</p>
-          <h1>GSAP - Next Js Components</h1>
-          <p className={styles.subtitle}>A collection of GSAP animations and interactive demos.</p>
+          <p className={styles.eyebrow}>Next JS - React</p>
+          <h1 className={styles.pageTitle}>UI Toolbox</h1>
+          <p className={styles.subtitle}>A collection of reusable interactive components.</p>
+        </div>
+
+        {/* Component Statistics */}
+        <div className={styles.componentStats}>
+          <span className={styles.statsLabel}>Components</span>
+          <span className={styles.statsCount}>{totalComponents}</span>
+          {newComponents > 0 && <span className={styles.statsNew}>{newComponents} New</span>}
         </div>
       </header>
 
       <section className={styles.library}>
-        {/* <div className={styles.sectionHeader}>
-          <h2>All Components</h2>
-        </div> */}
-
         {components.length === 0 ? (
           <div className={styles.emptyState}>
             <h3>No components yet</h3>
@@ -55,10 +83,24 @@ export default function HomePage() {
                 className={styles.componentCard}
                 key={component.id}
               >
-                <Screenshot
-                  slug={component.slug}
-                  name={component.name}
-                />
+                {component.status === "ready" ? (
+                  <Link
+                    href={`/${component.slug}`}
+                    className={styles.screenshotLink}
+                    aria-label={`Preview ${component.name}`}
+                    title={`Preview ${component.name}`}
+                  >
+                    <Screenshot
+                      slug={component.slug}
+                      name={component.name}
+                    />
+                  </Link>
+                ) : (
+                  <Screenshot
+                    slug={component.slug}
+                    name={component.name}
+                  />
+                )}
 
                 <div className={styles.cardContent}>
                   <div className={styles.cardHeader}>

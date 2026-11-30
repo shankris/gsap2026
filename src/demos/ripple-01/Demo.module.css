@@ -136,3 +136,44 @@
     scroll-behavior: auto;
   }
 }
+
+.animateButton {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  min-height: 150px;
+  padding: 24px;
+  border: 0;
+  border-radius: 5px;
+  background: #ffffff;
+  color: #0c7cd5;
+  cursor: pointer;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+  transition: transform 150ms ease;
+}
+
+.animateButton .buttonLabel {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.animateRipple {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  background: #0c7cd5;
+  pointer-events: none;
+  z-index: 0;
+  transform-origin: center;
+}
+
+.animateButton:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}

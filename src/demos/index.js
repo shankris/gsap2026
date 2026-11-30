@@ -20,7 +20,6 @@ import Button03Float from "./button-03-float/Demo";
 import Button04Toggle from "./button-04-toggle/Demo";
 import Button05Icon from "./button-05-icon/Demo";
 import Button06Copy from "./button-06-copy/Demo";
-import Button07Ani from "./button-07-ani/Demo";
 import Calendar01 from "./calendar-01/Demo";
 import Calendar02 from "./calendar-02/Demo";
 import CardStack01 from "./card-stack-01/Demo";
@@ -51,6 +50,8 @@ import Drawer01 from "./drawer-01/Demo";
 import Dropdown01 from "./dropdown-01/Demo";
 import Dropdown02 from "./dropdown-02/Demo";
 import Dropdown03 from "./dropdown-03/Demo";
+import Dropdown04 from "./dropdown-04/Demo";
+import Dropdown05 from "./dropdown-05/Demo";
 import ElectricBorder from "./electric-border/Demo";
 import Filter01 from "./filter-01/Demo";
 import FlipAccordion01 from "./flip-accordion-01/Demo";
@@ -85,6 +86,7 @@ import Nav02 from "./nav-02/Demo";
 import Nav03 from "./nav-03/Demo";
 import Nav04 from "./nav-04/Demo";
 import Nav05 from "./nav-05/Demo";
+import Nav06Phone from "./nav-06-phone/Demo";
 import Norden from "./norden/Demo";
 import NumberCount01 from "./number-count-01/Demo";
 import NumberRoll01 from "./number-roll-01/Demo";
@@ -103,6 +105,8 @@ import Scroll01 from "./scroll-01/Demo";
 import Showcase01 from "./showcase-01/Demo";
 import Showcase1 from "./showcase1/Demo";
 import Site01 from "./site-01/Demo";
+import Sidebar01 from "./sidebar-01/Demo";
+import Sidebar02 from "./sidebar-02/Demo";
 import SkillNexus from "./skill-nexus/Demo";
 import Slider01 from "./slider-01/Demo";
 import SliderNocturne from "./slider-nocturne/Demo";
@@ -148,7 +152,6 @@ const demos = {
   "button-04-toggle": Button04Toggle,
   "button-05-icon": Button05Icon,
   "button-06-copy": Button06Copy,
-  "button-07-ani": Button07Ani,
   "card-stack-01": CardStack01,
   "card-stack-02": CardStack02,
   "card-stack-03": CardStack03,
@@ -174,6 +177,8 @@ const demos = {
   "dropdown-01": Dropdown01,
   "dropdown-02": Dropdown02,
   "dropdown-03": Dropdown03,
+  "dropdown-04": Dropdown04,
+  "dropdown-05": Dropdown05,
   "electric-border": ElectricBorder,
   "filter-01": Filter01,
   "flip-accordion-01": FlipAccordion01,
@@ -205,6 +210,7 @@ const demos = {
   "nav-03": Nav03,
   "nav-04": Nav04,
   "nav-05": Nav05,
+  "nav-06-phone": Nav06Phone,
   norden: Norden,
   "number-count-01": NumberCount01,
   "number-roll-01": NumberRoll01,
@@ -220,6 +226,8 @@ const demos = {
   "scroll-01": Scroll01,
   "showcase-01": Showcase01,
   showcase1: Showcase1,
+  "sidebar-01": Sidebar01,
+  "sidebar-02": Sidebar02,
   "site-01": Site01,
   "sort-01": Sort01,
   "skill-nexus": SkillNexus,
