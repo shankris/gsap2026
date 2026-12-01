@@ -1,0 +1,124 @@
+/* src/demos/toggle-01/Demo.module.css */
+
+.demo {
+  width: 100%;
+  min-height: 100vh;
+  background: #f5f5f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: var(--toggle-gap, 8px);
+}
+
+.group[data-orientation="vertical"] {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #52525b;
+  cursor: pointer;
+  outline: none;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease,
+    border-color 160ms ease;
+}
+
+.toggle:hover {
+  background: #f1f1f3;
+}
+
+.toggle[data-active="true"] {
+  color: #202024;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid #9299a5;
+  outline-offset: 2px;
+}
+
+.activeBackground {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 6px;
+  background: #f0f0f2;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+}
+
+.icon {
+  position: relative;
+  z-index: 1;
+  width: 16px;
+  height: 16px;
+  stroke-width: 2;
+}
+
+/* Sizes */
+
+.group[data-size="sm"] .toggle {
+  width: 30px;
+  height: 30px;
+  border-radius: 6px;
+}
+
+.group[data-size="sm"] .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.group[data-size="default"] .toggle {
+  width: 36px;
+  height: 36px;
+}
+
+.group[data-size="lg"] .toggle {
+  width: 42px;
+  height: 42px;
+}
+
+.group[data-size="lg"] .icon {
+  width: 18px;
+  height: 18px;
+}
+
+/* Variants */
+
+.group[data-variant="outline"] .toggle {
+  border-color: #dedee3;
+  background: #ffffff;
+}
+
+.group[data-variant="outline"] .toggle:hover {
+  background: #f7f7f8;
+}
+
+.group[data-variant="outline"] .toggle[data-active="true"] {
+  background: #f0f0f2;
+  border-color: #d5d5db;
+}
+
+.group[data-variant="default"] .toggle[data-active="true"] {
+  background: #eeeeF0;
+}
+
+/* Vertical orientation */
+
+.group[data-orientation="vertical"] .toggle {
+  width: 100%;
+}

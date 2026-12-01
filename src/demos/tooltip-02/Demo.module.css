@@ -1,0 +1,181 @@
+/* src/demos/tooltip-02/Demo.module.css */
+
+.demo {
+  width: 100%;
+  min-height: 100vh;
+  background: #f5f5f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  min-height: 190px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 72px;
+  height: 36px;
+  padding: 0 15px;
+  border: 1px solid #dedee3;
+  border-radius: 7px;
+  background: #fff;
+  color: #27272a;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.trigger:hover {
+  background: #f7f7f8;
+  border-color: #c9c9d0;
+}
+
+.trigger:focus-visible {
+  outline: 2px solid #9299a5;
+  outline-offset: 3px;
+}
+
+.positioner {
+  position: absolute;
+  z-index: 10;
+  width: max-content;
+  max-width: 240px;
+  pointer-events: none;
+}
+
+.positioner[data-follow="false"] {
+  left: 50%;
+  top: calc(50% - 20px);
+}
+
+.positioner[data-follow="true"] {
+  position: fixed;
+}
+
+.tooltip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: max-content;
+  max-width: 240px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  background: #202024;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+  white-space: nowrap;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 12%);
+}
+
+/* Top and bottom */
+
+.positioner[data-side="top"] {
+  transform: translate(-50%, calc(-100% - var(--side-offset)));
+}
+
+.positioner[data-side="bottom"] {
+  transform: translate(-50%, var(--side-offset));
+}
+
+/* Left and right */
+
+.positioner[data-side="left"] {
+  transform: translate(calc(-100% - var(--side-offset)), -50%);
+}
+
+.positioner[data-side="right"] {
+  transform: translate(var(--side-offset), -50%);
+}
+
+/* Alignment */
+
+.positioner[data-side="top"][data-align="start"],
+.positioner[data-side="bottom"][data-align="start"] {
+  transform: translate(calc(-50% + var(--align-offset)), 0);
+}
+
+.positioner[data-side="top"][data-align="end"],
+.positioner[data-side="bottom"][data-align="end"] {
+  transform: translate(calc(-50% + var(--align-offset)), 0);
+}
+
+.positioner[data-side="left"][data-align="start"],
+.positioner[data-side="right"][data-align="start"] {
+  transform: translate(0, calc(-50% + var(--align-offset)));
+}
+
+.positioner[data-side="left"][data-align="end"],
+.positioner[data-side="right"][data-align="end"] {
+  transform: translate(0, calc(-50% + var(--align-offset)));
+}
+
+/* Arrow */
+
+.arrow {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #202024;
+  transform: rotate(45deg);
+}
+
+.positioner[data-side="top"] .arrow {
+  left: 50%;
+  bottom: -4px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.positioner[data-side="bottom"] .arrow {
+  left: 50%;
+  top: -4px;
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.positioner[data-side="left"] .arrow {
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.positioner[data-side="right"] .arrow {
+  left: -4px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+/* Inline placement */
+
+.positioner[data-side="inline-start"] {
+  transform: translate(calc(-100% - var(--side-offset)), -50%);
+}
+
+.positioner[data-side="inline-end"] {
+  transform: translate(var(--side-offset), -50%);
+}
+
+.positioner[data-side="inline-start"] .arrow {
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.positioner[data-side="inline-end"] .arrow {
+  left: -4px;
+  top: 50%;
+  transform: translateY(-50%) rotate(45deg);
+}

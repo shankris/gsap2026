@@ -1,0 +1,177 @@
+/* src/demos/popover-02/Demo.module.css */
+
+.stage {
+  position: relative;
+  width: 212px;
+  min-height: 100vh;
+  background: #f5f5f2;
+  margin: 0 auto;
+  isolation: isolate;
+  overflow: visible;
+}
+
+/* One shape only — no goo filter or secondary morphing shapes. */
+.blobs {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.body {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--pill-w);
+  height: 48px;
+  background: #fff;
+  border: 1px solid #e8e8eb;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.07),
+    0 2px 5px rgba(0, 0, 0, 0.035);
+  transform-origin: center;
+  transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  will-change: width, height, border-radius;
+}
+
+.stage[data-sink="true"] .body {
+  transform: translateY(2px) scale(0.97);
+}
+
+/* Pill content stays above the morphing shape. */
+.pill {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: var(--pill-w);
+  height: 48px;
+  padding: 0 16px 0 12px;
+  color: #242428;
+  background: transparent;
+  border: 0;
+  border-radius: var(--crt-shut-r);
+  cursor: pointer;
+  text-align: left;
+  white-space: nowrap;
+  transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.stage[data-sink="true"] .pill {
+  transform: translateY(2px) scale(0.97);
+}
+
+.pill:focus-visible,
+.item button:focus-visible {
+  outline: 2px solid #7777e8;
+  outline-offset: 3px;
+}
+
+.glyph {
+  display: flex;
+  flex: 0 0 24px;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.glyph img {
+  display: block;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.say {
+  display: block;
+  overflow: hidden;
+  color: #242428;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.say span {
+  display: inline-block;
+}
+
+/* The panel itself does not slide or fade.
+   Only the individual rows animate into view. */
+.panel {
+  position: absolute;
+  z-index: 1;
+  top: 52px;
+  left: 0;
+  width: 212px;
+  padding: 0 10px 10px;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 160ms ease,
+    transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.stage[data-open] .item {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.item button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 30px;
+  padding: 6px 8px;
+  color: #333338;
+  background: transparent;
+  border: 0;
+  border-radius: var(--crt-row-r);
+  cursor: pointer;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  transition: background 140ms ease;
+}
+
+.item button:hover {
+  background: #f2f2f4;
+}
+
+.item button img {
+  display: block;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .body,
+  .pill,
+  .item,
+  .item button {
+    transition-duration: 0.01ms !important;
+  }
+}

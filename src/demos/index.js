@@ -10,6 +10,7 @@ import Accordion08Faq from "./accordion-08-faq/Demo";
 import Accordion09Faq from "./accordion-09-faq/Demo";
 import Accordion10Faq from "./accordion-10-faq/Demo";
 import Accordion11Faq from "./accordion-11-faq/Demo";
+import Accordion12Faq from "./accordion-12-faq/Demo";
 import AddToCart01 from "./add-to-cart-01/Demo";
 import Atsu from "./atsu/Demo";
 import Background01 from "./background-01/Demo";
@@ -40,8 +41,11 @@ import Carousel04 from "./carousel-04/Demo";
 import Carousel05 from "./carousel-05/Demo";
 import Carousel06 from "./carousel-06/Demo";
 import Carousel07Pics from "./carousel-07-pics/Demo";
+import Carousel08 from "./carousel-08/Demo";
+import Checkbox01 from "./checkbox-01/Demo";
 import Clock01World from "./clock-01-world/Demo";
 import Counter01 from "./counter-01/Demo";
+import Context01 from "./context-01/Demo";
 import DarkMode01 from "./darkMode-01/Demo";
 import DarkMode02 from "./darkMode-02/Demo";
 import Datepicker01 from "./datepicker-01/Demo";
@@ -52,6 +56,7 @@ import Dropdown01 from "./dropdown-01/Demo";
 import Dropdown02 from "./dropdown-02/Demo";
 import Dropdown03 from "./dropdown-03/Demo";
 import Dropdown04 from "./dropdown-04/Demo";
+import Dropdown05 from "./dropdown-05/Demo";
 import ElectricBorder from "./electric-border/Demo";
 import Filter01 from "./filter-01/Demo";
 import FlipAccordion01 from "./flip-accordion-01/Demo";
@@ -63,6 +68,7 @@ import Heatmap01 from "./heatmap-01/Demo";
 import Heatmap02 from "./heatmap-02/Demo";
 import Heart01 from "./heart-01/Demo";
 import Hover01 from "./hover-01/Demo";
+import Hover02 from "./hover-02/Demo";
 import Icon01 from "./icon-01/Demo";
 import IosDock01 from "./ios-dock-01/Demo";
 import Landing01 from "./landing-01/Demo";
@@ -87,6 +93,7 @@ import Nav03 from "./nav-03/Demo";
 import Nav04 from "./nav-04/Demo";
 import Nav05 from "./nav-05/Demo";
 import Nav06Phone from "./nav-06-phone/Demo";
+import Nav07 from "./nav-07/Demo";
 import Norden from "./norden/Demo";
 import NumberCount01 from "./number-count-01/Demo";
 import NumberRoll01 from "./number-roll-01/Demo";
@@ -98,6 +105,7 @@ import Pagination01 from "./pagination-01/Demo";
 import PaperCraft from "./paper-craft/Demo";
 import PinnedList01 from "./pinned-list-01/Demo";
 import Popover01 from "./popover-01/Demo";
+import Popover02 from "./popover-02/Demo";
 import Preloader01 from "./preloader-01/Demo";
 import Preloader02 from "./preloader-02/Demo";
 import Ripple01 from "./ripple-01/Demo";
@@ -114,10 +122,12 @@ import SplitScreen01 from "./split-screen-01/Demo";
 import Sort01 from "./sort-01/Demo";
 import Stepper01 from "./stepper-01/Demo";
 import Star01Github from "./star-01-github/Demo";
+import Switch01 from "./switch-01/Demo";
 import Tab01 from "./tab-01/Demo";
 import Tab02 from "./tab-02/Demo";
 import Tab03 from "./tab-03/Demo";
 import Tab04 from "./tab-04/Demo";
+import Tab05 from "./tab-05/Demo";
 import Table01 from "./table-01/Demo";
 import Telephone01 from "./telephone-01/Demo";
 import Text01Scramble from "./text-01-scramble/Demo";
@@ -129,7 +139,9 @@ import Text06Gradient from "./text-06-gradient/Demo";
 import Text07Split from "./text-07-split/Demo";
 import Text08Swap from "./text-08-swap/Demo";
 import Toast01 from "./toast-01/Demo";
+import Toggle01 from "./toggle-01/Demo";
 import Tooltip01 from "./tooltip-01/Demo";
+import Tooltip02 from "./tooltip-02/Demo";
 import Users01 from "./users-01/Demo";
 import Users02Mac from "./users-02-mac/Demo";
 import Users03 from "./users-03/Demo";
@@ -150,6 +162,7 @@ const demos = {
   "accordion-09-faq": Accordion09Faq,
   "accordion-10-faq": Accordion10Faq,
   "accordion-11-faq": Accordion11Faq,
+  "accordion-12-faq": Accordion12Faq,
   "add-to-cart-01": AddToCart01,
   atsu: Atsu,
   "background-01": Background01,
@@ -177,7 +190,10 @@ const demos = {
   "carousel-05": Carousel05,
   "carousel-06": Carousel06,
   "carousel-07-pics": Carousel07Pics,
+  "carousel-08": Carousel08,
+  "checkbox-01": Checkbox01,
   "clock-01-world": Clock01World,
+  "context-01": Context01,
   "counter-01": Counter01,
   "darkMode-01": DarkMode01,
   "darkMode-02": DarkMode02,
@@ -187,7 +203,7 @@ const demos = {
   "dropdown-02": Dropdown02,
   "dropdown-03": Dropdown03,
   "dropdown-04": Dropdown04,
-
+  "dropdown-05": Dropdown05,
   "electric-border": ElectricBorder,
   "filter-01": Filter01,
   "flip-accordion-01": FlipAccordion01,
@@ -199,6 +215,7 @@ const demos = {
   "heatmap-02": Heatmap02,
   "heart-01": Heart01,
   "hover-01": Hover01,
+  "hover-02": Hover02,
   "icon-01": Icon01,
   "ios-dock-01": IosDock01,
   "landing-01": Landing01,
@@ -220,6 +237,7 @@ const demos = {
   "nav-04": Nav04,
   "nav-05": Nav05,
   "nav-06-phone": Nav06Phone,
+  "nav-07": Nav07,
   norden: Norden,
   "number-count-01": NumberCount01,
   "number-roll-01": NumberRoll01,
@@ -230,6 +248,7 @@ const demos = {
   "pagination-01": Pagination01,
   "paper-craft": PaperCraft,
   "popover-01": Popover01,
+  "popover-02": Popover02,
   "preloader-01": Preloader01,
   "preloader-02": Preloader02,
   "scroll-01": Scroll01,
@@ -244,10 +263,12 @@ const demos = {
   "slider-nocturne": SliderNocturne,
   "split-screen-01": SplitScreen01,
   "star-01-github": Star01Github,
+  "switch-01": Switch01,
   "tab-01": Tab01,
   "tab-02": Tab02,
   "tab-03": Tab03,
   "tab-04": Tab04,
+  "tab-05": Tab05,
   "table-01": Table01,
   "text-02-highlight": Text02Highlight,
   "text-03-split": Text03Split,
@@ -257,7 +278,9 @@ const demos = {
   "text-07-split": Text07Split,
   "text-08-swap": Text08Swap,
   "toast-01": Toast01,
+  "toggle-01": Toggle01,
   "tooltip-01": Tooltip01,
+  "tooltip-02": Tooltip02,
   "welcome-loader": WelcomeLoader,
   "widget-01": Widget01,
   "mis-02-progress": Mis02Progress,

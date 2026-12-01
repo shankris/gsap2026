@@ -1,0 +1,227 @@
+/* src/demos/context-01/Demo.module.css */
+
+.demo {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 100vh;
+  background: #f5f5f2;
+  padding: 32px 20px;
+}
+
+.trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 16 / 9;
+  border: 1px dashed #cbd0d8;
+  border-radius: 12px;
+  color: #555d69;
+  font-size: 14px;
+  user-select: none;
+  cursor: default;
+  touch-action: manipulation;
+  transition: background 160ms ease, border-color 160ms ease;
+}
+
+.trigger:hover {
+  background: rgba(148, 163, 184, 0.06);
+  border-color: #aeb5c0;
+}
+
+.desktopHint {
+  display: inline-block;
+}
+
+.touchHint {
+  display: none;
+}
+
+.menu {
+  position: fixed;
+  z-index: 100;
+  width: 192px;
+  padding: 4px;
+  border: 1px solid #e1e4e9;
+  border-radius: 9px;
+  background: #fff;
+  color: #303640;
+  box-shadow:
+    0 12px 32px rgba(15, 23, 42, 0.14),
+    0 2px 6px rgba(15, 23, 42, 0.06);
+  transform-origin: top left;
+}
+
+.menuGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.menuItem,
+.checkItem {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 29px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #303640;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 400;
+  line-height: 1.4;
+  text-align: left;
+  white-space: nowrap;
+  cursor: default;
+  transition: background 120ms ease, color 120ms ease;
+}
+
+.menuItem:hover:not(:disabled),
+.menuItem:focus-visible,
+.checkItem:hover,
+.checkItem:focus-visible,
+.itemActive {
+  outline: none;
+  background: #f0f2f5;
+  color: #20242b;
+}
+
+.disabled {
+  color: #b5bac3;
+  cursor: not-allowed;
+}
+
+.shortcut {
+  margin-left: 20px;
+  color: #9298a3;
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+
+.submenuWrap {
+  position: relative;
+}
+
+.submenuArrow {
+  margin-left: auto;
+  color: #858b96;
+}
+
+.submenu {
+  position: absolute;
+  top: -5px;
+  left: calc(100% + 5px);
+  z-index: 101;
+  width: 176px;
+  padding: 4px;
+  border: 1px solid #e1e4e9;
+  border-radius: 9px;
+  background: #fff;
+  color: #303640;
+  box-shadow:
+    0 12px 32px rgba(15, 23, 42, 0.14),
+    0 2px 6px rgba(15, 23, 42, 0.06);
+  transform-origin: top left;
+}
+
+.separator {
+  height: 1px;
+  margin: 4px -4px;
+  background: #e9ebef;
+}
+
+.checkItem {
+  min-height: 29px;
+}
+
+.indicator {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  color: #303640;
+}
+
+.checkIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radioDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #303640;
+}
+
+.menuLabel {
+  padding: 5px 8px 4px;
+  color: #9298a3;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+@media (pointer: coarse) {
+  .desktopHint {
+    display: none;
+  }
+
+  .touchHint {
+    display: inline-block;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .trigger,
+  .menuItem,
+  .checkItem {
+    transition: none;
+  }
+
+  .checkDraw svg path,
+  .checkPop {
+    animation: none;
+  }
+}
+
+.checkDraw svg path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+  animation: checkDraw 300ms ease-out forwards;
+}
+
+.checkPop {
+  animation: checkPop 180ms ease-out both;
+}
+
+@keyframes checkDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes checkPop {
+  0% {
+    transform: scale(0.5);
+  }
+
+  70% {
+    transform: scale(1.15);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}

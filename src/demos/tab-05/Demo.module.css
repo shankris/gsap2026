@@ -1,0 +1,175 @@
+/* src/demos/tab-05/Demo.module.css */
+
+
+.demo {
+  width: 100%;
+  min-height: 100vh;
+  background: #f5f5f2;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 32px 20px;
+}
+
+.tabs {
+  width: 100%;
+  max-width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-self: flex-start;
+}
+
+.tabList {
+  width: fit-content;
+  max-width: 100%;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 9px;
+  background: #f1f1f3;
+}
+
+.tab {
+  position: relative;
+  height: 28px;
+  min-width: 72px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #777982;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: color 150ms ease;
+}
+
+.tab:hover {
+  color: #25252a;
+}
+
+.tab[aria-selected="true"] {
+  color: #202024;
+}
+
+.tab:focus-visible {
+  outline: 2px solid #858b98;
+  outline-offset: 2px;
+}
+
+.activeBackground {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 6px;
+  background: #ffffff;
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.025);
+}
+
+.tabLabel {
+  position: relative;
+  z-index: 1;
+}
+
+.panel {
+  width: 100%;
+  outline: none;
+}
+
+.card {
+  width: 100%;
+  padding: 20px;
+  border: 1px solid #e5e5e8;
+  border-radius: 11px;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.025);
+}
+
+.panel:focus-visible {
+  outline: 2px solid #858b98;
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+.cardHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.cardTitle {
+  margin: 0;
+  color: #202024;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.cardDescription {
+  max-width: 340px;
+  margin: 0;
+  color: #777982;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.cardContent {
+  margin-top: 20px;
+  color: #777982;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.analytics {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin-top: 20px;
+}
+
+.metric {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #777982;
+  font-size: 12px;
+}
+
+.metric strong {
+  color: #303037;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 420px) {
+  .demo {
+    padding: 24px 12px;
+  }
+
+  .tabList {
+    width: 100%;
+  }
+
+  .tab {
+    min-width: 0;
+    flex: 1;
+    padding: 0 7px;
+    font-size: 11px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+}
