@@ -76,6 +76,7 @@ import Landing01 from "./landing-01/Demo";
 import Landing02 from "./landing-02/Demo";
 import Landing03 from "./landing-03/Demo";
 import Landing04 from "./landing-04/Demo";
+import List01 from "./list-01/Demo";
 import MacosDock01 from "./macos-dock-01/Demo";
 import Mcq01 from "./mcq-01/Demo";
 import Menu01 from "./menu-01/Demo";
@@ -147,9 +148,13 @@ import Users01 from "./users-01/Demo";
 import Users02Mac from "./users-02-mac/Demo";
 import Users03 from "./users-03/Demo";
 import Users04 from "./users-04/Demo";
+import Users05 from "./users-05/Demo";
+import Users06 from "./users-06/Demo";
 import WelcomeLoader from "./welcome-loader/Demo";
 import Widget01 from "./widget-01/Demo";
 import Widget02 from "./widget-02/Demo";
+import Widget04Booking from "./widget-04-booking/Demo";
+import Widget05Booking2 from "./widget-05-booking2/Demo";
 
 const demos = {
   "accordion-01": Accordion01,
@@ -224,6 +229,7 @@ const demos = {
   "landing-02": Landing02,
   "landing-03": Landing03,
   "landing-04": Landing04,
+  "list-01": List01,
   "macos-dock-01": MacosDock01,
   "mcq-01": Mcq01,
   "menu-01": Menu01,
@@ -298,11 +304,15 @@ const demos = {
   "users-02-mac": Users02Mac,
   "users-03": Users03,
   "users-04": Users04,
+  "users-05": Users05,
+  "users-06": Users06,
   "cards-06": Cards06,
   "doc-01": Doc01,
   "stepper-01": Stepper01,
   "telephone-01": Telephone01,
   "pinned-list-01": PinnedList01,
+  "widget-04-booking": Widget04Booking,
+  "widget-05-booking2": Widget05Booking2,
 };
 
 export default demos;

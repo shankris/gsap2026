@@ -1888,5 +1888,70 @@
     "date": "2026-12-01",
     "golive": false,
     "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-155",
+    "slug": "list-01",
+    "name": "Animated Payment List",
+    "description": "Animated subscription payment list with staggered entrances, interactive filters, payment states, and an animated running total.",
+    "tech": "Motion",
+    "star": 3,
+    "category": "Lists",
+    "status": "ready",
+    "date": "2026-12-02",
+    "golive": false,
+    "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-156",
+    "slug": "widget-04-booking",
+    "name": "Appointment Booking",
+    "description": "Interactive appointment booking widget with an animated calendar, selectable time slots, and booking confirmation.",
+    "tech": "Motion",
+    "star": 3,
+    "category": "Widgets",
+    "status": "ready",
+    "date": "2026-12-02",
+    "golive": false,
+    "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-157",
+    "slug": "widget-05-booking2",
+    "name": "Appointment Booking — Avara Style",
+    "description": "A horizontal appointment booking widget with paginated dates, selectable time slots, animated booking states, and an interactive confirmation.",
+    "tech": "Motion",
+    "star": 3,
+    "category": "Widgets",
+    "status": "ready",
+    "date": "2026-12-02",
+    "golive": false,
+    "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-158",
+    "slug": "users-05",
+    "name": "Avatar Stack — Avara Style",
+    "description": "An animated avatar stack with zoom interactions, arrow tooltips, and an overflow count for additional users.",
+    "tech": "Motion",
+    "star": 3,
+    "category": "Users",
+    "status": "ready",
+    "date": "2026-12-02",
+    "golive": false,
+    "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-159",
+    "slug": "users-06",
+    "name": "Guest Morph — Avara Style",
+    "description": "An animated guest list that morphs from a compact avatar stack into an expanded guest panel with RSVP statuses, guest details, and invite interactions.",
+    "tech": "Motion",
+    "star": 3,
+    "category": "Users",
+    "status": "ready",
+    "date": "2026-12-02",
+    "golive": false,
+    "ribbon": "WIP"
   }
 ]
