@@ -1,0 +1,322 @@
+/* src/demos/list-02/Demo.module.css */
+
+.container {
+  width: 100%;
+  max-width: 576px;
+  margin: 0 auto;
+  padding: 8px 0;
+  user-select: none;
+  margin: 120px auto 0;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  overflow: hidden;
+  padding: 16px;
+  border: 1px solid var(--border, #dedee3);
+  border-radius: 0 16px 16px 0;
+  background:
+    linear-gradient(90deg,
+      var(--card, #fff) 0%,
+      var(--card, #fff) 72%,
+      var(--card-tint, #f8f8fb) 100%);
+  backdrop-filter: blur(24px);
+  box-shadow: none;
+  transition: border-color 200ms ease;
+  will-change: transform;
+}
+
+@media (min-width: 640px) {
+  .card {
+    padding: 20px;
+  }
+}
+
+.card:hover {
+  border-color: var(--accent-border);
+}
+
+.accentBar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 6px;
+  background: linear-gradient(to bottom,
+      var(--accent-start),
+      var(--accent-middle),
+      var(--accent-end));
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+  padding-left: 8px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.title {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  color: #646464;
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.25;
+}
+
+.description {
+  margin: 6px 0 0;
+  color: var(--muted-foreground, #71717a);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.55;
+}
+
+.badge {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 3px 10px;
+  border: 1px solid var(--badge-border);
+  border-radius: 6px;
+  background: var(--badge-background);
+  color: var(--badge-color);
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-soft, #e9e9ed);
+  color: var(--muted-foreground, #71717a);
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+}
+
+.date {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--muted-foreground, #71717a);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.date svg {
+  flex-shrink: 0;
+  color: var(--date-icon, #71717a);
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  color: var(--link-color, #52525b);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: color 150ms ease;
+}
+
+.link:hover {
+  color: var(--link-hover, #27272a);
+  text-decoration: underline;
+}
+
+.dragHandle {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  border: 1px solid var(--handle-border, #e4e4e7);
+  border-radius: 14px;
+  background: var(--handle-background, #f4f4f5);
+  color: var(--handle-color, #a1a1aa);
+  cursor: grab;
+  touch-action: none;
+  transition:
+    background 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+.dragHandle:hover {
+  border-color: var(--handle-hover-border, #d4d4d8);
+  background: var(--handle-hover-background, #e4e4e7);
+  color: var(--handle-hover-color, #52525b);
+}
+
+.dragHandle:active {
+  cursor: grabbing;
+}
+
+.dragHandle svg {
+  display: block;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Performance — amber                                                        */
+/* -------------------------------------------------------------------------- */
+
+.amber {
+  --accent-start: #fbbf24;
+  --accent-middle: #f97316;
+  --accent-end: #eab308;
+  --accent-border: rgb(245 158 11 / 80%);
+  --badge-background: rgb(245 158 11 / 10%);
+  --badge-color: #b45309;
+  --badge-border: rgb(245 158 11 / 30%);
+  --date-icon: #d97706;
+  --link-color: #b45309;
+  --link-hover: #92400e;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Security — emerald                                                         */
+/* -------------------------------------------------------------------------- */
+
+.emerald {
+  --accent-start: #34d399;
+  --accent-middle: #14b8a6;
+  --accent-end: #06b6d4;
+  --accent-border: rgb(16 185 129 / 80%);
+  --badge-background: rgb(16 185 129 / 10%);
+  --badge-color: #047857;
+  --badge-border: rgb(16 185 129 / 30%);
+  --date-icon: #059669;
+  --link-color: #047857;
+  --link-hover: #065f46;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Library — purple                                                           */
+/* -------------------------------------------------------------------------- */
+
+.purple {
+  --accent-start: #c084fc;
+  --accent-middle: #6366f1;
+  --accent-end: #8b5cf6;
+  --accent-border: rgb(168 85 247 / 80%);
+  --badge-background: rgb(168 85 247 / 10%);
+  --badge-color: #7e22ce;
+  --badge-border: rgb(168 85 247 / 30%);
+  --date-icon: #9333ea;
+  --link-color: #7e22ce;
+  --link-hover: #6b21a8;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Database — blue                                                            */
+/* -------------------------------------------------------------------------- */
+
+.blue {
+  --accent-start: #60a5fa;
+  --accent-middle: #6366f1;
+  --accent-end: #22d3ee;
+  --accent-border: rgb(59 130 246 / 80%);
+  --badge-background: rgb(59 130 246 / 10%);
+  --badge-color: #1d4ed8;
+  --badge-border: rgb(59 130 246 / 30%);
+  --date-icon: #2563eb;
+  --link-color: #1d4ed8;
+  --link-hover: #1e40af;
+}
+
+/* -------------------------------------------------------------------------- */
+/* Dark theme                                                                 */
+/* -------------------------------------------------------------------------- */
+
+:global(html[data-theme="dark"]) .card {
+  --foreground: #f4f4f5;
+  --muted-foreground: #a1a1aa;
+  --border: rgb(255 255 255 / 12%);
+  --border-soft: rgb(255 255 255 / 9%);
+  --card: #18181b;
+  --card-tint: #202027;
+  --handle-background: rgb(255 255 255 / 6%);
+  --handle-border: rgb(255 255 255 / 10%);
+  --handle-color: #a1a1aa;
+  --handle-hover-background: rgb(255 255 255 / 12%);
+  --handle-hover-border: rgb(255 255 255 / 18%);
+  --handle-hover-color: #fff;
+}
+
+:global(html[data-theme="dark"]) .amber {
+  --badge-color: #fcd34d;
+}
+
+:global(html[data-theme="dark"]) .emerald {
+  --badge-color: #6ee7b7;
+}
+
+:global(html[data-theme="dark"]) .purple {
+  --badge-color: #d8b4fe;
+}
+
+:global(html[data-theme="dark"]) .blue {
+  --badge-color: #93c5fd;
+}
+
+@media (max-width: 480px) {
+  .card {
+    gap: 8px;
+    padding: 14px 12px;
+  }
+
+  .title {
+    font-size: 14px;
+  }
+
+  .description {
+    font-size: 11px;
+  }
+
+  .badge {
+    padding: 3px 7px;
+    font-size: 8px;
+  }
+
+  .dragHandle {
+    padding: 8px;
+  }
+
+  .footer {
+    font-size: 10px;
+  }
+
+  .link {
+    font-size: 10px;
+  }
+}

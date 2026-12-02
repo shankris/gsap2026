@@ -1,0 +1,287 @@
+/* src/demos/chart-07/Demo.module.css */
+
+.card {
+  width: 100%;
+  max-width: 448px;
+  margin: 100px auto 0;
+  padding: 24px;
+  color: #18181b;
+  background: #ffffff;
+  border: 1px solid #f7f7f6;
+  border-radius: 28px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 4%),
+    0 18px 40px -24px rgb(0 0 0 / 22%);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.caption {
+  margin: 2px 0 0;
+  color: #71717a;
+  font-size: 14px;
+}
+
+/* Barcode */
+
+.barcodeSection {
+  width: 100%;
+}
+
+.tooltipSlot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 42px;
+  margin-bottom: 8px;
+}
+
+.tooltip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 8px 12px;
+  background: #ffffff;
+  border: 1px solid #f0f0ef;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 8%);
+  animation: tooltipIn 180ms ease both;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.tooltipLabel {
+  color: #52525b;
+}
+
+.tooltip strong {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.tooltipShare {
+  color: #71717a;
+  font-variant-numeric: tabular-nums;
+}
+
+.tooltipDot,
+.legendDot {
+  flex: 0 0 auto;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.barcode {
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  height: 64px;
+}
+
+.bar {
+  min-width: 0;
+  flex: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  transform: scaleY(1);
+  transform-origin: bottom;
+  animation: barReveal 750ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: opacity 350ms ease;
+}
+
+.bar:hover {
+  filter: brightness(1.08);
+}
+
+.bar:focus-visible {
+  outline: 2px solid #18181b;
+  outline-offset: 3px;
+}
+
+.barDimmed {
+  opacity: 0.25;
+}
+
+/* Contrasting country colors */
+
+.indigo {
+  background-color: #6366f1;
+}
+
+.orange {
+  background-color: #f97316;
+}
+
+.teal {
+  background-color: #0d9488;
+}
+
+.rose {
+  background-color: #e11d48;
+}
+
+.blue {
+  background-color: #2563eb;
+}
+
+.amber {
+  background-color: #d97706;
+}
+
+/* Country legend */
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  margin-top: 24px;
+}
+
+.legendRow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  font-size: 14px;
+  outline: none;
+  transition:
+    opacity 350ms ease,
+    background 200ms ease;
+}
+
+.legendRow:hover,
+.legendRow:focus-visible {
+  background: rgb(0 0 0 / 4%);
+}
+
+.legendRow:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+}
+
+.legendDimmed {
+  opacity: 0.55;
+}
+
+.countryCode {
+  width: 28px;
+  padding: 3px 0;
+  color: #71717a;
+  background: #f7f7f6;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-align: center;
+}
+
+.countryName {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.countryValue,
+.countryShare {
+  color: #71717a;
+  font-variant-numeric: tabular-nums;
+}
+
+.countryShare {
+  width: 40px;
+  color: #a1a1aa;
+  text-align: right;
+}
+
+/* Animations */
+
+@keyframes barReveal {
+  from {
+    opacity: 0;
+    transform: scaleY(0.15);
+  }
+
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes tooltipIn {
+  from {
+    opacity: 0;
+    filter: blur(6px);
+    transform: translateY(4px);
+  }
+
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bar {
+    animation: none;
+    transition: none;
+  }
+
+  .legendRow {
+    transition: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .card {
+    padding: 20px;
+    border-radius: 24px;
+  }
+
+  .legendRow {
+    gap: 9px;
+    padding: 10px 8px;
+    font-size: 13px;
+  }
+}
+
+.totalVisits {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.totalLabel {
+  color: var(--muted-foreground, #888);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.totalVisits strong {
+  color: #222;
+  font-size: 20px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}

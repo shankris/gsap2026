@@ -1,0 +1,246 @@
+/* src/demos/macos-dock-02/Demo.module.css */
+
+.demo {
+  position: relative;
+  width: 100%;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 24px 8px 48px;
+  overflow: visible;
+}
+
+.activeLabel {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted-foreground, #888);
+  font-family: monospace;
+  font-size: 12px;
+}
+
+.activeLabel span {
+  color: #222;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.dockStage {
+  width: 100%;
+  min-height: 280px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 16px;
+}
+
+.dock {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 12px;
+  width: fit-content;
+  max-width: calc(100% - 8px);
+  height: 64px;
+  padding: 8px 16px 6px;
+  overflow: visible;
+  border: 1px solid var(--border, rgba(128, 128, 128, 0.25));
+  border-radius: 16px;
+  background: var(--card, rgba(245, 245, 245, 0.78));
+  box-shadow:
+    0 12px 32px rgba(0, 0, 0, 0.12),
+    0 2px 6px rgba(0, 0, 0, 0.06),
+    inset 0 1px rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.iconItem {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 10;
+  top: -36px;
+  left: 50%;
+  padding: 4px 7px;
+  border: 1px solid var(--border, rgba(128, 128, 128, 0.25));
+  border-radius: 5px;
+  background: var(--primary, #222);
+  color: var(--primary-foreground, #fff);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-50%);
+}
+
+.dockButton {
+  position: relative;
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  overflow: visible;
+  border: 1px solid var(--border, rgba(128, 128, 128, 0.3));
+  border-radius: 12px;
+  background: linear-gradient(to top,
+      var(--muted, #dedede),
+      var(--card, #f7f7f7));
+  color: #374151;
+  box-shadow: 0 4px 9px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 100ms ease;
+}
+
+.dockButton:hover {
+  border-color: var(--foreground, rgba(80, 80, 80, 0.4));
+  box-shadow: 0 5px 12px rgba(0, 0, 0, 0.16);
+}
+
+.dockButton:active {
+  transform: scale(0.95);
+}
+
+.dockButton:focus-visible {
+  outline: 2px solid var(--ring, #888);
+  outline-offset: 3px;
+}
+
+.iconContent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 60%;
+  height: 60%;
+  pointer-events: none;
+}
+
+.iconContent svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.accentIcon {
+  color: #f59e0b;
+}
+
+.badge {
+  position: absolute;
+  z-index: 2;
+  top: -5px;
+  right: -5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border: 1px solid var(--card, #fff);
+  border-radius: 999px;
+  background: #f43f5e;
+  color: #fff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+  font-size: 9px;
+  font-weight: 700;
+  animation: badgePulse 2s ease-in-out infinite;
+}
+
+.indicatorSlot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 6px;
+  margin-top: 4px;
+}
+
+.activeDot {
+  display: block;
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--primary, #333);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+@keyframes badgePulse {
+
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.25);
+  }
+
+  50% {
+    box-shadow: 0 0 0 4px rgba(244, 63, 94, 0);
+  }
+}
+
+@media (max-width: 639px) {
+  .dock {
+    gap: 6px;
+    height: 60px;
+    padding: 6px 12px 4px;
+  }
+
+  .tooltip {
+    top: -30px;
+    font-size: 9px;
+  }
+}
+
+@media (max-width: 479px) {
+  .dock {
+    gap: 4px;
+    height: 52px;
+    padding: 5px 6px 3px;
+    border-radius: 13px;
+  }
+
+  .tooltip {
+    top: -25px;
+    padding: 3px 5px;
+    font-size: 8px;
+  }
+
+  .indicatorSlot {
+    height: 4px;
+    margin-top: 3px;
+  }
+
+  .activeDot {
+    width: 4px;
+    height: 4px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .badge {
+    animation: none;
+  }
+}

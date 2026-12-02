@@ -2,7 +2,8 @@
 
 .demo {
   width: 100%;
-  min-height: 520px;
+  min-height: 100vh;
+  background: #f5f5f2;
   display: flex;
   align-items: center;
   justify-content: center;

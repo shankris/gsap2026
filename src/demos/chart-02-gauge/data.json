@@ -1,0 +1,27 @@
+{
+  "title": "Traffic sources",
+  "caption": "Today",
+  "signUps": 412,
+  "sources": [
+    {
+      "label": "Direct",
+      "value": 3420
+    },
+    {
+      "label": "Google Search",
+      "value": 2180
+    },
+    {
+      "label": "GitHub",
+      "value": 1450
+    },
+    {
+      "label": "Twitter / X",
+      "value": 890
+    },
+    {
+      "label": "LinkedIn",
+      "value": 430
+    }
+  ]
+}

@@ -44,7 +44,14 @@ import Carousel06 from "./carousel-06/Demo";
 import Carousel07Pics from "./carousel-07-pics/Demo";
 import Carousel08 from "./carousel-08/Demo";
 import Checkbox01 from "./checkbox-01/Demo";
+import Chart01Bar from "./chart-01-bar/Demo";
+import Chart02Gauge from "./chart-02-gauge/Demo";
+import Chart03Gauge from "./chart-03-gauge/Demo";
+import Chart07 from "./chart-07/Demo";
 import Clock01World from "./clock-01-world/Demo";
+import Collapsible01 from "./collapsible-01/Demo";
+import Collapsible02 from "./collapsible-02/Demo";
+import Command01 from "./command-01/Demo";
 import Counter01 from "./counter-01/Demo";
 import Context01 from "./context-01/Demo";
 import DarkMode01 from "./darkMode-01/Demo";
@@ -77,7 +84,9 @@ import Landing02 from "./landing-02/Demo";
 import Landing03 from "./landing-03/Demo";
 import Landing04 from "./landing-04/Demo";
 import List01 from "./list-01/Demo";
+import List02 from "./list-02/Demo";
 import MacosDock01 from "./macos-dock-01/Demo";
+import MacOSDock02 from "./macos-dock-02/Demo";
 import Mcq01 from "./mcq-01/Demo";
 import Menu01 from "./menu-01/Demo";
 import Menu02 from "./menu-02/Demo";
@@ -150,6 +159,7 @@ import Users03 from "./users-03/Demo";
 import Users04 from "./users-04/Demo";
 import Users05 from "./users-05/Demo";
 import Users06 from "./users-06/Demo";
+import Users07 from "./users-07/Demo";
 import WelcomeLoader from "./welcome-loader/Demo";
 import Widget01 from "./widget-01/Demo";
 import Widget02 from "./widget-02/Demo";
@@ -198,8 +208,15 @@ const demos = {
   "carousel-06": Carousel06,
   "carousel-07-pics": Carousel07Pics,
   "carousel-08": Carousel08,
+  "chart-01-bar": Chart01Bar,
+  "chart-02-gauge": Chart02Gauge,
+  "chart-03-gauge": Chart03Gauge,
+  "chart-07": Chart07,
   "checkbox-01": Checkbox01,
   "clock-01-world": Clock01World,
+  "collapsible-01": Collapsible01,
+  "collapsible-02": Collapsible02,
+  "command-01": Command01,
   "context-01": Context01,
   "counter-01": Counter01,
   "darkMode-01": DarkMode01,
@@ -230,7 +247,9 @@ const demos = {
   "landing-03": Landing03,
   "landing-04": Landing04,
   "list-01": List01,
+  "list-02": List02,
   "macos-dock-01": MacosDock01,
+  "macos-dock-02": MacOSDock02,
   "mcq-01": Mcq01,
   "menu-01": Menu01,
   "menu-02": Menu02,
@@ -306,6 +325,7 @@ const demos = {
   "users-04": Users04,
   "users-05": Users05,
   "users-06": Users06,
+  "users-07": Users07,
   "cards-06": Cards06,
   "doc-01": Doc01,
   "stepper-01": Stepper01,
