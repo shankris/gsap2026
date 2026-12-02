@@ -1,177 +1,178 @@
 /* src/demos/popover-02/Demo.module.css */
 
 .stage {
-  position: relative;
-  width: 212px;
-  min-height: 100vh;
+  width: 100%;
+  max-width: 800px;
+  min-height: 80vh;
   background: #f5f5f2;
-  margin: 0 auto;
-  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  justify-items: center;
+  gap: 24px;
+  padding: 32px 24px;
   overflow: visible;
 }
 
-/* One shape only — no goo filter or secondary morphing shapes. */
-.blobs {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
+.version {
+  width: 100%;
+  min-width: 0;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 26px;
 }
 
-.body {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: var(--pill-w);
+.versionLabel {
+  margin: 0;
+  color: var(--text-secondary, #858585);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+}
+
+.menuArea {
+  position: relative;
+  width: 212px;
+  height: 190px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  overflow: visible;
+}
+
+/* Shared body */
+
+.currentBody,
+.sourceBody {
+  position: relative;
+  flex: 0 0 auto;
+  width: 142px;
   height: 48px;
-  background: #fff;
-  border: 1px solid #e8e8eb;
+  overflow: hidden;
+  background: #f5f5f5;
+  color: #191919;
   box-shadow:
-    0 8px 24px rgba(0, 0, 0, 0.07),
-    0 2px 5px rgba(0, 0, 0, 0.035);
-  transform-origin: center;
-  transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  will-change: width, height, border-radius;
+    0 2px 5px rgba(0, 0, 0, 0.045),
+    0 8px 22px rgba(0, 0, 0, 0.055);
+  transform-origin: top left;
 }
 
-.stage[data-sink="true"] .body {
-  transform: translateY(2px) scale(0.97);
-}
+/* Trigger */
 
-/* Pill content stays above the morphing shape. */
-.pill {
+.currentTrigger,
+.sourceTrigger {
   position: absolute;
   z-index: 2;
   top: 0;
   left: 0;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: var(--pill-w);
+  width: 100%;
   height: 48px;
-  padding: 0 16px 0 12px;
-  color: #242428;
-  background: transparent;
-  border: 0;
-  border-radius: var(--crt-shut-r);
-  cursor: pointer;
-  text-align: left;
-  white-space: nowrap;
-  transition: transform 120ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  -webkit-tap-highlight-color: transparent;
-}
-
-.stage[data-sink="true"] .pill {
-  transform: translateY(2px) scale(0.97);
-}
-
-.pill:focus-visible,
-.item button:focus-visible {
-  outline: 2px solid #7777e8;
-  outline-offset: 3px;
-}
-
-.glyph {
-  display: flex;
-  flex: 0 0 24px;
-  align-items: center;
-  justify-content: center;
-  width: 24px;
-  height: 24px;
-}
-
-.glyph img {
-  display: block;
-  width: 24px;
-  height: 24px;
-  object-fit: contain;
-}
-
-.say {
-  display: block;
-  overflow: hidden;
-  color: #242428;
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
-.say span {
-  display: inline-block;
-}
-
-/* The panel itself does not slide or fade.
-   Only the individual rows animate into view. */
-.panel {
-  position: absolute;
-  z-index: 1;
-  top: 52px;
-  left: 0;
-  width: 212px;
-  padding: 0 10px 10px;
-}
-
-.menu {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.item {
-  opacity: 0;
-  transform: translateY(4px);
-  transition:
-    opacity 160ms ease,
-    transform 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-
-.stage[data-open] .item {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.item button {
   display: flex;
   align-items: center;
   gap: 10px;
-  width: 100%;
-  min-height: 30px;
-  padding: 6px 8px;
-  color: #333338;
-  background: transparent;
+  padding: 0 16px;
   border: 0;
-  border-radius: var(--crt-row-r);
-  cursor: pointer;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
   font: inherit;
-  font-size: 13px;
+  font-size: 11px;
+  font-weight: 300;
+  white-space: nowrap;
+  text-align: left;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.currentTrigger:focus-visible,
+.sourceTrigger:focus-visible,
+.item:focus-visible {
+  outline: 2px solid #5b8def;
+  outline-offset: -3px;
+}
+
+.moreIcon {
+  display: block;
+  flex: 0 0 20px;
+  width: 22px;
+  height: 22px;
+  object-fit: contain;
+  opacity: 0.85;
+}
+
+/* Current menu panel */
+
+.currentPanel {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  width: 100%;
+  padding: 4px 8px 10px;
+}
+
+/* Source-based menu panel */
+
+.sourcePanel {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  width: 100%;
+  padding: 4px 8px 10px;
+}
+
+/* Items */
+
+.items {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+}
+
+.item {
+  width: 100%;
+  min-height: 31px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 9px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #252525;
+  font: inherit;
+  font-size: 14px;
   font-weight: 500;
   text-align: left;
+  cursor: pointer;
   transition: background 140ms ease;
 }
 
-.item button:hover {
-  background: #f2f2f4;
+.item:hover {
+  background: rgba(0, 0, 0, 0.055);
 }
 
-.item button img {
+.itemIcon {
   display: block;
-  flex: 0 0 16px;
-  width: 16px;
-  height: 16px;
+  flex: 0 0 19px;
+  width: 22px;
+  height: 22px;
   object-fit: contain;
 }
 
-@media (prefers-reduced-motion: reduce) {
+/* Responsive */
 
-  .body,
-  .pill,
-  .item,
-  .item button {
-    transition-duration: 0.01ms !important;
+@media (max-width: 560px) {
+  .stage {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 24px 12px;
+  }
+
+  .version {
+    min-height: 220px;
   }
 }
