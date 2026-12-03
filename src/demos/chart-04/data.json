@@ -1,0 +1,38 @@
+{
+  "title": "Traffic sources",
+  "periods": {
+    "day": {
+      "caption": "Today",
+      "signUps": 24,
+      "data": [
+        { "id": "google", "label": "Google", "value": 412 },
+        { "id": "direct", "label": "Direct", "value": 268 },
+        { "id": "linkedin", "label": "LinkedIn", "value": 131 },
+        { "id": "newsletter", "label": "Newsletter", "value": 74 },
+        { "id": "x", "label": "X", "value": 38 }
+      ]
+    },
+    "week": {
+      "caption": "This week",
+      "signUps": 96,
+      "data": [
+        { "id": "google", "label": "Google", "value": 2680 },
+        { "id": "direct", "label": "Direct", "value": 1712 },
+        { "id": "linkedin", "label": "LinkedIn", "value": 905 },
+        { "id": "newsletter", "label": "Newsletter", "value": 640 },
+        { "id": "x", "label": "X", "value": 251 }
+      ]
+    },
+    "month": {
+      "caption": "This month",
+      "signUps": 1094,
+      "data": [
+        { "id": "google", "label": "Google", "value": 9840 },
+        { "id": "direct", "label": "Direct", "value": 6120 },
+        { "id": "linkedin", "label": "LinkedIn", "value": 3310 },
+        { "id": "newsletter", "label": "Newsletter", "value": 1870 },
+        { "id": "x", "label": "X", "value": 700 }
+      ]
+    }
+  }
+}

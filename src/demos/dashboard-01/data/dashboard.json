@@ -1,0 +1,67 @@
+{
+  "periods": {
+    "day": {
+      "caption": "Today",
+      "trafficSources": {
+        "signUps": 412,
+        "items": [
+          { "label": "Direct", "value": 3420 },
+          { "label": "Google Search", "value": 2180 },
+          { "label": "GitHub", "value": 1450 },
+          { "label": "Twitter / X", "value": 890 },
+          { "label": "LinkedIn", "value": 430 }
+        ]
+      },
+      "visitorsByCountry": [
+        { "label": "United States", "value": 4250, "code": "US" },
+        { "label": "Germany", "value": 1820, "code": "DE" },
+        { "label": "United Kingdom", "value": 1340, "code": "GB" },
+        { "label": "India", "value": 980, "code": "IN" },
+        { "label": "Canada", "value": 650, "code": "CA" },
+        { "label": "France", "value": 420, "code": "FR" }
+      ]
+    },
+    "week": {
+      "caption": "This week",
+      "trafficSources": {
+        "signUps": 2750,
+        "items": [
+          { "label": "Direct", "value": 21900 },
+          { "label": "Google Search", "value": 14800 },
+          { "label": "GitHub", "value": 9200 },
+          { "label": "Twitter / X", "value": 6100 },
+          { "label": "LinkedIn", "value": 3300 }
+        ]
+      },
+      "visitorsByCountry": [
+        { "label": "United States", "value": 28400, "code": "US" },
+        { "label": "Germany", "value": 12100, "code": "DE" },
+        { "label": "United Kingdom", "value": 8900, "code": "GB" },
+        { "label": "India", "value": 6500, "code": "IN" },
+        { "label": "Canada", "value": 4300, "code": "CA" },
+        { "label": "France", "value": 2800, "code": "FR" }
+      ]
+    },
+    "month": {
+      "caption": "This month",
+      "trafficSources": {
+        "signUps": 11800,
+        "items": [
+          { "label": "Direct", "value": 88400 },
+          { "label": "Google Search", "value": 61200 },
+          { "label": "GitHub", "value": 38800 },
+          { "label": "Twitter / X", "value": 24100 },
+          { "label": "LinkedIn", "value": 15700 }
+        ]
+      },
+      "visitorsByCountry": [
+        { "label": "United States", "value": 112000, "code": "US" },
+        { "label": "Germany", "value": 48200, "code": "DE" },
+        { "label": "United Kingdom", "value": 35600, "code": "GB" },
+        { "label": "India", "value": 26000, "code": "IN" },
+        { "label": "Canada", "value": 17200, "code": "CA" },
+        { "label": "France", "value": 11200, "code": "FR" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,54 @@
+/* src/demos/graph-03/Demo.module.css */
+
+.chartWrapper {
+  position: relative;
+  width: 100px;
+  height: 70px;
+  max-width: 100%;
+  flex: 0 0 auto;
+  overflow: visible;
+  margin: 0 auto;
+}
+
+.chartWrapper>div {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.chartWrapper svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Tooltip */
+
+.tooltip {
+  position: fixed;
+  z-index: 9999;
+  padding: 8px 10px;
+  border-radius: 6px;
+  background: #1d212a;
+  color: #fff;
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 15%);
+}
+
+.tooltipHeader {
+  margin-bottom: 2px;
+  font-weight: 600;
+}
+
+.tooltipValue {
+  font-weight: 400;
+}
+
+/* Recharts tooltip wrapper */
+
+.chartWrapper :global(.recharts-tooltip-wrapper) {
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+}

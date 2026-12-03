@@ -1,0 +1,36 @@
+.selector {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.button {
+  min-width: 58px;
+  padding: 7px 12px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #737780;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  cursor: pointer;
+  transition: background 180ms ease, color 180ms ease;
+}
+
+.button:hover {
+  color: #202124;
+}
+
+.active {
+  background: #202124;
+  color: #ffffff;
+}
+
+.active:hover {
+  color: #ffffff;
+}

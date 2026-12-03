@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "name": "Product One",
+    "price": 25,
+    "image": "/images/product-1.jpg"
+  },
+  {
+    "id": 2,
+    "name": "Product Two",
+    "price": 30,
+    "image": "/images/product-2.jpg"
+  },
+  {
+    "id": 3,
+    "name": "Product Three",
+    "price": 40,
+    "image": "/images/product-3.jpg"
+  }
+]

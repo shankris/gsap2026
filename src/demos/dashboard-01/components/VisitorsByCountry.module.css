@@ -1,0 +1,193 @@
+.card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 22px;
+  background: #ffffff;
+  color: #202124;
+  box-shadow: 0 12px 32px -24px rgb(0 0 0 / 20%);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 25px;
+}
+
+.header h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.25px;
+}
+
+.header p {
+  margin: 4px 0 0;
+  color: #737780;
+  font-size: 12px;
+}
+
+.barcode {
+  position: relative;
+  padding: 2px 0;
+}
+
+.bars {
+  display: flex;
+  align-items: stretch;
+  gap: 3px;
+  height: 64px;
+}
+
+.bar {
+  min-width: 0;
+  height: 100%;
+  flex: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: opacity 300ms ease, transform 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.bar:hover,
+.bar:focus-visible {
+  transform: scaleY(1.08);
+  outline: none;
+}
+
+.barDimmed {
+  opacity: 0.25;
+}
+
+.country0 {
+  background: #5149d8;
+}
+
+.country1 {
+  background: #817be2;
+}
+
+.country2 {
+  background: #aaa6eb;
+}
+
+.country3 {
+  background: #c3c0f0;
+}
+
+.country4 {
+  background: #d7d5f5;
+}
+
+.country5 {
+  background: #e7e6fa;
+}
+
+.tooltip {
+  position: absolute;
+  z-index: 2;
+  top: -10px;
+  left: 50%;
+  display: flex;
+  min-width: 130px;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #202124;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+}
+
+.tooltip strong {
+  font-size: 11px;
+}
+
+.tooltip span {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tooltip small {
+  color: #737780;
+  font-size: 10px;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 22px;
+}
+
+.legendRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 250ms ease, background 180ms ease;
+}
+
+.legendRow:hover,
+.legendRow:focus-visible {
+  background: #f3f4f6;
+  outline: none;
+}
+
+.legendDimmed {
+  opacity: 0.5;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+}
+
+.countryCode {
+  width: 27px;
+  padding: 4px 0;
+  border-radius: 6px;
+  background: #f3f4f6;
+  color: #737780;
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+  text-align: center;
+}
+
+.legendLabel {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legendValue,
+.legendShare {
+  color: #737780;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.legendShare {
+  width: 36px;
+  text-align: right;
+}

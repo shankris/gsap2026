@@ -1,0 +1,254 @@
+.card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 22px;
+  background: #ffffff;
+  color: #202124;
+  box-shadow: 0 12px 32px -24px rgb(0 0 0 / 20%);
+}
+
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.header h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.25px;
+}
+
+.header p {
+  margin: 4px 0 0;
+  color: #737780;
+  font-size: 12px;
+}
+
+.gauge {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+}
+
+.gauge svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.tick {
+  stroke-width: 4;
+  stroke-linecap: round;
+  opacity: 1;
+  transition: opacity 300ms ease, stroke-width 300ms ease;
+}
+
+.hitArea {
+  stroke: transparent;
+  stroke-width: 12;
+  cursor: pointer;
+}
+
+.dimmed {
+  opacity: 0.22;
+}
+
+.source0 {
+  background: #b32f2f;
+  stroke: #e66e6e;
+}
+
+.source1 {
+  background: #817be2;
+  stroke: #817be2;
+}
+
+.source2 {
+  background: #aaa6eb;
+  stroke: #aaa6eb;
+}
+
+.source3 {
+  background: #cbc9f3;
+  stroke: #cbc9f3;
+}
+
+.source4 {
+  background: #e4e3fa;
+  stroke: #e4e3fa;
+}
+
+.gaugeCenter {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  pointer-events: none;
+}
+
+.gaugeCenter strong {
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -1px;
+  font-variant-numeric: tabular-nums;
+}
+
+.gaugeCenter span {
+  margin-top: 1px;
+  color: #737780;
+  font-size: 11px;
+}
+
+.gaugeTooltip {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  min-width: 120px;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #202124;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 10%);
+  pointer-events: none;
+  transform: translate(-50%, -100%);
+}
+
+.gaugeTooltip strong {
+  font-size: 11px;
+}
+
+.gaugeTooltip span {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.gaugeTooltip small {
+  color: #737780;
+  font-size: 10px;
+}
+
+.legend {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 20px;
+}
+
+.legendRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: opacity 250ms ease, background 180ms ease;
+}
+
+.legendRow:hover,
+.legendRow:focus-visible {
+  background: #f3f4f6;
+  outline: none;
+}
+
+.legendDimmed {
+  opacity: 0.5;
+}
+
+.dot {
+  width: 9px;
+  height: 9px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+}
+
+.legendLabel {
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.legendValue,
+.legendShare {
+  color: #737780;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.legendShare {
+  width: 36px;
+  text-align: right;
+}
+
+.conversion {
+  margin-top: 18px;
+  padding: 15px;
+  border-radius: 17px;
+  background: #f3f4f6;
+}
+
+.conversionHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.conversionHeader span {
+  font-size: 12px;
+  font-weight: 550;
+}
+
+.conversionHeader strong {
+  font-size: 17px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress {
+  height: 8px;
+  margin-top: 12px;
+}
+
+.progress svg {
+  display: block;
+  width: 100%;
+  height: 8px;
+  overflow: visible;
+}
+
+.progressTrack {
+  fill: #202124;
+  opacity: 0.08;
+}
+
+.progressFill {
+  fill: #5149d8;
+  transition: width 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.conversion p {
+  margin: 9px 0 0;
+  color: #737780;
+  font-size: 11px;
+}

@@ -35,6 +35,7 @@ import Cards05 from "./cards-05/Demo";
 import Cards06 from "./cards-06/Demo";
 import Cards07Stagger from "./cards-07-stagger/Demo";
 import Cards08Progress from "./cards-08-progress/Demo";
+import Cart01 from "./cart-01/Demo";
 import Carousel01 from "./carousel-01/Demo";
 import Carousel02 from "./carousel-02/Demo";
 import Carousel03 from "./carousel-03/Demo";
@@ -47,15 +48,18 @@ import Checkbox01 from "./checkbox-01/Demo";
 import Chart01Bar from "./chart-01-bar/Demo";
 import Chart02Gauge from "./chart-02-gauge/Demo";
 import Chart03Gauge from "./chart-03-gauge/Demo";
+import Chart04 from "./chart-04/Demo";
 import Chart07 from "./chart-07/Demo";
 import Clock01World from "./clock-01-world/Demo";
 import Collapsible01 from "./collapsible-01/Demo";
 import Collapsible02 from "./collapsible-02/Demo";
 import Command01 from "./command-01/Demo";
+import Command02 from "./command-02/Demo";
 import Counter01 from "./counter-01/Demo";
 import Context01 from "./context-01/Demo";
 import DarkMode01 from "./darkMode-01/Demo";
 import DarkMode02 from "./darkMode-02/Demo";
+import Dashboard01 from "./dashboard-01/Demo";
 import Datepicker01 from "./datepicker-01/Demo";
 import Details01 from "./details-01/Demo";
 import Doc01 from "./doc-01/Demo";
@@ -66,12 +70,14 @@ import Dropdown03 from "./dropdown-03/Demo";
 import Dropdown04 from "./dropdown-04/Demo";
 import Dropdown05 from "./dropdown-05/Demo";
 import ElectricBorder from "./electric-border/Demo";
+import Fab01 from "./fab-01/Demo";
 import Filter01 from "./filter-01/Demo";
 import FlipAccordion01 from "./flip-accordion-01/Demo";
 import Flyout01 from "./flyout-01/Demo";
 import Gallery01 from "./gallery-01/Demo";
 import Graph01 from "./graph-01/Demo";
 import Graph02 from "./graph-02/Demo";
+import Graph03 from "./graph-03/Demo";
 import Heatmap01 from "./heatmap-01/Demo";
 import Heatmap02 from "./heatmap-02/Demo";
 import Heart01 from "./heart-01/Demo";
@@ -150,6 +156,7 @@ import Text06Gradient from "./text-06-gradient/Demo";
 import Text07Split from "./text-07-split/Demo";
 import Text08Swap from "./text-08-swap/Demo";
 import Toast01 from "./toast-01/Demo";
+import Toast02 from "./toast-02/Demo";
 import Toggle01 from "./toggle-01/Demo";
 import Tooltip01 from "./tooltip-01/Demo";
 import Tooltip02 from "./tooltip-02/Demo";
@@ -208,19 +215,23 @@ const demos = {
   "carousel-06": Carousel06,
   "carousel-07-pics": Carousel07Pics,
   "carousel-08": Carousel08,
+  "cart-01": Cart01,
   "chart-01-bar": Chart01Bar,
   "chart-02-gauge": Chart02Gauge,
   "chart-03-gauge": Chart03Gauge,
+  "chart-04": Chart04,
   "chart-07": Chart07,
   "checkbox-01": Checkbox01,
   "clock-01-world": Clock01World,
   "collapsible-01": Collapsible01,
   "collapsible-02": Collapsible02,
   "command-01": Command01,
+  "command-02": Command02,
   "context-01": Context01,
   "counter-01": Counter01,
   "darkMode-01": DarkMode01,
   "darkMode-02": DarkMode02,
+  "dashboard-01": Dashboard01,
   "datepicker-01": Datepicker01,
   "details-01": Details01,
   "dropdown-01": Dropdown01,
@@ -229,12 +240,14 @@ const demos = {
   "dropdown-04": Dropdown04,
   "dropdown-05": Dropdown05,
   "electric-border": ElectricBorder,
+  "fab-01": Fab01,
   "filter-01": Filter01,
   "flip-accordion-01": FlipAccordion01,
   "flyout-01": Flyout01,
   "gallery-01": Gallery01,
   "graph-01": Graph01,
   "graph-02": Graph02,
+  "graph-03": Graph03,
   "heatmap-01": Heatmap01,
   "heatmap-02": Heatmap02,
   "heart-01": Heart01,
@@ -305,6 +318,7 @@ const demos = {
   "text-07-split": Text07Split,
   "text-08-swap": Text08Swap,
   "toast-01": Toast01,
+  "toast-02": Toast02,
   "toggle-01": Toggle01,
   "tooltip-01": Tooltip01,
   "tooltip-02": Tooltip02,

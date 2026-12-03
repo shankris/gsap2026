@@ -1,0 +1,315 @@
+/* src/demos/toast-02/Demo.module.css */
+
+.demo {
+  width: 800px;
+  min-height: 240px;
+  display: flex;
+  /* align-items: center; */
+  justify-content: center;
+  padding: 32px 20px;
+  flex-direction: column;
+  gap: 32px;
+  margin: 0 auto
+}
+
+.triggers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  /* justify-content: center; */
+  gap: 12px;
+}
+
+.triggerButton {
+  padding: 10px 24px;
+  border: 0;
+  border-radius: 12px;
+  color: #fff;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+  transition: background 180ms ease, transform 180ms ease;
+}
+
+.triggerButton:active {
+  transform: scale(0.97);
+}
+
+.triggers button:focus-visible {
+  outline: 3px solid #94a3b8;
+  outline-offset: 3px;
+}
+
+.triggers .triggersuccess {
+  background: #059669;
+}
+
+.triggers .triggersuccess:hover {
+  background: #047857;
+}
+
+.triggers .triggererror {
+  background: #dc2626;
+}
+
+.triggers .triggererror:hover {
+  background: #b91c1c;
+}
+
+.triggers .triggerwarning {
+  background: #f59e0b;
+}
+
+.triggers .triggerwarning:hover {
+  background: #d97706;
+}
+
+.triggers .triggerinfo {
+  background: #2563eb;
+}
+
+.triggers .triggerinfo:hover {
+  background: #1d4ed8;
+}
+
+.triggers .triggerdefault {
+  background: #252525;
+}
+
+.triggers .triggerdefault:hover {
+  background: #111;
+}
+
+/* Toast placement */
+
+.toastContainer {
+  position: fixed;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: calc(100% - 32px);
+  max-width: 384px;
+  max-height: 100vh;
+  padding: 16px;
+  pointer-events: none;
+}
+
+.bottom-right {
+  right: 0;
+  bottom: 0;
+}
+
+.toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fff;
+  color: #171717;
+  box-shadow:
+    0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  pointer-events: auto;
+}
+
+.toastContent {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.toastTitle {
+  margin: 0;
+  color: #171717;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.toastDescription {
+  margin: 0;
+  color: #737373;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.toastIcon {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+}
+
+.success .toastIcon {
+  color: #10b981;
+}
+
+.error .toastIcon {
+  color: #ef4444;
+}
+
+.warning .toastIcon {
+  color: #f59e0b;
+}
+
+.info .toastIcon {
+  color: #3b82f6;
+}
+
+.closeButton {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  margin: -4px -4px 0 0;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: #737373;
+  opacity: 0.6;
+  cursor: pointer;
+  transition: opacity 150ms ease, background 150ms ease;
+}
+
+.closeButton:hover {
+  background: #f3f4f6;
+  opacity: 1;
+}
+
+.closeButton:focus-visible {
+  outline: 2px solid #737373;
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .demo {
+    padding: 24px 12px;
+  }
+
+  .triggers {
+    gap: 10px;
+  }
+
+  .triggerButton {
+    padding: 10px 18px;
+  }
+
+  .toastContainer {
+    width: 100%;
+    padding: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .triggerButton,
+  .closeButton {
+    transition: none;
+  }
+}
+
+.toastIcon {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px;
+  min-height: 38px;
+  flex-shrink: 0;
+}
+
+
+/* Glow toast variation */
+
+.toastGlow {
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    0 0 12px var(--toast-glow),
+    0 0 28px var(--toast-glow),
+    0 12px 35px rgba(0, 0, 0, 0.2);
+}
+
+.glowsuccess {
+  --toast-glow: rgba(16, 185, 129, 0.3);
+}
+
+.glowerror {
+  --toast-glow: rgba(239, 68, 68, 0.3);
+}
+
+.glowwarning {
+  --toast-glow: rgba(245, 158, 11, 0.3);
+}
+
+.glowinfo {
+  --toast-glow: rgba(59, 130, 246, 0.3);
+}
+
+.glowdefault {
+  --toast-glow: rgba(148, 163, 184, 0.25);
+}
+
+
+.triggerSection {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sectionTitle {
+  margin: 0;
+  color: #203060;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Glass toast variation */
+
+.toastGlass {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.96) 0%,
+      rgba(235, 242, 255, 0.88) 45%,
+      rgba(214, 228, 255, 0.78) 100%);
+
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+
+  border: 1px solid rgba(255, 255, 255, 0.8);
+
+  box-shadow:
+    0 12px 32px rgba(31, 41, 55, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+
+  color: #172554;
+}
+
+.toastGlass .toastTitle {
+  color: #172554;
+}
+
+.toastGlass .toastDescription {
+  color: #475569;
+}
+
+.toastGlass .toastIcon {
+  color: #334155;
+}
+
+.toastGlass .closeButton {
+  color: #475569;
+}
+
+.toastGlass .closeButton:hover {
+  background: rgba(15, 23, 42, 0.08);
+}

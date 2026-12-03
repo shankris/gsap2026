@@ -1,0 +1,191 @@
+/* src/demos/dashboard-01/Demo.module.css */
+
+.demo {
+  width: 100%;
+  padding: 24px;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.heading h2 {
+  margin: 0;
+  color: #202124;
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.5px;
+}
+
+.heading p {
+  margin: 5px 0 0;
+  color: #737780;
+  font-size: 13px;
+}
+
+/* ========================================
+   KPI CARDS GRID
+======================================== */
+
+.kpiCards {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+.placeholderCard {
+  display: flex;
+  min-width: 0;
+  min-height: 160px;
+  align-items: flex-start;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #737780;
+  font-size: 12px;
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 3%);
+}
+
+/* ========================================
+   SHARED KPI CARD STYLES
+======================================== */
+
+.kpiCard {
+  display: flex;
+  min-width: 0;
+  min-height: 160px;
+  flex-direction: column;
+  padding: 20px;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #202124;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 3%);
+}
+
+.kpiHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  letter-spacing: 1px;
+}
+
+.kpiTitle {
+  color: #8f8f8f;
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.kpiPeriod {
+  color: #9a9da5;
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.kpiMetric {
+  margin-top: 2px;
+}
+
+.kpiMetricValue {
+  color: #202124;
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+
+.kpiProgressInfo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.kpiDescription {
+  color: #737780;
+  font-size: 14px;
+}
+
+.kpiChange {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #2fb344;
+  font-size: 14px;
+  font-weight: 300;
+}
+
+.kpiProgress {
+  width: 100%;
+  height: 6px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #e9ecef;
+}
+
+.kpiProgressValue {
+  height: 100%;
+  border-radius: inherit;
+  background: #206bc4;
+  transition: width 250ms ease;
+}
+
+/* ========================================
+   CHARTS GRID
+======================================== */
+
+.chartCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 20px;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 1100px) {
+  .kpiCards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .kpiCard,
+  .placeholderCard {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 700px) {
+  .demo {
+    padding: 16px;
+  }
+
+  .header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .kpiCards,
+  .chartCards {
+    grid-template-columns: 1fr;
+  }
+}

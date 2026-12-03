@@ -1,0 +1,17 @@
+{
+  "day": {
+    "value": "$12,450",
+    "change": 7,
+    "progress": 72
+  },
+  "week": {
+    "value": "$82,300",
+    "change": 12,
+    "progress": 80
+  },
+  "month": {
+    "value": "$342,800",
+    "change": 9,
+    "progress": 88
+  }
+}

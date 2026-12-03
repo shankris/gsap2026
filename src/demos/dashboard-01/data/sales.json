@@ -1,0 +1,17 @@
+{
+  "day": {
+    "periodLabel": "Today",
+    "value": 74,
+    "progress": 74
+  },
+  "week": {
+    "periodLabel": "Last 7 days",
+    "value": 69,
+    "progress": 69
+  },
+  "month": {
+    "periodLabel": "Last 30 days",
+    "value": 64,
+    "progress": 64
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "yKey": "sales",
+  "highlightColor": "#0066ff",
+  "defaultColor": "#cccccc",
+  "height": 70,
+  "data": [
+    { "day": "Mon", "sales": 42 },
+    { "day": "Tue", "sales": 65 },
+    { "day": "Wed", "sales": 38 },
+    { "day": "Thu", "sales": 78 },
+    { "day": "Fri", "sales": 54 },
+    { "day": "Sat", "sales": 92 },
+    { "day": "Sun", "sales": 61 }
+  ]
+}
