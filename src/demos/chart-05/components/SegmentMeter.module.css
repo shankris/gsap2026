@@ -1,0 +1,200 @@
+/* src/demos/chart-05/components/SegmentMeter.module.css */
+
+.meter {
+  width: 100%;
+  min-width: 0;
+}
+
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 9px;
+}
+
+.label {
+  color: #262626;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.total {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  color: #737373;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.total strong {
+  font-weight: 600;
+  transition: color 200ms ease;
+}
+
+.separator {
+  color: #a3a3a3;
+}
+
+.good {
+  color: #058a43;
+}
+
+.warn {
+  color: #b87400;
+}
+
+.over {
+  color: #d11f2e;
+}
+
+.track {
+  display: flex;
+  gap: 3px;
+  height: 28px;
+  padding: 5px;
+  overflow: hidden;
+  border-radius: 9px;
+  background: #f0f0f0;
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 9%),
+    inset 0 0 0 1px rgb(0 0 0 / 7%),
+    0 1px 0 rgb(255 255 255 / 95%);
+}
+
+.segment {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  color: #d4d4d4;
+  background-image: repeating-linear-gradient(135deg,
+      currentColor 0 1.5px,
+      transparent 1.5px 4px);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transform-origin: bottom;
+  border-radius: 2px;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 45%);
+}
+
+.fill.good {
+  background: #06b457;
+}
+
+.fill.warn {
+  background: #f29d00;
+}
+
+.fill.over {
+  background: #f2303f;
+}
+
+.markers {
+  display: flex;
+  height: 19px;
+  margin-top: 5px;
+}
+
+.markerCell {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.marker {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: #a3a3a3;
+  font-size: 10.5px;
+  line-height: 1;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  transition: color 250ms ease, opacity 250ms ease;
+  opacity: 0.75;
+}
+
+.markerLine {
+  display: block;
+  width: 1px;
+  height: 3px;
+  background: currentColor;
+}
+
+.markerwarn {
+  color: #b87400;
+  opacity: 1;
+}
+
+.markerover {
+  color: #d11f2e;
+  opacity: 1;
+}
+
+:global(html[data-theme="dark"]) .label {
+  color: #ededed;
+}
+
+:global(html[data-theme="dark"]) .total {
+  color: #a3a3a3;
+}
+
+:global(html[data-theme="dark"]) .good {
+  color: #2fe582;
+}
+
+:global(html[data-theme="dark"]) .warn {
+  color: #ffc21f;
+}
+
+:global(html[data-theme="dark"]) .over {
+  color: #ff4658;
+}
+
+:global(html[data-theme="dark"]) .track {
+  background: #1c1c1b;
+  box-shadow:
+    inset 0 1px 2px rgb(0 0 0 / 70%),
+    inset 0 0 0 1px rgb(255 255 255 / 8%),
+    0 1px 0 rgb(255 255 255 / 4%);
+}
+
+:global(html[data-theme="dark"]) .segment {
+  color: rgb(255 255 255 / 14%);
+}
+
+:global(html[data-theme="dark"]) .fill.good {
+  background: #2fe582;
+}
+
+:global(html[data-theme="dark"]) .fill.warn {
+  background: #ffc21f;
+}
+
+:global(html[data-theme="dark"]) .fill.over {
+  background: #ff4658;
+}
+
+:global(html[data-theme="dark"]) .marker {
+  color: #737373;
+}
+
+:global(html[data-theme="dark"]) .markerwarn {
+  color: #ffc21f;
+}
+
+:global(html[data-theme="dark"]) .markerover {
+  color: #ff4658;
+}

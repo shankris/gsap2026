@@ -1,0 +1,147 @@
+/* src/demos/donut-01/Demo.module.css */
+
+.demo {
+  width: 100%;
+  min-height: 100vh;
+  background: #f5f5f2;
+  padding: 32px;
+}
+
+.stage {
+  display: flex;
+  min-height: 100vh;
+  align-items: center;
+  justify-content: center;
+}
+
+.card {
+  width: min(100%, 380px);
+  padding: 22px;
+  border: 1px solid #e8e8e7;
+  border-radius: 14px;
+  background: #fff;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cardTitle {
+  color: #262626;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cardCaption {
+  color: #999;
+  font-size: 11px;
+}
+
+.ringWrap {
+  display: flex;
+  min-height: 164px;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  padding-top: 14px;
+  border-top: 1px solid #eee;
+  color: #888;
+  font-size: 12px;
+}
+
+.cardFooter strong {
+  color: #444;
+  font-weight: 500;
+}
+
+:global(html[data-theme="dark"]) .card {
+  border-color: #30302f;
+  background: #171716;
+}
+
+:global(html[data-theme="dark"]) .cardTitle,
+:global(html[data-theme="dark"]) .cardFooter strong {
+  color: #eee;
+}
+
+:global(html[data-theme="dark"]) .cardCaption,
+:global(html[data-theme="dark"]) .cardFooter {
+  color: #888;
+}
+
+:global(html[data-theme="dark"]) .cardFooter {
+  border-color: #30302f;
+}
+
+@media (max-width: 600px) {
+  .demo {
+    padding: 16px;
+  }
+
+  .stage {
+    min-height: 300px;
+  }
+}
+
+
+.options {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.option {
+  min-width: 62px;
+  padding: 7px 12px;
+  border: 1px solid #e5e5e5;
+  border-radius: 7px;
+  background: #fff;
+  color: #737373;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 180ms ease;
+}
+
+.option:hover {
+  border-color: #a3a3a3;
+  color: #262626;
+}
+
+.optionActive {
+  border-color: #171717;
+  background: #171717;
+  color: #fff;
+}
+
+.optionActive:hover {
+  border-color: #171717;
+  background: #333;
+  color: #fff;
+}
+
+:global(html[data-theme="dark"]) .option {
+  border-color: #383837;
+  background: #20201f;
+  color: #aaa;
+}
+
+:global(html[data-theme="dark"]) .option:hover {
+  border-color: #777;
+  color: #fff;
+}
+
+:global(html[data-theme="dark"]) .optionActive {
+  border-color: #eee;
+  background: #eee;
+  color: #171717;
+}

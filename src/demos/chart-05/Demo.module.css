@@ -1,0 +1,159 @@
+/* src/demos/chart-05/Demo.module.css */
+
+.demo {
+  width: 100%;
+  min-height: 100vh;
+  background: #f5f5f2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 20px;
+}
+
+.stage {
+  width: 100%;
+  max-width: 520px;
+}
+
+.card {
+  width: 100%;
+  padding: 24px;
+  border: 1px solid #e5e5e5;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 4%);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.cardHeader>div {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cardTitle {
+  color: #171717;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.cardCaption {
+  color: #8a8a8a;
+  font-size: 12px;
+}
+
+.plan {
+  padding: 5px 9px;
+  border: 1px solid #e5e5e5;
+  border-radius: 6px;
+  color: #737373;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.meterWrap {
+  margin-top: 34px;
+}
+
+.options {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 25px;
+  padding-top: 19px;
+  border-top: 1px solid #ededed;
+}
+
+.option {
+  min-width: 58px;
+  padding: 7px 12px;
+  border: 1px solid #e5e5e5;
+  border-radius: 7px;
+  background: #fff;
+  color: #737373;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    border-color 180ms ease,
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.option:hover {
+  border-color: #a3a3a3;
+  color: #262626;
+}
+
+.optionActive {
+  border-color: #171717;
+  background: #171717;
+  color: #fff;
+}
+
+.optionActive:hover {
+  border-color: #333;
+  background: #333;
+  color: #fff;
+}
+
+:global(html[data-theme="dark"]) .card {
+  border-color: #333;
+  background: #20201f;
+  box-shadow: 0 4px 18px rgb(0 0 0 / 15%);
+}
+
+:global(html[data-theme="dark"]) .cardTitle {
+  color: #f5f5f5;
+}
+
+:global(html[data-theme="dark"]) .cardCaption {
+  color: #999;
+}
+
+:global(html[data-theme="dark"]) .plan {
+  border-color: #414141;
+  color: #aaa;
+}
+
+:global(html[data-theme="dark"]) .options {
+  border-top-color: #383838;
+}
+
+:global(html[data-theme="dark"]) .option {
+  border-color: #414141;
+  background: #292928;
+  color: #aaa;
+}
+
+:global(html[data-theme="dark"]) .option:hover {
+  border-color: #777;
+  color: #fff;
+}
+
+:global(html[data-theme="dark"]) .optionActive {
+  border-color: #eee;
+  background: #eee;
+  color: #171717;
+}
+
+@media (max-width: 480px) {
+  .demo {
+    padding: 24px 12px;
+  }
+
+  .card {
+    padding: 19px;
+  }
+
+  .meterWrap {
+    margin-top: 28px;
+  }
+}

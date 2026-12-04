@@ -1,0 +1,55 @@
+/* src/demos/dashboard-01/components/NumberRoll.module.css */
+
+.numberWrap {
+  display: inline-flex;
+  justify-content: flex-start;
+  white-space: nowrap;
+}
+
+.figure {
+  display: inline-flex;
+  overflow: hidden;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: inherit;
+  white-space: nowrap;
+}
+
+.slot {
+  position: relative;
+  display: block;
+  overflow: hidden;
+}
+
+.slotSize {
+  display: block;
+  visibility: hidden;
+}
+
+.wheel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.wheel span {
+  display: block;
+  height: 1em;
+  line-height: 1;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

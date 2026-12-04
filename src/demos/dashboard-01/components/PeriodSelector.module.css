@@ -1,3 +1,5 @@
+/* src/demos/dashboard-01/components/PeriodSelector.module.css */
+
 .selector {
   display: inline-flex;
   align-items: center;
@@ -9,17 +11,18 @@
 }
 
 .button {
-  min-width: 58px;
-  padding: 7px 12px;
+  position: relative;
+  min-width: 38px;
+  padding: 7px 9px;
   border: 0;
   border-radius: 7px;
   background: transparent;
   color: #737780;
   font: inherit;
   font-size: 12px;
-  font-weight: 550;
+  font-weight: 400;
   cursor: pointer;
-  transition: background 180ms ease, color 180ms ease;
+  transition: color 180ms ease;
 }
 
 .button:hover {
@@ -27,10 +30,22 @@
 }
 
 .active {
-  background: #202124;
-  color: #ffffff;
+  color: #595959;
 }
 
 .active:hover {
-  color: #ffffff;
+  color: #244ea7;
+}
+
+.activeBackground {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  border-radius: 7px;
+  background: #dddddd;
+}
+
+.buttonLabel {
+  position: relative;
+  z-index: 1;
 }

@@ -49,7 +49,9 @@ import Chart01Bar from "./chart-01-bar/Demo";
 import Chart02Gauge from "./chart-02-gauge/Demo";
 import Chart03Gauge from "./chart-03-gauge/Demo";
 import Chart04 from "./chart-04/Demo";
+import Chart05 from "./chart-05/Demo";
 import Chart07 from "./chart-07/Demo";
+import Chart08 from "./chart-08/Demo";
 import Clock01World from "./clock-01-world/Demo";
 import Collapsible01 from "./collapsible-01/Demo";
 import Collapsible02 from "./collapsible-02/Demo";
@@ -69,6 +71,8 @@ import Dropdown02 from "./dropdown-02/Demo";
 import Dropdown03 from "./dropdown-03/Demo";
 import Dropdown04 from "./dropdown-04/Demo";
 import Dropdown05 from "./dropdown-05/Demo";
+import Dropdown06 from "./dropdown-06/Demo";
+import Donut01 from "./donut-01/Demo";
 import ElectricBorder from "./electric-border/Demo";
 import Fab01 from "./fab-01/Demo";
 import Filter01 from "./filter-01/Demo";
@@ -220,7 +224,9 @@ const demos = {
   "chart-02-gauge": Chart02Gauge,
   "chart-03-gauge": Chart03Gauge,
   "chart-04": Chart04,
+  "chart-05": Chart05,
   "chart-07": Chart07,
+  "chart-08": Chart08,
   "checkbox-01": Checkbox01,
   "clock-01-world": Clock01World,
   "collapsible-01": Collapsible01,
@@ -239,6 +245,8 @@ const demos = {
   "dropdown-03": Dropdown03,
   "dropdown-04": Dropdown04,
   "dropdown-05": Dropdown05,
+  "dropdown-06": Dropdown06,
+  "donut-01": Donut01,
   "electric-border": ElectricBorder,
   "fab-01": Fab01,
   "filter-01": Filter01,

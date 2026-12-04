@@ -5,6 +5,7 @@
 import { TrendingUp } from "lucide-react";
 import salesData from "../data/sales.json";
 import styles from "../Demo.module.css";
+import NumberRoll from "../components/NumberRoll";
 
 export default function CardSales({ period = "day" }) {
   const cardData = salesData[period];
@@ -17,7 +18,10 @@ export default function CardSales({ period = "day" }) {
       </div>
 
       <div className={styles.kpiMetric}>
-        <span className={styles.kpiMetricValue}>{cardData.value}%</span>
+        <NumberRoll
+          value={`${cardData.value}%`}
+          className={styles.kpiMetricValue}
+        />
       </div>
 
       <div className={styles.kpiProgressInfo}>

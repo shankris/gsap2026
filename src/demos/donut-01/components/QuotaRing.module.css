@@ -1,0 +1,205 @@
+/* src/demos/donut-01/components/QuotaRing.module.css */
+
+.root {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.dial {
+  position: relative;
+  width: 104px;
+  height: 104px;
+  flex: 0 0 104px;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  transform: rotate(135deg);
+}
+
+.outerTrack {
+  stroke: #fff;
+}
+
+.mainTrack {
+  stroke: #d4d4d4;
+}
+
+.innerTrack {
+  stroke: #e5e5e5;
+}
+
+.arc {
+  transition: color 300ms ease;
+}
+
+.arcShadow {
+  stroke: rgb(0 0 0 / 20%);
+}
+
+.arcHighlight {
+  stroke: rgb(255 255 255 / 45%);
+}
+
+.good {
+  color: #06b457;
+}
+
+.warn {
+  color: #f29d00;
+}
+
+.over {
+  color: #f2303f;
+}
+
+.arc {
+  stroke: currentColor;
+}
+
+.tick {
+  stroke: #d4d4d4;
+  transition: stroke 300ms ease;
+}
+
+.tickActive {
+  stroke: currentColor;
+  transition: stroke 300ms ease;
+}
+
+.knobShadow {
+  fill: rgb(0 0 0 / 35%);
+}
+
+.knob {
+  fill: #fff;
+}
+
+.center {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.percentage {
+  display: flex;
+  align-items: baseline;
+  color: #171717;
+  font-variant-numeric: tabular-nums;
+}
+
+.percentNumber {
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.percentSymbol {
+  margin-left: 1px;
+  color: #a3a3a3;
+  font-size: 12px;
+}
+
+.details {
+  min-width: 140px;
+}
+
+.label {
+  color: #171717;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.totals {
+  margin-top: 2px;
+  color: #737373;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.status {
+  display: inline-flex;
+  height: 22px;
+  align-items: center;
+  margin-top: 8px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: currentColor;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.status.good {
+  background: rgb(6 180 87 / 12%);
+  color: #058a43;
+}
+
+.status.warn {
+  background: rgb(242 157 0 / 13%);
+  color: #b87400;
+}
+
+.status.over {
+  background: rgb(242 48 63 / 12%);
+  color: #d11f2e;
+}
+
+:global(html[data-theme="dark"]) .outerTrack {
+  stroke: rgb(255 255 255 / 9%);
+}
+
+:global(html[data-theme="dark"]) .mainTrack {
+  stroke: #000;
+}
+
+:global(html[data-theme="dark"]) .innerTrack {
+  stroke: #1c1c1b;
+}
+
+:global(html[data-theme="dark"]) .good {
+  color: #2fe582;
+}
+
+:global(html[data-theme="dark"]) .warn {
+  color: #ffc21f;
+}
+
+:global(html[data-theme="dark"]) .over {
+  color: #ff4658;
+}
+
+:global(html[data-theme="dark"]) .tick {
+  stroke: rgb(255 255 255 / 15%);
+}
+
+:global(html[data-theme="dark"]) .percentage,
+:global(html[data-theme="dark"]) .label {
+  color: #f5f5f5;
+}
+
+:global(html[data-theme="dark"]) .percentSymbol,
+:global(html[data-theme="dark"]) .totals {
+  color: #a3a3a3;
+}
+
+:global(html[data-theme="dark"]) .status.good {
+  background: rgb(47 229 130 / 12%);
+  color: #2fe582;
+}
+
+:global(html[data-theme="dark"]) .status.warn {
+  background: rgb(255 194 31 / 13%);
+  color: #ffc21f;
+}
+
+:global(html[data-theme="dark"]) .status.over {
+  background: rgb(255 70 88 / 12%);
+  color: #ff4658;
+}

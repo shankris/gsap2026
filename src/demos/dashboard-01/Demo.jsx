@@ -17,20 +17,15 @@ import CardActiveSubs from "./cards/CardActiveSubs";
 import styles from "./Demo.module.css";
 
 export default function Dashboard01() {
-  const [period, setPeriod] = useState("day");
+  const [period, setPeriod] = useState("1d");
 
   const periodData = data.periods[period];
-  const periodLabel = {
-    day: "Today",
-    week: "Last 7 days",
-    month: "Last 30 days",
-  }[period];
 
   return (
     <main className={styles.demo}>
       <div className={styles.header}>
         <div className={styles.heading}>
-          <h2>Analytics overview</h2>
+          <h2>Analytics Overview</h2>
           <p>Monitor your website performance</p>
         </div>
 

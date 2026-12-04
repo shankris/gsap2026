@@ -2174,5 +2174,57 @@
     "date": "2026-12-03",
     "golive": false,
     "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-177",
+    "slug": "dropdown-06",
+    "name": "Document Visibility",
+    "description": "An animated document visibility dropdown with keyboard navigation, typeahead selection, disabled options, selection indicators, and smooth menu transitions.",
+    "tech": "React",
+    "star": 3,
+    "category": "Dropdowns",
+    "status": "ready",
+    "date": "2026-12-04",
+    "golive": false,
+    "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-178",
+    "slug": "chart-08",
+    "name": "Spark Bars",
+    "description": "An interactive hourly bar chart with an animated total readout, pointer-following highlight, average reference line, best-value marker, and keyboard navigation.",
+    "tech": "React",
+    "star": 3,
+    "category": "Charts",
+    "status": "ready",
+    "date": "2026-12-04",
+    "golive": false,
+    "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-179",
+    "slug": "donut-01",
+    "name": "Quota Ring",
+    "description": "An animated circular quota gauge with a spring-driven progress arc, counting percentage, moving endpoint, threshold-based status colors, and remaining quota readout.",
+    "tech": "React",
+    "star": 3,
+    "category": "Charts",
+    "status": "ready",
+    "date": "2026-12-04",
+    "golive": false,
+    "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-180",
+    "slug": "chart-05",
+    "name": "Segment Meter",
+    "description": "A segmented level meter with animated fills, threshold colors, and hatched unfilled segments.",
+    "tech": ["React", "Motion"],
+    "star": false,
+    "category": "Charts",
+    "status": "ready",
+    "date": "2026-12-04",
+    "golive": false,
+    "ribbon": "WIP"
   }
 ]

@@ -1,17 +1,37 @@
 {
-  "day": {
+  "1d": {
     "periodLabel": "Today",
     "value": 74,
     "progress": 74
   },
-  "week": {
+  "1w": {
     "periodLabel": "Last 7 days",
     "value": 69,
     "progress": 69
   },
-  "month": {
+  "1m": {
     "periodLabel": "Last 30 days",
     "value": 64,
     "progress": 64
+  },
+  "2m": {
+    "periodLabel": "Last 2 months",
+    "value": 67,
+    "progress": 67
+  },
+  "3m": {
+    "periodLabel": "Last 3 months",
+    "value": 71,
+    "progress": 71
+  },
+  "6m": {
+    "periodLabel": "Last 6 months",
+    "value": 76,
+    "progress": 76
+  },
+  "1y": {
+    "periodLabel": "Last 12 months",
+    "value": 82,
+    "progress": 82
   }
 }

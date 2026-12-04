@@ -4,6 +4,7 @@
 
 import { useMemo, useState } from "react";
 import styles from "./TrafficSources.module.css";
+import NumberRoll from "./NumberRoll";
 
 const GAUGE_TICKS = 44;
 
@@ -138,8 +139,15 @@ export default function TrafficSources({ data, signUps, caption }) {
           })}
         </svg>
 
-        <div className={styles.gaugeCenter}>
+        {/* <div className={styles.gaugeCenter}>
           <strong>{formatNumber(total)}</strong>
+          <span>visits</span>
+        </div> */}
+
+        <div className={styles.gaugeCenter}>
+          <strong>
+            <NumberRoll value={total} />
+          </strong>
           <span>visits</span>
         </div>
 

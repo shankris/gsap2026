@@ -1,17 +1,51 @@
 {
-  "day": {
+  "1d": {
+    "periodLabel": "Today",
     "value": "$12,450",
     "change": 7,
-    "progress": 72
+    "progress": 72,
+    "chart": [12, 16, 14, 19, 22, 18, 25, 28, 23, 30, 26, 34, 31, 38, 35, 42, 37, 45, 40, 48, 43, 52, 46, 58]
   },
-  "week": {
+  "1w": {
+    "periodLabel": "Last 7 days",
     "value": "$82,300",
     "change": 12,
-    "progress": 80
+    "progress": 80,
+    "chart": [42, 55, 48, 68, 58, 75, 88]
   },
-  "month": {
+  "1m": {
+    "periodLabel": "Last 30 days",
     "value": "$342,800",
     "change": 9,
-    "progress": 88
+    "progress": 88,
+    "chart": [32, 38, 35, 45, 42, 50, 46, 55, 48, 58, 62, 55, 65, 60, 72, 68, 75, 70, 82, 76, 85, 78, 90, 84, 95, 88, 98, 92, 105, 112]
+  },
+  "2m": {
+    "periodLabel": "Last 2 months",
+    "value": "$685,600",
+    "change": 11,
+    "progress": 84,
+    "chart": [38, 45, 42, 55, 48, 62, 58, 72]
+  },
+  "3m": {
+    "periodLabel": "Last 3 months",
+    "value": "$1,028,400",
+    "change": 14,
+    "progress": 91,
+    "chart": [35, 42, 38, 48, 45, 55, 50, 65, 58, 72, 68, 85]
+  },
+  "6m": {
+    "periodLabel": "Last 6 months",
+    "value": "$2,056,800",
+    "change": 16,
+    "progress": 93,
+    "chart": [35, 42, 38, 52, 46, 58]
+  },
+  "1y": {
+    "periodLabel": "Last 12 months",
+    "value": "$4,113,600",
+    "change": 18,
+    "progress": 96,
+    "chart": [32, 38, 35, 45, 42, 52, 48, 62, 58, 72, 68, 85]
   }
 }
