@@ -21,6 +21,7 @@ import Button03Float from "./button-03-float/Demo";
 import Button04Toggle from "./button-04-toggle/Demo";
 import Button05Icon from "./button-05-icon/Demo";
 import Button06Copy from "./button-06-copy/Demo";
+import Button07 from "./button-07/Demo";
 import Calendar01 from "./calendar-01/Demo";
 import Calendar02 from "./calendar-02/Demo";
 import CardStack01 from "./card-stack-01/Demo";
@@ -59,6 +60,7 @@ import Command01 from "./command-01/Demo";
 import Command02 from "./command-02/Demo";
 import Counter01 from "./counter-01/Demo";
 import Context01 from "./context-01/Demo";
+import Context02 from "./context-02/Demo";
 import DarkMode01 from "./darkMode-01/Demo";
 import DarkMode02 from "./darkMode-02/Demo";
 import Dashboard01 from "./dashboard-01/Demo";
@@ -76,6 +78,7 @@ import Donut01 from "./donut-01/Demo";
 import ElectricBorder from "./electric-border/Demo";
 import Fab01 from "./fab-01/Demo";
 import Filter01 from "./filter-01/Demo";
+import Filter02 from "./filter-02/Demo";
 import FlipAccordion01 from "./flip-accordion-01/Demo";
 import Flyout01 from "./flyout-01/Demo";
 import Gallery01 from "./gallery-01/Demo";
@@ -84,6 +87,7 @@ import Graph02 from "./graph-02/Demo";
 import Graph03 from "./graph-03/Demo";
 import Heatmap01 from "./heatmap-01/Demo";
 import Heatmap02 from "./heatmap-02/Demo";
+import Heatmap03 from "./heatmap-03/Demo";
 import Heart01 from "./heart-01/Demo";
 import Hover01 from "./hover-01/Demo";
 import Hover02 from "./hover-02/Demo";
@@ -95,6 +99,7 @@ import Landing03 from "./landing-03/Demo";
 import Landing04 from "./landing-04/Demo";
 import List01 from "./list-01/Demo";
 import List02 from "./list-02/Demo";
+import List03Reorder from "./list-03-reorder/Demo";
 import MacosDock01 from "./macos-dock-01/Demo";
 import MacOSDock02 from "./macos-dock-02/Demo";
 import Mcq01 from "./mcq-01/Demo";
@@ -123,10 +128,12 @@ import NumberRoll03 from "./number-roll-03/Demo";
 import NumberRoll04 from "./number-roll-04/Demo";
 import NumberRoll05 from "./number-roll-05/Demo";
 import Pagination01 from "./pagination-01/Demo";
+import Pagination02 from "./pagination-02/Demo";
 import PaperCraft from "./paper-craft/Demo";
 import PinnedList01 from "./pinned-list-01/Demo";
 import Popover01 from "./popover-01/Demo";
 import Popover02 from "./popover-02/Demo";
+import Popover03 from "./popover-03/Demo";
 import Preloader01 from "./preloader-01/Demo";
 import Preloader02 from "./preloader-02/Demo";
 import Ripple01 from "./ripple-01/Demo";
@@ -152,6 +159,7 @@ import Tab05 from "./tab-05/Demo";
 import Table01 from "./table-01/Demo";
 import Telephone01 from "./telephone-01/Demo";
 import Text01Scramble from "./text-01-scramble/Demo";
+import Textbox01 from "./textbox-01/Demo";
 import Text02Highlight from "./text-02-highlight/Demo";
 import Text03Split from "./text-03-split/Demo";
 import Text04Shimmer from "./text-04-shimmer/Demo";
@@ -164,6 +172,7 @@ import Toast02 from "./toast-02/Demo";
 import Toggle01 from "./toggle-01/Demo";
 import Tooltip01 from "./tooltip-01/Demo";
 import Tooltip02 from "./tooltip-02/Demo";
+import Tree01 from "./tree-01/Demo";
 import Users01 from "./users-01/Demo";
 import Users02Mac from "./users-02-mac/Demo";
 import Users03 from "./users-03/Demo";
@@ -200,6 +209,7 @@ const demos = {
   "button-04-toggle": Button04Toggle,
   "button-05-icon": Button05Icon,
   "button-06-copy": Button06Copy,
+  "button-07": Button07,
   "card-stack-01": CardStack01,
   "card-stack-02": CardStack02,
   "card-stack-03": CardStack03,
@@ -234,6 +244,7 @@ const demos = {
   "command-01": Command01,
   "command-02": Command02,
   "context-01": Context01,
+  "context-02": Context02,
   "counter-01": Counter01,
   "darkMode-01": DarkMode01,
   "darkMode-02": DarkMode02,
@@ -250,6 +261,7 @@ const demos = {
   "electric-border": ElectricBorder,
   "fab-01": Fab01,
   "filter-01": Filter01,
+  "filter-02": Filter02,
   "flip-accordion-01": FlipAccordion01,
   "flyout-01": Flyout01,
   "gallery-01": Gallery01,
@@ -258,6 +270,7 @@ const demos = {
   "graph-03": Graph03,
   "heatmap-01": Heatmap01,
   "heatmap-02": Heatmap02,
+  "heatmap-03": Heatmap03,
   "heart-01": Heart01,
   "hover-01": Hover01,
   "hover-02": Hover02,
@@ -269,6 +282,7 @@ const demos = {
   "landing-04": Landing04,
   "list-01": List01,
   "list-02": List02,
+  "list-03-reorder": List03Reorder,
   "macos-dock-01": MacosDock01,
   "macos-dock-02": MacOSDock02,
   "mcq-01": Mcq01,
@@ -294,9 +308,11 @@ const demos = {
   "number-roll-04": NumberRoll04,
   "number-roll-05": NumberRoll05,
   "pagination-01": Pagination01,
+  "pagination-02": Pagination02,
   "paper-craft": PaperCraft,
   "popover-01": Popover01,
   "popover-02": Popover02,
+  "popover-03": Popover03,
   "preloader-01": Preloader01,
   "preloader-02": Preloader02,
   "scroll-01": Scroll01,
@@ -325,11 +341,13 @@ const demos = {
   "text-06-gradient": Text06Gradient,
   "text-07-split": Text07Split,
   "text-08-swap": Text08Swap,
+  "textbox-01": Textbox01,
   "toast-01": Toast01,
   "toast-02": Toast02,
   "toggle-01": Toggle01,
   "tooltip-01": Tooltip01,
   "tooltip-02": Tooltip02,
+  "tree-01": Tree01,
   "welcome-loader": WelcomeLoader,
   "widget-01": Widget01,
   "mis-02-progress": Mis02Progress,

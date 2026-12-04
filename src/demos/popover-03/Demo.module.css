@@ -1,0 +1,288 @@
+/* src/demos/popover-03/Demo.module.css */
+
+.demo {
+  width: 100%;
+  min-height: 420px;
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.controls label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted-foreground, #737373);
+  font-size: 12px;
+}
+
+.controls select {
+  min-width: 100px;
+  padding: 7px 28px 7px 10px;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 7px;
+  background: var(--card, #fff);
+  color: var(--foreground, #171717);
+  font: inherit;
+  font-size: 12px;
+}
+
+.card {
+  width: min(100%, 540px);
+  overflow: visible;
+  border: 1px solid var(--border, #e5e7eb);
+  border-radius: 12px;
+  background: var(--card, #fff);
+  color: var(--foreground, #171717);
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px;
+  border-bottom: 1px solid var(--border, #e5e7eb);
+}
+
+.cardHeader h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.cardHeader p {
+  margin: 5px 0 0;
+  color: var(--muted-foreground, #737373);
+  font-size: 12px;
+}
+
+.memberCount {
+  padding: 5px 9px;
+  border-radius: 20px;
+  background: var(--muted, #f5f5f5);
+  color: var(--muted-foreground, #737373);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.memberList {
+  padding: 4px 20px;
+}
+
+.member {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 68px;
+  border-bottom: 1px solid var(--border, #e5e7eb);
+}
+
+.member:last-child {
+  border-bottom: 0;
+}
+
+.avatar,
+.popoverAvatar {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.purple {
+  background: #eee7ff;
+  color: #7144bd;
+}
+
+.blue {
+  background: #e4efff;
+  color: #3268b5;
+}
+
+.orange {
+  background: #fff0df;
+  color: #b66b24;
+}
+
+.memberInfo {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.memberInfo strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.memberInfo span {
+  overflow: hidden;
+  color: var(--muted-foreground, #737373);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.memberActions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.role {
+  color: var(--muted-foreground, #737373);
+  font-size: 11px;
+}
+
+.revoked {
+  color: #c24141;
+}
+
+.memberActions>button {
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  color: var(--muted-foreground, #737373);
+}
+
+.memberActions>button:hover {
+  background: var(--muted, #f5f5f5);
+}
+
+.cardFooter {
+  padding: 13px 20px;
+  border-top: 1px solid var(--border, #e5e7eb);
+  color: var(--muted-foreground, #737373);
+  font-size: 11px;
+}
+
+.memberPopover {
+  min-width: 250px;
+  padding: 14px;
+}
+
+.popoverHeader {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.popoverAvatar {
+  background: var(--muted, #f5f5f5);
+  color: var(--foreground, #171717);
+}
+
+.popoverHeader>div:last-child,
+.accessRow>div:nth-child(2) {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.popoverHeader strong,
+.accessRow strong {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.popoverHeader span,
+.accessRow span {
+  color: var(--muted-foreground, #737373);
+  font-size: 11px;
+}
+
+.popoverDivider {
+  height: 1px;
+  margin: 13px 0;
+  background: var(--border, #e5e7eb);
+}
+
+.accessRow {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 3px 0 12px;
+}
+
+.accessRow>div:nth-child(2) {
+  flex: 1;
+}
+
+.accessIcon {
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+  background: var(--muted, #f5f5f5);
+  color: var(--muted-foreground, #737373);
+}
+
+.revokeButton {
+  width: 100%;
+  padding: 9px 10px;
+  border: 1px solid #f0d4d4;
+  border-radius: 7px;
+  background: transparent;
+  color: #c24141;
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 150ms ease;
+}
+
+.revokeButton:hover {
+  background: #fff5f5;
+}
+
+.revokedMessage {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 10px;
+  border-radius: 7px;
+  background: var(--muted, #f5f5f5);
+  color: #25834d;
+  font-size: 11px;
+}
+
+@media (max-width: 520px) {
+  .demo {
+    padding: 20px 12px;
+  }
+
+  .controls {
+    flex-wrap: wrap;
+  }
+
+  .memberList {
+    padding-inline: 12px;
+  }
+
+  .cardHeader,
+  .cardFooter {
+    padding-inline: 14px;
+  }
+
+  .memberActions {
+    gap: 7px;
+  }
+}

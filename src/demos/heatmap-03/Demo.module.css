@@ -1,0 +1,146 @@
+/* src/demos/heatmap-01/Demo.module.css */
+
+.demo {
+  width: 100%;
+  max-width: 800px;
+  margin: 200px auto 20px;
+  padding: 24px;
+  border: 1px solid var(--border, #e5e5e5);
+  border-radius: 14px;
+  background: #f5f5f2;
+  color: var(--text-primary, #262626);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.description {
+  margin: 5px 0 0;
+  color: var(--text-muted, #858585);
+  font-size: 12.5px;
+}
+
+.period {
+  flex: 0 0 auto;
+  color: var(--text-muted, #858585);
+  font-size: 11.5px;
+}
+
+.heatmap {
+  width: 100%;
+  overflow: hidden;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border, #e5e5e5);
+}
+
+.toneLabel {
+  color: var(--text-muted, #858585);
+  font-size: 11.5px;
+}
+
+.tones {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.toneButton {
+  display: grid;
+  width: 25px;
+  height: 25px;
+  place-items: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.toneButton:focus-visible {
+  outline: 2px solid #0f6fff;
+  outline-offset: 2px;
+}
+
+.toneSelected {
+  border-color: var(--text-primary, #262626);
+}
+
+.toneSwatch {
+  display: block;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+}
+
+.green {
+  background: #06b457;
+}
+
+.blue {
+  background: #0f6fff;
+}
+
+.violet {
+  background: #7a3dff;
+}
+
+.orange {
+  background: #ff5a12;
+}
+
+.pink {
+  background: #f02d92;
+}
+
+:global(html[data-theme="dark"]) .demo {
+  border-color: #30302e;
+  background: #181817;
+  color: #e5e5e5;
+}
+
+:global(html[data-theme="dark"]) .toneSelected {
+  border-color: #e5e5e5;
+}
+
+:global(html[data-theme="dark"]) .footer {
+  border-color: #30302e;
+}
+
+@media (max-width: 600px) {
+  .demo {
+    padding: 16px;
+  }
+
+  .header {
+    align-items: flex-start;
+    margin-bottom: 18px;
+  }
+
+  .period {
+    font-size: 10.5px;
+  }
+
+  .heatmap {
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+}

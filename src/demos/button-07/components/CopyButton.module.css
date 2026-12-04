@@ -1,0 +1,121 @@
+/* src/demos/button-07/components/CopyButton.module.css */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 86px;
+  padding: 8px 12px;
+  border: 1px solid var(--border, #dedede);
+  border-radius: 7px;
+  background: var(--surface, #fff);
+  color: var(--text, #333);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    color 180ms ease;
+}
+
+.button:hover {
+  background: var(--surface-hover, #f5f5f5);
+}
+
+.button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.icon {
+  position: relative;
+  display: grid;
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.icon svg {
+  grid-area: 1 / 1;
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.copyIcon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.checkIcon {
+  color: #16a34a;
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.copied {
+  border-color: #bbebca;
+  background: #f0fbf3;
+  color: #15803d;
+}
+
+.copied:hover {
+  background: #e7f8ec;
+}
+
+.copied .copyIcon {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.copied .checkIcon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.label {
+  display: grid;
+  align-items: center;
+}
+
+.labelSizer,
+.labelText {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+.labelSizer {
+  visibility: hidden;
+}
+
+.labelText {
+  transition: opacity 150ms ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .button,
+  .icon svg,
+  .labelText {
+    transition: none;
+  }
+}
+
+html[data-theme="dark"] .button {
+  border-color: #383838;
+  background: #222;
+  color: #eee;
+}
+
+html[data-theme="dark"] .button:hover {
+  background: #2c2c2c;
+}
+
+html[data-theme="dark"] .copied {
+  border-color: #245b35;
+  background: #14291b;
+  color: #86efac;
+}

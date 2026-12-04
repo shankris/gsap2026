@@ -1,0 +1,182 @@
+/* src/demos/textbox-01/components/FloatingLabelInput.module.css */
+
+.wrapper {
+  width: 100%;
+  min-width: 0;
+}
+
+.field {
+  position: relative;
+  height: 40px;
+  margin-top: 20px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.07);
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease,
+    background-color 150ms ease;
+}
+
+.field.focused {
+  border-color: #0f6fff;
+  box-shadow: 0 0 0 3px rgba(15, 111, 255, 0.14);
+}
+
+.field.invalid {
+  border-color: #f2303f;
+  box-shadow: 0 0 0 3px rgba(242, 48, 63, 0.12);
+}
+
+.field.disabled {
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 9px;
+  outline: none;
+  background: transparent;
+  color: #222;
+  font: inherit;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.input:disabled {
+  cursor: not-allowed;
+}
+
+.label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: block;
+  color: #999;
+  font-size: 13px;
+  line-height: 16px;
+  transform-origin: left top;
+  white-space: nowrap;
+  cursor: text;
+  user-select: none;
+  pointer-events: none;
+}
+
+.labelRaised {
+  color: #666;
+}
+
+.labelInvalid {
+  color: #f2303f;
+}
+
+.asterisk {
+  margin-left: 2px;
+  color: #999;
+}
+
+.meta {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  height: 16px;
+  margin-top: 6px;
+}
+
+.hint {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  margin: 0;
+  color: #888;
+  font-size: 11.5px;
+  line-height: 16px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hintInvalid {
+  color: #f2303f;
+}
+
+.counter {
+  position: relative;
+  display: grid;
+  flex-shrink: 0;
+  justify-items: end;
+  color: #999;
+  font-size: 10.5px;
+  line-height: 16px;
+  font-variant-numeric: tabular-nums;
+}
+
+.counterSizer,
+.counterValue {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+.counterSizer {
+  visibility: hidden;
+}
+
+.counterValue {
+  text-align: right;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .field {
+    transition: none;
+  }
+}
+
+/* Dark theme */
+
+html[data-theme="dark"] .field {
+  border-color: rgba(255, 255, 255, 0.1);
+  background: #1c1c1b;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55);
+}
+
+html[data-theme="dark"] .field.focused {
+  border-color: #2e8bff;
+  box-shadow: 0 0 0 3px rgba(46, 139, 255, 0.22);
+}
+
+html[data-theme="dark"] .field.invalid {
+  border-color: #ff4658;
+  box-shadow: 0 0 0 3px rgba(255, 70, 88, 0.18);
+}
+
+html[data-theme="dark"] .input {
+  color: #eee;
+}
+
+html[data-theme="dark"] .label {
+  color: #777;
+}
+
+html[data-theme="dark"] .labelRaised {
+  color: #ccc;
+}
+
+html[data-theme="dark"] .labelInvalid,
+html[data-theme="dark"] .hintInvalid {
+  color: #ff4658;
+}
+
+html[data-theme="dark"] .hint,
+html[data-theme="dark"] .counter {
+  color: #999;
+}
+
+html[data-theme="dark"] .hintInvalid {
+  color: #ff4658;
+}

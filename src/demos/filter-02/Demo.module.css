@@ -1,0 +1,151 @@
+/* src/demos/filter-02/Demo.module.css */
+
+.demo {
+  width: 100%;
+  max-width: 900px;
+  margin: 200px auto 20px;
+  padding: 24px;
+  border: 1px solid var(--border, #e5e5e5);
+  border-radius: 14px;
+  background: var(--surface, #fff);
+  color: var(--text-primary, #262626);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+
+.title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.description {
+  margin: 5px 0 0;
+  color: var(--text-muted, #858585);
+  font-size: 12.5px;
+}
+
+.assetTotal {
+  flex: 0 0 auto;
+  color: var(--text-muted, #858585);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.library {
+  width: 100%;
+}
+
+.assetCard {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+
+.assetIcon {
+  display: grid;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 34px;
+  place-items: center;
+  border: 1px solid var(--border, #e5e5e5);
+  border-radius: 8px;
+  background: var(--surface-secondary, #f7f7f7);
+  color: var(--text-secondary, #666);
+}
+
+.assetInfo {
+  min-width: 0;
+  flex: 1;
+}
+
+.assetName {
+  overflow: hidden;
+  margin: 0;
+  color: var(--text-primary, #333);
+  font-size: 11.5px;
+  font-weight: 550;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.assetSize {
+  margin: 4px 0 0;
+  color: var(--text-muted, #858585);
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+:global(html[data-theme="dark"]) .demo {
+  border-color: #30302e;
+  background: #181817;
+  color: #e5e5e5;
+}
+
+:global(html[data-theme="dark"]) .assetIcon {
+  border-color: #343432;
+  background: #222220;
+  color: #bdbdbd;
+}
+
+:global(html[data-theme="dark"]) .assetName {
+  color: #e5e5e5;
+}
+
+@media (max-width: 640px) {
+  .demo {
+    padding: 16px;
+  }
+
+  .header {
+    margin-bottom: 18px;
+  }
+
+  .assetCard {
+    gap: 7px;
+  }
+
+  .assetIcon {
+    width: 28px;
+    height: 28px;
+    flex-basis: 28px;
+  }
+
+  .assetName {
+    font-size: 10.5px;
+  }
+}
+
+@media (max-width: 420px) {
+  .demo {
+    padding: 12px;
+  }
+
+  .assetCard {
+    gap: 5px;
+  }
+
+  .assetIcon {
+    width: 24px;
+    height: 24px;
+    flex-basis: 24px;
+  }
+
+  .assetName {
+    font-size: 9.5px;
+  }
+
+  .assetSize {
+    font-size: 9.5px;
+  }
+}

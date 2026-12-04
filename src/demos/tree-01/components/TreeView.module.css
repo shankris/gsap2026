@@ -1,0 +1,170 @@
+/* src/demos/tree-01/components/TreeView.module.css */
+
+.tree {
+  width: 100%;
+  min-width: 0;
+  padding: 5px;
+  overflow: hidden;
+  border: 1px solid rgba(0, 0, 0, 0.13);
+  border-radius: 13px;
+  background: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 1px 2px rgba(0, 0, 0, 0.06),
+    0 4px 10px -8px rgba(0, 0, 0, 0.45);
+}
+
+.list,
+.children {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  min-width: 0;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  width: 100%;
+  height: 29px;
+  padding: 0 7px;
+  border-radius: 7px;
+  color: #626262;
+  cursor: default;
+  user-select: none;
+  outline: none;
+  transition:
+    background 150ms ease,
+    color 150ms ease;
+}
+
+.row:hover {
+  background: rgba(0, 0, 0, 0.035);
+  color: #292929;
+}
+
+.row:focus-visible {
+  background: rgba(15, 111, 255, 0.06);
+  box-shadow: inset 0 0 0 1px #0f6fff;
+}
+
+.selected {
+  background: rgba(0, 0, 0, 0.055);
+  color: #222;
+}
+
+.selected .nodeLabel {
+  font-weight: 600;
+}
+
+.caret,
+.caretPlaceholder {
+  display: flex;
+  flex: 0 0 14px;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 16px;
+  color: #999;
+}
+
+.fileIcon {
+  display: flex;
+  flex: 0 0 15px;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  color: #888;
+}
+
+.fileIcon svg {
+  width: 14px;
+  height: 14px;
+  stroke-width: 1.7;
+}
+
+.nodeLabel {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 12.5px;
+  line-height: 1;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.meta {
+  flex-shrink: 0;
+  color: #a0a0a0;
+  font-size: 10.5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.children {
+  margin-left: 13px;
+  padding-left: 7px;
+  overflow: hidden;
+  border-left: 1px solid rgba(0, 0, 0, 0.09);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+html[data-theme="dark"] .tree {
+  border-color: #050505;
+  background: #141413;
+  box-shadow:
+    inset 0 1px 2px rgba(0, 0, 0, 0.6),
+    0 1px 0 rgba(255, 255, 255, 0.055);
+}
+
+html[data-theme="dark"] .row {
+  color: #c5c5c5;
+}
+
+html[data-theme="dark"] .row:hover {
+  background: rgba(255, 255, 255, 0.04);
+  color: #eee;
+}
+
+html[data-theme="dark"] .row:focus-visible {
+  background: rgba(46, 139, 255, 0.1);
+  box-shadow: inset 0 0 0 1px #2e8bff;
+}
+
+html[data-theme="dark"] .selected {
+  background: rgba(255, 255, 255, 0.07);
+  color: #f0f0f0;
+}
+
+html[data-theme="dark"] .caret,
+html[data-theme="dark"] .caretPlaceholder,
+html[data-theme="dark"] .fileIcon {
+  color: #858585;
+}
+
+html[data-theme="dark"] .meta {
+  color: #777;
+}
+
+html[data-theme="dark"] .children {
+  border-left-color: rgba(255, 255, 255, 0.09);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .row {
+    transition: none;
+  }
+}
