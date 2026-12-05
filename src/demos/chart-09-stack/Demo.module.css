@@ -183,6 +183,7 @@
   position: relative;
   height: clamp(104px, 30vh, 210px);
   margin-top: clamp(10px, 2.4vh, 18px);
+  overflow: visible;
 }
 
 .chartGrid {
@@ -292,4 +293,219 @@
   .chartBars {
     gap: 4px;
   }
+}
+
+
+/* Channel selection */
+
+.chip {
+  cursor: pointer;
+  transition:
+    color 0.25s,
+    background-color 0.25s,
+    border-color 0.25s,
+    opacity 0.25s;
+}
+
+.chipOff {
+  color: var(--grigio);
+  background: #fff;
+  border-color: var(--linea);
+  opacity: 0.65;
+}
+
+.chipOff .chipCheck {
+  opacity: 0;
+  transform: scale(0.4);
+}
+
+.chipCheck {
+  transition:
+    opacity 0.2s,
+    transform 0.2s;
+}
+
+/* Chart hover */
+
+.col {
+  z-index: 1;
+}
+
+.colTrack {
+  transition: opacity 0.25s;
+}
+
+.colStack {
+  z-index: 1;
+}
+
+.axisOn {
+  color: var(--inchiostro);
+}
+
+/* Tooltip */
+
+.tooltip {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  width: 148px;
+  padding: 11px 12px 10px;
+  background: #fff;
+  border: 1px solid rgba(13, 13, 18, 0.09);
+  border-radius: 11px;
+  box-shadow:
+    0 4px 10px rgba(13, 13, 18, 0.05),
+    0 12px 28px rgba(13, 13, 18, 0.12);
+  pointer-events: none;
+  transform-origin: 0 50%;
+  visibility: hidden;
+  opacity: 0;
+  z-index: 10;
+}
+
+.tooltipWeek {
+  margin: 0 0 9px;
+  color: var(--grigio);
+  font-size: 11px;
+  font-weight: 550;
+}
+
+.tooltipMix {
+  display: flex;
+  width: 100%;
+  height: 5px;
+  gap: 2px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.tooltipMix i {
+  display: block;
+  min-width: 0;
+  flex: 1;
+  border-radius: 2px;
+}
+
+.mixOrganic {
+  background: var(--organic);
+}
+
+.mixPaid {
+  background: var(--paid);
+}
+
+.mixReferral {
+  background: var(--referral);
+}
+
+.tooltipRows {
+  display: grid;
+  gap: 6px;
+}
+
+.tooltipRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0;
+  font-size: 11px;
+  color: var(--grigio);
+  transition: opacity 0.2s;
+}
+
+.tooltipRow span {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.tooltipRow span::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.tooltipRow:nth-child(1) span {
+  color: #2433b5;
+}
+
+.tooltipRow:nth-child(2) span {
+  color: #4a58c9;
+}
+
+.tooltipRow:nth-child(3) span {
+  color: #5f68a8;
+}
+
+.tooltipRow b {
+  color: var(--inchiostro);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.tooltipRowOff {
+  opacity: 0.3;
+}
+
+.tooltipTotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 9px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--linea);
+  color: var(--grigio);
+  font-size: 11px;
+}
+
+.tooltipTotal b {
+  color: var(--inchiostro);
+  font-size: 12px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+
+
+.rollingNumber {
+  display: inline-flex;
+  align-items: baseline;
+  font-variant-numeric: tabular-nums;
+}
+
+.rollDigit {
+  display: inline-block;
+  position: relative;
+  width: 0.58em;
+  height: 1em;
+  overflow: hidden;
+  line-height: 1;
+}
+
+.rollTrack {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  line-height: 1;
+  will-change: transform;
+}
+
+.rollTrack>span {
+  display: block;
+  flex: 0 0 1em;
+  height: 1em;
+  line-height: 1;
+}
+
+.rollComma {
+  display: inline-block;
+  width: 0.25em;
+  line-height: 1;
 }
