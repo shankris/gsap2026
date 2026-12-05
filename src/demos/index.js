@@ -39,6 +39,7 @@ import Cards08Progress from "./cards-08-progress/Demo";
 import Cards09Flip from "./cards-09-flip/Demo";
 import Cards10 from "./cards-10/Demo";
 import Cards11Steps from "./cards-11-steps/Demo";
+import Cards12Faq from "./cards-12-faq/Demo";
 import Cart01 from "./cart-01/Demo";
 import Carousel01 from "./carousel-01/Demo";
 import Carousel02 from "./carousel-02/Demo";
@@ -230,6 +231,7 @@ const demos = {
   "cards-09-flip": Cards09Flip,
   "cards-10": Cards10,
   "cards-11-steps": Cards11Steps,
+  "cards-12-faq": Cards12Faq,
   "carousel-01": Carousel01,
   "carousel-02": Carousel02,
   "carousel-03": Carousel03,
