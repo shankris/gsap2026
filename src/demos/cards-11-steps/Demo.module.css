@@ -1,0 +1,1136 @@
+/* src/demos/cards-11-steps/Demo.module.css */
+
+.stage {
+  min-height: 100vh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 24px 12px;
+  background: #f5f5f2;
+  color: #15171a;
+  font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  position: relative;
+  width: min(372px, 100%);
+  padding: 18px;
+  border-radius: 24px;
+  background:
+    radial-gradient(110% 55% at 100% 0%, rgba(239, 90, 36, 0.07), transparent 62%),
+    linear-gradient(180deg, #ffffff, #fcfbf9);
+  border: 1px solid rgba(21, 23, 26, 0.07);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.95) inset,
+    0 1px 2px rgba(21, 23, 26, 0.05),
+    0 10px 24px -8px rgba(21, 23, 26, 0.13),
+    0 34px 70px -28px rgba(21, 23, 26, 0.26);
+  overflow: hidden;
+}
+
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0 0.5 0 0 0 0.08 0'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23g)'/%3E%3C/svg%3E");
+  z-index: 5;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 36px;
+  margin-bottom: 14px;
+  position: relative;
+}
+
+.logo {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(160deg, #2a2d33, #121417);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.16) inset,
+    0 5px 12px -4px rgba(18, 20, 23, 0.55);
+}
+
+.logo svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.logo svg path {
+  stroke: #ef5a24;
+}
+
+.meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  flex: 1;
+  min-width: 0;
+}
+
+.brand {
+  font-size: 12px;
+  color: #73767c;
+  font-weight: 500;
+}
+
+.title {
+  margin: 0;
+  font-weight: 660;
+  font-size: 16px;
+  letter-spacing: -0.015em;
+}
+
+.open {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: #73767c;
+  white-space: nowrap;
+  padding: 5px 8px 5px 6px;
+  border-radius: 99px;
+  background: rgba(21, 23, 26, 0.035);
+  border: 1px solid rgba(21, 23, 26, 0.08);
+}
+
+.open svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 16px;
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.stepBar {
+  position: relative;
+  height: 4px;
+  border-radius: 4px;
+  background: rgba(21, 23, 26, 0.08);
+  overflow: hidden;
+}
+
+.stepFill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: #336699;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.activeStep .stepFill {
+  transform: scaleX(1);
+}
+
+.stepLabel {
+  font-size: 12px;
+  font-weight: 540;
+  color: #b7b9be;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.activeStep .stepLabel {
+  color: #15171a;
+}
+
+.body {
+  position: relative;
+  min-height: 196px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+.question {
+  width: 100%;
+  margin: 0 0 10px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+}
+
+.services {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.service {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  height: 54px;
+  padding: 0 12px;
+  border-radius: 16px;
+  text-align: left;
+  background: #fff;
+  border: 1px solid rgba(21, 23, 26, 0.08);
+  box-shadow: 0 1px 2px rgba(21, 23, 26, 0.04);
+  color: #15171a;
+  font: inherit;
+  cursor: pointer;
+}
+
+.service>svg {
+  width: 20px;
+  height: 20px;
+  flex: none;
+  fill: none;
+  stroke: #73767c;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.serviceText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+  min-width: 0;
+}
+
+.serviceName {
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.servicePrice {
+  font-size: 11px;
+  color: #73767c;
+  white-space: nowrap;
+}
+
+.service:hover {
+  border-color: rgba(21, 23, 26, 0.18);
+  background: #fdfdfc;
+}
+
+.service:hover>svg {
+  stroke: #15171a;
+}
+
+.car {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: rgba(21, 23, 26, 0.03);
+  border: 1px dashed rgba(21, 23, 26, 0.13);
+}
+
+.carIcon {
+  width: 30px;
+  height: 15px;
+  flex: none;
+  fill: none;
+  stroke: #15171a;
+  stroke-width: 1.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.carText {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+  flex: 1;
+  min-width: 0;
+}
+
+.carName {
+  font-size: 12.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.carSub {
+  font-size: 11px;
+  color: #73767c;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.carEdit {
+  font-size: 12px;
+  font-weight: 600;
+  color: #336699;
+}
+
+.cta {
+  position: relative;
+  width: 100%;
+  height: 48px;
+  border-radius: 99px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 620;
+  letter-spacing: -0.005em;
+  isolation: isolate;
+  overflow: hidden;
+  border: 0;
+  cursor: default;
+}
+
+.ctaBackground {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  z-index: -1;
+  background: linear-gradient(180deg, #8d9096, #7c7f85);
+}
+
+.cta svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.4;
+}
+
+@media (max-width: 360px) {
+  .card {
+    padding: 14px;
+  }
+
+  .open span {
+    display: none;
+  }
+
+  .open {
+    padding: 5px;
+  }
+
+  .service {
+    gap: 7px;
+    padding: 0 9px;
+  }
+
+  .serviceName {
+    font-size: 12px;
+  }
+}
+
+
+/* src/demos/cards-11-steps/Demo.module.css */
+
+/* Three booking panels */
+.body {
+  position: relative;
+  height: clamp(196px, 50vh, 252px);
+  min-height: 196px;
+  margin-bottom: 16px;
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  visibility: hidden;
+}
+
+.panelActive {
+  visibility: visible;
+}
+
+/* Day and time headings */
+.panelHeading,
+.panelHeadingSmall {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.month {
+  color: #73767c;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.panelHeadingSmall {
+  margin-top: 12px;
+  margin-bottom: 9px;
+}
+
+.slotsNote {
+  color: #203060;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+
+/* Date strip */
+.days {
+  position: relative;
+  display: block;
+  flex: 0 0 64px;
+  width: 100%;
+  min-width: 0;
+  height: 64px;
+  margin: 0 -2px;
+  padding: 0 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  box-sizing: border-box;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  touch-action: pan-x;
+  cursor: grab;
+  user-select: none;
+}
+
+.days::-webkit-scrollbar {
+  display: none;
+}
+
+.day {
+  flex: 0 0 46px;
+  width: 46px;
+}
+
+.daysTrack {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 6px;
+  width: max-content;
+  min-width: max-content;
+  height: 64px;
+  padding-left: 2px;
+}
+
+.days::-webkit-scrollbar {
+  display: none;
+}
+
+.day {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  border-radius: 14px;
+  background: #fff;
+  border: 1px solid rgba(21, 23, 26, 0.08);
+}
+
+.dayWeek {
+  font-size: 12px;
+  font-weight: 540;
+  color: #73767c;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.dayNumber {
+  font-size: 17px;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  color: #838383;
+}
+
+.dayLoad {
+  width: 18px;
+  height: 2px;
+  border-radius: 2px;
+  background: rgba(21, 23, 26, 0.1);
+  overflow: hidden;
+  margin-top: 3px;
+}
+
+.dayLoad span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #203060;
+  transform-origin: left center;
+}
+
+.daySelected .dayWeek {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.daySelected .dayNumber {
+  color: #fff;
+}
+
+.daySelected .dayLoad {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.dayOff {
+  border-style: dashed;
+  background: transparent;
+}
+
+.dayOff .dayWeek,
+.dayOff .dayNumber {
+  color: #b7b9be;
+}
+
+.dayOff .dayLoad {
+  visibility: hidden;
+}
+
+/* Time slots */
+.slots {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.slot {
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 580;
+  background: #fff;
+  border: 1px solid rgba(21, 23, 26, 0.08);
+  color: #15171a;
+}
+
+.slotFull {
+  color: #b7b9be;
+  background: transparent;
+  text-decoration: line-through;
+  text-decoration-color: rgba(21, 23, 26, 0.2);
+}
+
+.slotSelected {
+  background: #203060;
+  border-color: #203060;
+  color: #fff;
+  box-shadow: 0 6px 14px -6px rgba(32, 48, 96, 0.65);
+}
+
+/* Confirmation ticket */
+.ticket {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 14px 10px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid rgba(21, 23, 26, 0.08);
+  box-shadow:
+    0 1px 2px rgba(21, 23, 26, 0.05),
+    0 12px 24px -16px rgba(21, 23, 26, 0.3);
+}
+
+.ticketTop {
+  min-height: 68px;
+  padding-right: 90px;
+}
+
+.ticketKicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: #203060;
+}
+
+.ticketTitle {
+  margin: 2px 0 0;
+  font-size: 18px;
+  font-weight: 680;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+
+.ticketRef {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: #73767c;
+}
+
+.ticketRef strong {
+  color: #15171a;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.ticketRows {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ticketRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  padding: 5px 0;
+  border-top: 1px solid rgba(21, 23, 26, 0.08);
+  overflow: hidden;
+}
+
+.ticketRow dt {
+  font-size: 12px;
+  color: #73767c;
+}
+
+.ticketRow dd {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.ticketCut {
+  position: relative;
+  height: 1px;
+  margin: auto -14px 0;
+  background-image: linear-gradient(90deg,
+      rgba(21, 23, 26, 0.22) 50%,
+      transparent 50%);
+  background-size: 7px 1px;
+}
+
+.ticketCut::before,
+.ticketCut::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fcfbf9;
+  border: 1px solid rgba(21, 23, 26, 0.08);
+}
+
+.ticketCut::before {
+  left: -9px;
+}
+
+.ticketCut::after {
+  right: -9px;
+}
+
+.ticketTotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-top: 8px;
+  font-size: 12px;
+  color: #73767c;
+}
+
+.ticketTotal strong {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #15171a;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Confirmation stamp */
+.stamp {
+  position: absolute;
+  right: 8px;
+  top: 6px;
+  width: 88px;
+  height: auto;
+  color: #203060;
+  opacity: 0.88;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+
+.stampLine {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.2;
+}
+
+.stampThin {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+}
+
+.stampRing {
+  fill: currentColor;
+  font-size: 10.5px;
+  font-weight: 720;
+  letter-spacing: 0.08em;
+}
+
+.stampTick {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* Navigation and selection states */
+
+.serviceSelected {
+  border-color: #203060;
+  background: #f0f2f8;
+}
+
+.day,
+.slot {
+  /* font: inherit; */
+  cursor: pointer;
+}
+
+.day:disabled,
+.slot:disabled {
+  cursor: not-allowed;
+}
+
+.daySelected {
+  border-color: #203060;
+  background: #f0f2f8;
+}
+
+.slotSelected {
+  border-color: #203060;
+  background: #203060;
+  color: #fff;
+}
+
+.panelActions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.panelBack {
+  padding: 5px 0;
+  border: 0;
+  background: transparent;
+  color: #203060;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.selectionNote {
+  color: #777;
+  font-size: 12px;
+}
+
+
+/* ----------------------------------
+   Animated booking flow
+---------------------------------- */
+
+.body {
+  overflow: hidden;
+}
+
+.panel {
+  opacity: 0;
+  transform: translateX(22px);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 280ms ease,
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 360ms;
+}
+
+.panelPrevious {
+  opacity: 0;
+  transform: translateX(-22px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.panelNext {
+  opacity: 0;
+  transform: translateX(22px);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.panelActive {
+  opacity: 1;
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity 280ms ease,
+    transform 360ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
+}
+
+/* Progress indicator */
+
+.stepFill {
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.stepLabel {
+  transition: color 250ms ease;
+}
+
+/* Service selection */
+
+.service {
+  transition:
+    background 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
+}
+
+.serviceSelected {
+  border-color: #203060;
+  background: #f0f2f8;
+  box-shadow: 0 0 0 1px #203060 inset;
+}
+
+.serviceSelected>svg {
+  stroke: #203060;
+}
+
+.service:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+/* Day selection */
+
+.day {
+  transition:
+    background 220ms ease,
+    border-color 220ms ease,
+    transform 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.daySelected {
+  background: linear-gradient(170deg, #2b2e34, #111316);
+  border-color: transparent;
+  box-shadow: 0 8px 16px -8px rgba(17, 19, 22, 0.7);
+}
+
+.day:not(:disabled):active {
+  transform: scale(0.94);
+}
+
+.day:disabled {
+  opacity: 0.55;
+}
+
+/* Time selection */
+
+.slot {
+  transition:
+    background 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease,
+    transform 200ms ease;
+}
+
+.slot:not(:disabled):active {
+  transform: scale(0.95);
+}
+
+.slotSelected {
+  background: #203060;
+  border-color: #203060;
+  color: #fff;
+  box-shadow: 0 6px 14px -6px rgba(32, 48, 96, 0.65);
+}
+
+.slot:disabled {
+  opacity: 0.65;
+}
+
+/* Main action */
+
+.cta {
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    opacity 180ms ease;
+}
+
+.ctaBackground {
+  background: linear-gradient(180deg, #293b70, #203060);
+  transition: background 250ms ease;
+}
+
+.cta:not(:disabled):active {
+  transform: scale(0.98);
+}
+
+.cta:disabled {
+  cursor: default;
+}
+
+.ctaDone .ctaBackground {
+  background: linear-gradient(180deg, #263b6c, #203060);
+}
+
+
+@keyframes ticketAppear {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes stampAppear {
+  from {
+    opacity: 0;
+    transform: rotate(-18deg) scale(1.35);
+  }
+
+  to {
+    opacity: 0.88;
+    transform: rotate(0) scale(1);
+  }
+}
+
+/* Navigation controls */
+
+.panelBack {
+  transition:
+    color 180ms ease,
+    opacity 180ms ease;
+}
+
+.panelBack:hover {
+  color: #52689e;
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+  .panel,
+  .stepFill,
+  .stepLabel,
+  .service,
+  .day,
+  .slot,
+  .cta,
+  .ticket,
+  .stamp {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .ctaLabel {
+    animation: none !important;
+  }
+}
+
+/* Time slot reveal on date selection */
+
+.slots .slot {
+  animation: slotReveal 400ms cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+.slots .slot:nth-child(1) {
+  animation-delay: 0ms;
+}
+
+.slots .slot:nth-child(2) {
+  animation-delay: 30ms;
+}
+
+.slots .slot:nth-child(3) {
+  animation-delay: 60ms;
+}
+
+.slots .slot:nth-child(4) {
+  animation-delay: 90ms;
+}
+
+.slots .slot:nth-child(5) {
+  animation-delay: 120ms;
+}
+
+.slots .slot:nth-child(6) {
+  animation-delay: 150ms;
+}
+
+@keyframes slotReveal {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Confirmation entrance animations */
+
+.ticketConfirmed {
+  animation: ticketImpact 650ms ease-out both;
+}
+
+.ticketConfirmed .stamp {
+  transform-origin: center;
+  animation: stampAppear 750ms cubic-bezier(0.16, 1, 0.3, 1) 120ms both;
+}
+
+@keyframes ticketImpact {
+  0% {
+    transform: translateX(0);
+  }
+
+  65% {
+    transform: translateX(0);
+  }
+
+  72% {
+    transform: translateX(-2px);
+  }
+
+  80% {
+    transform: translateX(2px);
+  }
+
+  88% {
+    transform: translateX(-1px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes stampAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(-35px) rotate(-24deg) scale(1.8);
+  }
+
+  55% {
+    opacity: 0.9;
+    transform: translateY(4px) rotate(5deg) scale(0.88);
+  }
+
+  72% {
+    transform: translateY(-2px) rotate(-3deg) scale(1.08);
+  }
+
+  86% {
+    transform: translateY(1px) rotate(-5deg) scale(0.97);
+  }
+
+  100% {
+    opacity: 0.88;
+    transform: translateY(0) rotate(-4deg) scale(1);
+  }
+}
+
+/* CTA label transition */
+
+.ctaLabel {
+  display: inline-block;
+  animation: ctaLabelEnter 350ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes ctaLabelEnter {
+  from {
+    opacity: 0;
+    transform: translateY(9px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cta svg {
+  transition:
+    transform 300ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 250ms ease;
+}
+
+.cta:not(:disabled):hover svg {
+  transform: translateX(3px);
+  opacity: 1;
+}
+
+.days {
+  cursor: grab;
+  user-select: none;
+}
+
+.daysDragging {
+  cursor: grabbing;
+}
