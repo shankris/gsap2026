@@ -54,6 +54,7 @@ import Chart02Gauge from "./chart-02-gauge/Demo";
 import Chart03Gauge from "./chart-03-gauge/Demo";
 import Chart04 from "./chart-04/Demo";
 import Chart05 from "./chart-05/Demo";
+import Chart06 from "./chart-06/Demo";
 import Chart07 from "./chart-07/Demo";
 import Chart08 from "./chart-08/Demo";
 import Clock01World from "./clock-01-world/Demo";
@@ -243,6 +244,7 @@ const demos = {
   "chart-03-gauge": Chart03Gauge,
   "chart-04": Chart04,
   "chart-05": Chart05,
+  "chart-06": Chart06,
   "chart-07": Chart07,
   "chart-08": Chart08,
   "checkbox-01": Checkbox01,

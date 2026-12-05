@@ -2408,5 +2408,18 @@
     "date": "2026-12-05",
     "golive": false,
     "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-195",
+    "slug": "chart-06",
+    "name": "Sales Comparison Chart",
+    "description": "A weekly sales chart with current and previous week comparisons, interactive tooltips, and animated totals.",
+    "tech": ["React", "CSS", "GSAP"],
+    "star": false,
+    "category": "Charts",
+    "status": "ready",
+    "date": "2026-12-05",
+    "golive": false,
+    "ribbon": "WIP"
   }
 ]
