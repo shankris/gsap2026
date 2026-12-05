@@ -58,6 +58,7 @@ import Chart05 from "./chart-05/Demo";
 import Chart06 from "./chart-06/Demo";
 import Chart07 from "./chart-07/Demo";
 import Chart08 from "./chart-08/Demo";
+import Chart09Stack from "./chart-09-stack/Demo";
 import Clock01World from "./clock-01-world/Demo";
 import Collapsible01 from "./collapsible-01/Demo";
 import Collapsible02 from "./collapsible-02/Demo";
@@ -172,6 +173,7 @@ import Text05Rotate from "./text-05-rotate/Demo";
 import Text06Gradient from "./text-06-gradient/Demo";
 import Text07Split from "./text-07-split/Demo";
 import Text08Swap from "./text-08-swap/Demo";
+import Timeline01 from "./timeline-01/Demo";
 import Toast01 from "./toast-01/Demo";
 import Toast02 from "./toast-02/Demo";
 import Toggle01 from "./toggle-01/Demo";
@@ -249,6 +251,7 @@ const demos = {
   "chart-06": Chart06,
   "chart-07": Chart07,
   "chart-08": Chart08,
+  "chart-09-stack": Chart09Stack,
   "checkbox-01": Checkbox01,
   "clock-01-world": Clock01World,
   "collapsible-01": Collapsible01,
@@ -354,6 +357,7 @@ const demos = {
   "text-07-split": Text07Split,
   "text-08-swap": Text08Swap,
   "textbox-01": Textbox01,
+  "timeline-01": Timeline01,
   "toast-01": Toast01,
   "toast-02": Toast02,
   "toggle-01": Toggle01,

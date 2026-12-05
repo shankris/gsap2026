@@ -666,16 +666,23 @@ export default function Demo() {
     const button = askRef.current;
     if (!button) return;
 
-    const rail = button.querySelector(`.${styles.askRail}`);
+    const labelLine = button.querySelectorAll(`.${styles.askLine}`)[0];
+    const sentLine = button.querySelectorAll(`.${styles.askLine}`)[1];
     const bg = button.querySelector(`.${styles.askBg}`);
 
-    gsap.killTweensOf([rail, bg]);
-
     if (requestSent) {
-      gsap.to(rail, {
+      gsap.to(labelLine, {
         yPercent: -100,
         duration: 0.55,
+        ease: "back.inOut(1.5)",
+        overwrite: true,
+      });
+
+      gsap.to(sentLine, {
+        yPercent: 0,
+        duration: 0.55,
         ease: "back.out(1.5)",
+        overwrite: true,
       });
 
       gsap.to(bg, {
@@ -683,10 +690,18 @@ export default function Demo() {
         duration: 0.3,
       });
     } else {
-      gsap.to(rail, {
+      gsap.to(labelLine, {
         yPercent: 0,
         duration: 0.45,
         ease: "power3.out",
+        overwrite: true,
+      });
+
+      gsap.to(sentLine, {
+        yPercent: 100,
+        duration: 0.45,
+        ease: "power3.out",
+        overwrite: true,
       });
 
       gsap.to(bg, {
@@ -851,27 +866,9 @@ export default function Demo() {
           <button
             className={styles.askButton}
             type='button'
-            ref={askRef}
-            onClick={() => setRequestSent((sent) => !sent)}
+            onClick={() => setRequestSent(true)}
           >
-            <span
-              className={styles.askBg}
-              aria-hidden='true'
-            />
-            <span className={styles.askRail}>
-              <span className={styles.askLine}>
-                <span className={styles.askLabel}>Talk to us</span>
-              </span>
-              <span className={styles.askLine}>
-                <svg
-                  className={styles.askCheck}
-                  viewBox='0 0 24 24'
-                >
-                  <path d='M6.5 12.4 L10.3 16 L17.6 8.4' />
-                </svg>
-                <span className={styles.askLabel}>Request sent</span>
-              </span>
-            </span>
+            {requestSent ? "Request sent" : "Talk to us"}
           </button>
         </footer>
       </section>

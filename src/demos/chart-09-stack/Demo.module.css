@@ -1,0 +1,295 @@
+/* src/demos/chart-09-stack/Demo.module.css */
+
+@import url("https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans@5.3.0/wdth.css");
+
+.stage {
+  --fondo: #fafafa;
+  --carta: #ffffff;
+  --inchiostro: #0d0d12;
+  --grigio: #6b6b76;
+  --tenue: #a3a3ad;
+  --linea: rgba(13, 13, 18, 0.08);
+  --organic: #3346d3;
+  --paid: #7f8ef1;
+  --referral: #c5ccfb;
+  --su: #11845b;
+
+  min-height: 100vh;
+  width: 100%;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: #f5f5f2;
+  color: var(--inchiostro);
+  font-family: "Mona Sans Variable", "Mona Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  box-sizing: border-box;
+}
+
+.stage * {
+  box-sizing: border-box;
+}
+
+.card {
+  position: relative;
+  width: min(92vw, 520px);
+  background: var(--carta);
+  border: 1px solid var(--linea);
+  border-radius: 20px;
+  padding:
+    clamp(14px, 3.2vh, 24px) clamp(16px, 4vw, 26px) clamp(12px, 2.6vh, 20px);
+  box-shadow:
+    0 1px 2px rgba(13, 13, 18, 0.04),
+    0 18px 40px -18px rgba(13, 13, 18, 0.16);
+}
+
+.cardHead {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cardTitle {
+  font-size: clamp(14px, 2.2vh, 16px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.cardSub {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--grigio);
+}
+
+.cardRange {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font: inherit;
+  font-size: 12px;
+  color: var(--grigio);
+  background: var(--fondo);
+  border: 1px solid var(--linea);
+  border-radius: 999px;
+  padding: 5px 9px 5px 11px;
+  cursor: default;
+}
+
+.cardRange svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.total {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: clamp(8px, 2vh, 16px);
+}
+
+.totalNum {
+  font-size: clamp(26px, 5.4vh, 36px);
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.totalDelta {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--su);
+  background: rgba(17, 132, 91, 0.09);
+  border-radius: 999px;
+  padding: 3px 8px 3px 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.totalDelta svg {
+  width: 11px;
+  height: 11px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.totalVs {
+  font-size: 12px;
+  color: var(--tenue);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: clamp(10px, 2.2vh, 16px);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 550;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  padding: 5px 10px;
+  cursor: default;
+  transition:
+    color 0.25s,
+    background-color 0.25s,
+    border-color 0.25s;
+}
+
+.organic {
+  color: #fff;
+  background: var(--organic);
+}
+
+.paid {
+  color: #fff;
+  background: var(--paid);
+}
+
+.referral {
+  color: #303c83;
+  background: var(--referral);
+}
+
+.chipCheck {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chart {
+  position: relative;
+  height: clamp(104px, 30vh, 210px);
+  margin-top: clamp(10px, 2.4vh, 18px);
+}
+
+.chartGrid {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.chartGrid span {
+  display: block;
+  height: 1px;
+  background: var(--linea);
+}
+
+.chartGrid span:last-child {
+  background: rgba(13, 13, 18, 0.14);
+}
+
+.chartBars {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(4px, 1.2vw, 9px);
+  align-items: end;
+}
+
+.col {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  cursor: default;
+}
+
+.colTrack {
+  position: absolute;
+  inset: -6px -3px 0;
+  border-radius: 8px;
+  background: rgba(51, 70, 211, 0.06);
+  opacity: 0;
+}
+
+.colStack {
+  position: relative;
+  display: flex;
+  flex-direction: column-reverse;
+  width: 100%;
+}
+
+.seg {
+  display: block;
+  width: 100%;
+  flex-shrink: 0;
+  border-radius: 2px;
+}
+
+.seg+.seg {
+  margin-bottom: 2px;
+}
+
+.segTop {
+  border-radius: 5px 5px 2px 2px;
+}
+
+.segOrganic {
+  background: var(--organic);
+}
+
+.segPaid {
+  background: var(--paid);
+}
+
+.segReferral {
+  background: var(--referral);
+}
+
+.axis {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: clamp(4px, 1.2vw, 9px);
+  margin-top: 7px;
+  font-size: 11px;
+  color: var(--tenue);
+  font-variant-numeric: tabular-nums;
+}
+
+.axis span {
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .totalVs {
+    display: none;
+  }
+
+  .axis {
+    font-size: 11px;
+    gap: 3px;
+  }
+
+  .chartBars {
+    gap: 4px;
+  }
+}

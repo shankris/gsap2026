@@ -2434,5 +2434,32 @@
     "date": "2026-12-05",
     "golive": false,
     "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-197",
+    "slug": "timeline-01",
+    "name": "Timeline 01",
+    "description": "A cinematic fund timeline featuring milestone years, editorial typography, and a photographic journey through Madrid.",
+    "tech": "GSAP",
+    "star": 4,
+    "category": "Timelines",
+    "status": "ready",
+    "date": "2026-12-05",
+    "golive": false,
+    "ribbon": "WIP"
+  },
+
+  {
+    "id": "GSAP-198",
+    "slug": "chart-09-stack",
+    "name": "Stacked Bar Chart",
+    "description": "Twelve-week signup analytics chart with stacked channel bars, interactive legend, and contextual tooltips.",
+    "tech": ["React", "GSAP", "CSS"],
+    "star": false,
+    "category": "Charts",
+    "status": "ready",
+    "date": "2026-12-05",
+    "golive": false,
+    "ribbon": "WIP"
   }
 ]
