@@ -180,6 +180,8 @@ import Users04 from "./users-04/Demo";
 import Users05 from "./users-05/Demo";
 import Users06 from "./users-06/Demo";
 import Users07 from "./users-07/Demo";
+import Website01 from "./website-01/Demo";
+import Website02 from "./website-02/Demo";
 import WelcomeLoader from "./welcome-loader/Demo";
 import Widget01 from "./widget-01/Demo";
 import Widget02 from "./widget-02/Demo";
@@ -371,6 +373,8 @@ const demos = {
   "stepper-01": Stepper01,
   "telephone-01": Telephone01,
   "pinned-list-01": PinnedList01,
+  "website-01": Website01,
+  "website-02": Website02,
   "widget-04-booking": Widget04Booking,
   "widget-05-booking2": Widget05Booking2,
 };

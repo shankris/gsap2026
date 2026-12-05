@@ -1,0 +1,35 @@
+/* src/demos/website-01/components/RollingNumber.module.css */
+
+.number {
+  display: inline-flex;
+  align-items: baseline;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.digit {
+  display: inline-block;
+  position: relative;
+  height: 1em;
+  overflow: hidden;
+  line-height: 1;
+}
+
+.digitTrack {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+  will-change: transform;
+}
+
+.digitTrack>span {
+  display: block;
+  flex: 0 0 1em;
+  height: 1em;
+  line-height: 1;
+}
+
+.symbol {
+  display: inline-block;
+  line-height: 1;
+}

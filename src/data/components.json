@@ -2343,5 +2343,31 @@
     "date": "2026-12-04",
     "golive": false,
     "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-190",
+    "slug": "website-01",
+    "name": "Rolling Stats",
+    "description": "A scroll-driven statistics section with rolling digits, animated content, and interactive navigation.",
+    "tech": ["React", "GSAP", "ScrollTrigger", "CSS"],
+    "star": 1,
+    "category": "Website",
+    "status": "ready",
+    "date": "2026-12-04",
+    "golive": false,
+    "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-191",
+    "slug": "website-02",
+    "name": "Rolling Stats Counter",
+    "description": "A clean statistics counter layout featuring a large numerical display, supporting text, underline, and segmented navigation.",
+    "tech": ["React", "CSS"],
+    "star": false,
+    "category": "Website",
+    "status": "ready",
+    "date": "2026-12-04",
+    "golive": false,
+    "ribbon": "WIP"
   }
 ]
