@@ -20,6 +20,38 @@ export default function Demo() {
     const scrim = scrimRef.current;
     const dialog = dialogRef.current;
 
+    const input = dialog.querySelector(`.${styles.confirmInput}`);
+    const deleteButton = dialog.querySelector(`.${styles.delete}`);
+    const deleteFill = dialog.querySelector(`.${styles.deleteFill}`);
+
+    gsap.set(deleteFill, {
+      scaleX: 0,
+      transformOrigin: "left center",
+    });
+
+    const updateProgress = () => {
+      const value = input.value;
+      let matched = 0;
+
+      while (matched < value.length && matched < PROJECT.length && value[matched] === PROJECT[matched]) {
+        matched++;
+      }
+
+      const wrong = matched < value.length;
+      const progress = wrong ? (matched / PROJECT.length) * 0.6 : matched / PROJECT.length;
+
+      deleteButton.disabled = value !== PROJECT;
+
+      gsap.to(deleteFill, {
+        scaleX: progress,
+        duration: 0.35,
+        ease: "power2.out",
+        overwrite: true,
+      });
+    };
+
+    input.addEventListener("input", updateProgress);
+
     if (!panel || !button || !scrim || !dialog) return;
 
     let isAnimating = false;
@@ -185,12 +217,14 @@ export default function Demo() {
 
     return () => {
       button.removeEventListener("click", openDialog);
-
-      closeButtons.forEach((closeButton) => {
-        closeButton.removeEventListener("click", closeDialog);
-      });
-
+      closeButtons.forEach((closeButton) => closeButton.removeEventListener("click", closeDialog));
       scrim.removeEventListener("click", closeDialog);
+
+      // Remove the progress input listener
+      input.removeEventListener("input", updateProgress);
+
+      // Stop any ongoing progress animation
+      gsap.killTweensOf(deleteFill);
 
       gsap.killTweensOf([panel, dialog, scrim]);
     };
@@ -228,7 +262,7 @@ export default function Demo() {
               className={styles.panelTitle}
               id='dz-title'
             >
-              Danger zone
+              Delete Project
             </h2>
           </header>
 
@@ -372,6 +406,11 @@ export default function Demo() {
                 type='button'
                 disabled
               >
+                <span
+                  className={styles.deleteFill}
+                  aria-hidden='true'
+                />
+
                 <span className={styles.deleteLabel}>
                   <svg
                     className={styles.bin}

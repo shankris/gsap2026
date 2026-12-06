@@ -452,3 +452,24 @@
     padding: 18px;
   }
 }
+
+.delete {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.deleteFill {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(229, 72, 77, 0.2);
+  transform: scaleX(0);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.deleteLabel {
+  position: relative;
+  z-index: 1;
+}
