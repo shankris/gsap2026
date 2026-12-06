@@ -2461,5 +2461,15 @@
     "date": "2026-12-05",
     "golive": false,
     "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-199",
+    "slug": "dialog-01",
+    "name": "Delete Project Dialog",
+    "description": "A danger-zone project deletion dialog with a confirmation field, progressive delete button, and undo toast.",
+    "category": "Dialogs",
+    "status": "ready",
+    "date": "2026-12-06",
+    "lines": null
   }
 ]

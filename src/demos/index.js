@@ -67,6 +67,7 @@ import Command02 from "./command-02/Demo";
 import Counter01 from "./counter-01/Demo";
 import Context01 from "./context-01/Demo";
 import Context02 from "./context-02/Demo";
+import Dialog01 from "./dialog-01/Demo";
 import DarkMode01 from "./darkMode-01/Demo";
 import DarkMode02 from "./darkMode-02/Demo";
 import Dashboard01 from "./dashboard-01/Demo";
@@ -260,6 +261,7 @@ const demos = {
   "command-02": Command02,
   "context-01": Context01,
   "context-02": Context02,
+  "dialog-01": Dialog01,
   "counter-01": Counter01,
   "darkMode-01": DarkMode01,
   "darkMode-02": DarkMode02,
