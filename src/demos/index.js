@@ -23,6 +23,7 @@ import Button04Toggle from "./button-04-toggle/Demo";
 import Button05Icon from "./button-05-icon/Demo";
 import Button06Copy from "./button-06-copy/Demo";
 import Button07 from "./button-07/Demo";
+import Button08Like from "./button-08-like/Demo";
 import Calendar01 from "./calendar-01/Demo";
 import Calendar02 from "./calendar-02/Demo";
 import CardStack01 from "./card-stack-01/Demo";
@@ -228,6 +229,7 @@ const demos = {
   "button-05-icon": Button05Icon,
   "button-06-copy": Button06Copy,
   "button-07": Button07,
+  "button-08-like": Button08Like,
   "card-stack-01": CardStack01,
   "card-stack-02": CardStack02,
   "card-stack-03": CardStack03,

@@ -2541,7 +2541,7 @@
     "name": "Restaurant Booking",
     "description": "Restaurant booking navigation with an expandable reservation panel.",
     "tech": ["React", "CSS", "GSAP"],
-    "star": false,
+    "star": 3,
     "category": "Widget",
     "status": "ready",
     "date": "2026-12-06",
@@ -2554,11 +2554,24 @@
     "name": "Currency Converter",
     "description": "A currency converter with exchange rates, currency selection and animated amount transitions.",
     "tech": "GSAP",
-    "star": 3,
+    "star": 4,
     "category": "Miscellaneous",
     "status": "ready",
     "date": "2026-12-07",
     "golive": false,
     "ribbon": "WIP"
+  },
+  {
+    "id": "GSAP-207",
+    "slug": "button-08-like",
+    "name": "Like Button",
+    "description": "Animated like button with a heart burst and rolling count.",
+    "tech": ["React", "GSAP"],
+    "star": 3,
+    "category": "Buttons",
+    "status": "ready",
+    "date": "2026-12-07",
+    "golive": false,
+    "ribbon": ""
   }
 ]
