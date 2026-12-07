@@ -1,0 +1,250 @@
+/* src/demos/chart-10/Demo.module.css */
+
+.stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: #f5f5f2;
+  color: #0b0b0f;
+  font-family: system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(10px, 2.6vh, 18px);
+  padding: clamp(14px, 3.6vh, 22px) clamp(14px, 4vw, 22px) clamp(12px, 3vh, 18px);
+  border: 1px solid rgba(10, 10, 20, .07);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(10, 10, 20, .04), 0 18px 40px -18px rgba(10, 10, 20, .16);
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 640;
+  letter-spacing: -.01em;
+}
+
+.brand svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: #4f46e5;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.site {
+  color: #a1a1aa;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.segment {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 3px;
+  border-radius: 12px;
+  background: #f0f0f2;
+  box-shadow: inset 0 1px 1px rgba(10, 10, 20, .04);
+}
+
+
+.pill,
+.hover {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 0;
+  width: 10px;
+  border-radius: 9px;
+  pointer-events: none;
+}
+
+.pill {
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(10, 10, 20, .08),
+    0 3px 10px -2px rgba(10, 10, 20, .12),
+    0 0 0 .5px rgba(10, 10, 20, .05);
+}
+
+.hover {
+  background: rgba(255, 255, 255, .55);
+  opacity: 0;
+}
+
+.option {
+  position: relative;
+  z-index: 1;
+  height: clamp(30px, 8vh, 34px);
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #71717a;
+  font: inherit;
+  font-size: clamp(12.5px, 3.4vw, 13.5px);
+  font-weight: var(--weight, 500);
+  cursor: pointer;
+}
+
+
+.option:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 1px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.label {
+  color: #71717a;
+  font-size: 13px;
+}
+
+.statRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.number {
+  display: flex;
+  align-items: flex-end;
+  height: 1.16em;
+  overflow: hidden;
+  margin: 0;
+  font-size: clamp(32px, 9vh, 44px);
+  font-weight: 640;
+  letter-spacing: -.03em;
+  line-height: 1.16;
+  font-variant-numeric: tabular-nums;
+}
+
+.slot {
+  display: inline-block;
+  height: 1.16em;
+  overflow: hidden;
+}
+
+.slotColumn {
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.slotColumn span {
+  display: block;
+  height: 1.16em;
+  line-height: 1.16;
+}
+
+.sep {
+  display: inline-block;
+}
+
+.segment {
+  touch-action: manipulation;
+}
+
+.barFill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 4px 4px 2px 2px;
+  background: #e4e4e9;
+  transform: scaleY(1);
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.now .barFill {
+  background: #4f46e5;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 3px 7px 3px 5px;
+  border-radius: 999px;
+  background: rgba(79, 70, 229, .1);
+  color: #4f46e5;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.badge svg {
+  width: 12px;
+  height: 12px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.note {
+  color: #a1a1aa;
+  font-size: 12px;
+}
+
+.chart {
+  position: relative;
+  height: clamp(54px, 17vh, 96px);
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.grid span {
+  height: 1px;
+  background: repeating-linear-gradient(90deg, rgba(10, 10, 20, .07) 0 3px, transparent 3px 6px);
+}
+
+.bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(3px, 1.2vw, 6px);
+}
+
+.bar {
+  display: flex;
+  flex: 1;
+  height: 100%;
+  align-items: flex-end;
+}
+
+.axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: calc(clamp(10px, 2.6vh, 18px) * -.6);
+  color: #a1a1aa;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}

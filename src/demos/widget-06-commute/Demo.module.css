@@ -1,0 +1,325 @@
+/* src/demos/widget-06-commute/Demo.module.css */
+
+.stage {
+  --ink: #17181b;
+  --soft: rgba(23, 24, 27, 0.56);
+  --line: rgba(23, 24, 27, 0.12);
+  --accent: #0e7a5f;
+
+  min-height: 100vh;
+  background: #f5f5f2;
+  display: grid;
+  place-items: center;
+  padding: 8px 12px;
+  color: var(--ink);
+  font-family: "Mona Sans Variable", "Mona Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage * {
+  box-sizing: border-box;
+}
+
+.card {
+  width: min(344px, 100%);
+  padding: 16px 12px 13px;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line),
+    0 1px 2px rgba(23, 24, 27, 0.05),
+    0 24px 36px -24px rgba(23, 24, 27, 0.28);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 4px;
+}
+
+.what {
+  min-width: 0;
+}
+
+.title {
+  font-size: 17px;
+  line-height: 22px;
+  font-weight: 740;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin-top: 1px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 560;
+  color: var(--soft);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.when {
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--ink) 6%, #fff);
+}
+
+.pill {
+  position: absolute;
+  top: 3px;
+  bottom: 3px;
+  left: 3px;
+  width: calc(50% - 3px);
+  border-radius: 9px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(23, 24, 27, 0.16),
+    0 0 0 0.5px rgba(23, 24, 27, 0.06);
+}
+
+.option {
+  position: relative;
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 9px;
+  background: transparent;
+  border: 0;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--soft);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.active {
+  color: var(--ink);
+}
+
+.ways {
+  position: relative;
+  list-style: none;
+  margin-top: 12px;
+  padding: 0;
+  --row: 42px;
+}
+
+.highlight {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: var(--row);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 9%, #fff);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 30%, #fff);
+}
+
+.way {
+  position: relative;
+  display: grid;
+  grid-template-columns: 28px 40px minmax(0, 1fr) 56px;
+  align-items: center;
+  gap: 8px;
+  height: var(--row);
+  padding: 0 8px 0 7px;
+}
+
+.icon {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--ink) 6%, #fff);
+  color: var(--ink);
+}
+
+.icon svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.name {
+  font-size: 13.5px;
+  font-weight: 680;
+}
+
+.track {
+  position: relative;
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ink) 7%, #fff);
+  overflow: hidden;
+}
+
+.track i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--ink) 34%, #fff);
+}
+
+.minutes {
+  font-size: 12px;
+  font-weight: 580;
+  color: var(--soft);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.minutes b {
+  font-size: 15px;
+  font-weight: 740;
+  color: var(--ink);
+}
+
+.best .icon {
+  background: var(--accent);
+  color: #fff;
+}
+
+.best .track i {
+  background: var(--accent);
+}
+
+.best .minutes b {
+  color: color-mix(in srgb, var(--accent) 86%, var(--ink));
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 10px 6px 0;
+  border-top: 1px dashed rgba(23, 24, 27, 0.18);
+}
+
+.label {
+  flex: none;
+  font-size: 11px;
+  line-height: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--soft);
+}
+
+.fastest {
+  display: block;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 680;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 340px) {
+  .card {
+    padding: 14px 8px 12px;
+  }
+
+  .way {
+    grid-template-columns: 26px 36px minmax(0, 1fr) 52px;
+    gap: 6px;
+  }
+
+  .icon {
+    width: 26px;
+    height: 26px;
+  }
+
+  .option {
+    padding: 0 7px;
+    font-size: 11.5px;
+  }
+}
+
+@media (max-height: 340px) {
+  .card {
+    padding-top: 10px;
+    padding-bottom: 9px;
+  }
+
+  .ways {
+    margin-top: 8px;
+    --row: 36px;
+  }
+
+  .footer {
+    margin-top: 7px;
+    padding-top: 7px;
+  }
+}
+
+
+/* Interactive commute card */
+
+.pill {
+  will-change: transform;
+}
+
+.track i {
+  width: 0;
+  will-change: width;
+}
+
+.highlight {
+  z-index: 0;
+  will-change: transform;
+  transform-origin: center;
+}
+
+.way {
+  z-index: 1;
+}
+
+.best .icon {
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+.fastestClip {
+  display: block;
+  min-width: 0;
+  height: 18px;
+  line-height: 18px;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 680;
+  white-space: nowrap;
+}
+
+.fastest {
+  display: block;
+  overflow: hidden;
+  font-weight: inherit;
+  text-overflow: ellipsis;
+  will-change: transform, opacity;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .option,
+  .icon,
+  .track i,
+  .minutes b {
+    transition: none;
+  }
+}

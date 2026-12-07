@@ -1,0 +1,397 @@
+/* src/demos/mis-10-clinic/Demo.module.css */
+
+.stage {
+  --ink: #10201d;
+  --muted: #66766f;
+  --hint: #9aa7a2;
+  --line: #e4eae8;
+  --surface: #f5f8f7;
+  --teal: #0f766e;
+  --teal-dark: #0b5d57;
+  --teal-light: #e7f3f1;
+  --row: clamp(38px, 6.4vh, 50px);
+
+  min-height: 100vh;
+  background: #f5f5f2;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  color: var(--ink);
+  font-family: "Mona Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage * {
+  box-sizing: border-box;
+}
+
+.dash {
+  width: min(640px, 100%);
+  display: grid;
+  gap: clamp(10px, 2.2vh, 18px);
+  padding: clamp(14px, 2.8vh, 24px) clamp(14px, 3vw, 24px);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1px var(--line),
+    0 24px 48px -28px rgba(16, 32, 29, 0.22),
+    0 2px 6px rgba(16, 32, 29, 0.04);
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.hello {
+  min-width: 0;
+  display: grid;
+  gap: 2px;
+}
+
+.greeting {
+  font-size: clamp(12px, 1.9vh, 14px);
+  color: var(--muted);
+}
+
+.name {
+  font-size: clamp(19px, min(5vw, 4vh), 28px);
+  font-weight: 640;
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+.meta {
+  font-size: clamp(11px, 1.7vh, 13px);
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sep {
+  display: inline-block;
+  width: 12px;
+  height: 1px;
+  margin: 0 7px 3px;
+  background: var(--line);
+  vertical-align: middle;
+}
+
+.call {
+  flex: none;
+  height: clamp(36px, 5.6vh, 42px);
+  padding: 0 clamp(14px, 2.4vw, 18px);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #fff;
+  font: inherit;
+  font-size: clamp(12px, 1.9vh, 14px);
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 14px -8px rgba(15, 118, 110, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+.call svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.call:hover {
+  background: var(--teal-dark);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.stat {
+  display: grid;
+  gap: 3px;
+  padding: clamp(8px, 1.6vh, 12px) clamp(10px, 2vw, 14px);
+  border-radius: 12px;
+  background: var(--surface);
+}
+
+.statLabel,
+.nowLabel,
+.queueHead {
+  font-size: clamp(9.5px, 1.5vh, 11px);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.statLabel {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.statNum {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+  font-size: clamp(20px, min(5.4vw, 4.4vh), 30px);
+  font-weight: 620;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.statNum small {
+  font-size: 0.42em;
+  font-weight: 550;
+  color: var(--muted);
+}
+
+.now {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  height: calc(var(--row) + 16px);
+  min-height: 0;
+  padding: 0 14px;
+  border-radius: 14px;
+  background: var(--teal-light);
+  overflow: hidden;
+}
+
+.nowLabel {
+  color: var(--teal);
+  white-space: nowrap;
+}
+
+.current,
+.patient {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.avatar {
+  width: calc(var(--row) - 10px);
+  height: calc(var(--row) - 10px);
+  display: grid;
+  place-items: center;
+  flex: none;
+  border-radius: 50%;
+  background: var(--surface);
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--muted);
+  font-size: clamp(10px, 1.6vh, 12px);
+  font-weight: 650;
+  letter-spacing: 0.04em;
+}
+
+.currentAvatar {
+  background: #fff;
+  box-shadow: inset 0 0 0 1px rgba(15, 118, 110, 0.22);
+  color: var(--teal);
+}
+
+.patientText {
+  min-width: 0;
+  display: grid;
+  gap: 1px;
+}
+
+.patientText b {
+  font-size: clamp(12.5px, 1.95vh, 14.5px);
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.patientText span {
+  font-size: clamp(10.5px, 1.65vh, 12px);
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.current .patientText b {
+  font-size: clamp(13px, 2vh, 15px);
+}
+
+.current .patientText span {
+  font-size: clamp(11px, 1.7vh, 12.5px);
+}
+
+.timer {
+  color: var(--teal);
+  font-size: 13px;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+}
+
+.queue {
+  display: grid;
+  gap: 6px;
+}
+
+.queueHead {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 2px;
+}
+
+.queueCount {
+  color: var(--hint);
+}
+
+.queueList {
+  display: grid;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.patient {
+  position: relative;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-height: var(--row);
+  padding: 0 4px;
+}
+
+.patient:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 0;
+  height: 1px;
+  background: var(--line);
+}
+
+.eta,
+.next {
+  font-size: clamp(10.5px, 1.65vh, 12px);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.next {
+  color: var(--teal);
+  font-weight: 600;
+}
+
+@media (max-width: 460px) {
+
+  .meta .sep,
+  .room {
+    display: none;
+  }
+
+  .now {
+    grid-template-columns: minmax(0, 1fr) auto;
+    padding-top: 16px;
+    padding-bottom: 8px;
+  }
+
+  .nowLabel {
+    position: absolute;
+    margin-top: -28px;
+    margin-left: 0;
+    font-size: 8.5px;
+  }
+}
+
+
+/* Interactive clinic dashboard */
+
+.roll {
+  display: inline-flex;
+  flex: none;
+  height: 1em;
+  overflow: hidden;
+  line-height: 1;
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.digit {
+  display: block;
+  flex: 0 0 auto;
+  width: 0.64em;
+  height: 1em;
+  overflow: hidden;
+}
+
+.strip {
+  display: block;
+  width: 100%;
+  will-change: transform;
+}
+
+.strip span {
+  display: block;
+  width: 100%;
+  height: 1em;
+  line-height: 1em;
+  text-align: center;
+}
+
+.nowSlot {
+  position: relative;
+  height: 100%;
+  min-width: 0;
+}
+
+.nowSlot .current {
+  position: absolute;
+  inset: 0;
+}
+
+.queueList {
+  position: relative;
+  display: block;
+  list-style: none;
+  height: calc(var(--row) * var(--vis, 5));
+  overflow: hidden;
+}
+
+.queueRow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  height: var(--row);
+  min-height: 0;
+  padding: 0 4px;
+  will-change: transform;
+}
+
+.queueRow.isNext .eta,
+.isNext .eta {
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.busy {
+  background: var(--teal-dark);
+}
