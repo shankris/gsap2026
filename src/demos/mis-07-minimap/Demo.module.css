@@ -11,6 +11,15 @@
 }
 
 .reader {
+  --paper: #fbfaf7;
+  --edge: #e8e4dc;
+  --ink: #1f1c18;
+  --muted: #7a746b;
+  --word: #cfc9be;
+  --heading: #3a352e;
+  --accent: #d9542a;
+  --code: #f1eee8;
+
   position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr) 292px;
@@ -20,7 +29,7 @@
   border: 1px solid #e8e4dc;
   border-radius: 20px;
   background: #fbfaf7;
-  box-shadow: 0 1px 0 #ffffff inset, 0 30px 60px -36px rgba(60, 42, 20, .28), 0 8px 18px -12px rgba(60, 42, 20, .16);
+  box-shadow: 0 1px 0 #fff inset, 0 30px 60px -36px rgba(60, 42, 20, .28), 0 8px 18px -12px rgba(60, 42, 20, .16);
 }
 
 .now {
@@ -112,67 +121,26 @@
 .map {
   position: relative;
   height: 100%;
-  padding: 26px 0 26px 22px;
+  min-height: 0;
+  padding: 26px 0;
   user-select: none;
 }
 
 .mapFrame {
   position: absolute;
-  inset: 26px auto 26px 22px;
-  width: 96px;
+  top: 26px;
+  bottom: 26px;
+  left: 22px;
+  width: var(--map-width, 96px);
+  touch-action: none;
+  cursor: grab;
 }
 
-.miniature {
+.canvas {
   position: absolute;
   inset: 0;
-  width: 96px;
-  background: repeating-linear-gradient(to bottom,
-      transparent 0,
-      transparent 3px,
-      #cfc9be 3px,
-      #cfc9be 4px,
-      transparent 4px,
-      transparent 7px);
-  opacity: .8;
-}
-
-.miniSection {
-  position: absolute;
-  left: 0;
-  width: 70%;
-  height: 4px;
-  border-radius: 2px;
-  background: #3a352e;
-}
-
-.miniSection:nth-child(1) {
-  top: 1%;
-  width: 90%;
-}
-
-.miniSection:nth-child(2) {
-  top: 19%;
-  width: 72%;
-}
-
-.miniSection:nth-child(3) {
-  top: 37%;
-  width: 80%;
-}
-
-.miniSection:nth-child(4) {
-  top: 57%;
-  width: 65%;
-}
-
-.miniSection:nth-child(5) {
-  top: 75%;
-  width: 76%;
-}
-
-.miniSection:nth-child(6) {
-  top: 91%;
-  width: 84%;
+  display: block;
+  pointer-events: none;
 }
 
 .lens {
@@ -180,10 +148,12 @@
   top: 0;
   left: -6px;
   right: -6px;
-  height: 80px;
   border-radius: 6px;
   background: rgba(31, 28, 24, .055);
   box-shadow: inset 0 0 0 1px rgba(31, 28, 24, .16), 0 1px 2px rgba(31, 28, 24, .06);
+  cursor: grab;
+  outline: none;
+  touch-action: none;
 }
 
 .lens::before,
@@ -206,9 +176,21 @@
   right: 2px;
 }
 
+.lens:focus-visible {
+  box-shadow: inset 0 0 0 2px #d9542a;
+}
+
+.lensHeld {
+  cursor: grabbing;
+  background: rgba(31, 28, 24, .1);
+}
+
 .nav {
   position: absolute;
-  inset: 26px 0 26px 128px;
+  top: 26px;
+  bottom: 26px;
+  left: 128px;
+  right: 0;
 }
 
 .nav ol {
@@ -236,9 +218,11 @@
   text-align: left;
   white-space: nowrap;
   transform: translateY(-50%);
+  cursor: pointer;
+  transition: color .2s;
 }
 
-.nav li:first-child button {
+.nav button[aria-current="true"] {
   color: #d9542a;
   font-weight: 600;
 }
@@ -266,6 +250,74 @@
 .label5 {
   top: 91%;
 }
+
+.zone {
+  position: absolute;
+  left: -6px;
+  right: -6px;
+  top: 0;
+  height: 0;
+  border: 1px solid rgba(217, 84, 42, .7);
+  border-radius: 4px;
+  background: rgba(217, 84, 42, .08);
+  pointer-events: none;
+}
+
+.beam {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.beam path {
+  fill: none;
+  stroke: rgba(217, 84, 42, .35);
+  stroke-width: 1;
+}
+
+.peek {
+  position: absolute;
+  z-index: 5;
+  top: 12px;
+  left: auto;
+  right: 280px;
+  width: 220px;
+  padding: 10px;
+  overflow: hidden;
+  border: 1px solid #e8e4dc;
+  border-radius: 10px;
+  background: #fbfaf7;
+  box-shadow: 0 12px 32px rgba(40, 30, 20, .14);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(10px) scale(.96);
+  transition: opacity .18s, transform .2s, visibility .2s;
+}
+
+.peekVisible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0) scale(1);
+}
+
+.peek strong {
+  display: block;
+  margin-bottom: 8px;
+  color: #7a746b;
+  font: 11px Arial, sans-serif;
+}
+
+.peek canvas {
+  display: block;
+  max-width: 100%;
+  border-radius: 4px;
+}
+
+/* Mobile */
 
 @media (max-width: 720px) {
   .reader {
@@ -323,14 +375,12 @@
 
   .mapFrame {
     inset: 12px auto 12px 9px;
-    width: 28px;
+    width: var(--map-width, 28px);
   }
 
-  .miniature {
-    width: 28px;
-  }
-
-  .nav {
+  .nav,
+  .peek,
+  .beam {
     display: none;
   }
 }

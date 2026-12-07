@@ -12,6 +12,7 @@ import Accordion10Faq from "./accordion-10-faq/Demo";
 import Accordion11Faq from "./accordion-11-faq/Demo";
 import Accordion12Faq from "./accordion-12-faq/Demo";
 import Accordion13Image from "./accordion-13-image/Demo";
+import Accordion14 from "./accordion-14/Demo";
 import AddToCart01 from "./add-to-cart-01/Demo";
 import Atsu from "./atsu/Demo";
 import Background01 from "./background-01/Demo";
@@ -225,6 +226,7 @@ const demos = {
   "accordion-11-faq": Accordion11Faq,
   "accordion-12-faq": Accordion12Faq,
   "accordion-13-image": Accordion13Image,
+  "accordion-14": Accordion14,
   "add-to-cart-01": AddToCart01,
   atsu: Atsu,
   "background-01": Background01,

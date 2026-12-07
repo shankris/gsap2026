@@ -2664,5 +2664,18 @@
     "date": "2026-12-07",
     "golive": false,
     "ribbon": ""
+  },
+  {
+    "id": "GSAP-215",
+    "slug": "accordion-14",
+    "name": "The Pull-Apart Accordion",
+    "description": "An animated accordion where the card tears apart with fluid SVG shapes and spring physics.",
+    "tech": ["React", "GSAP", "SVG"],
+    "star": 1,
+    "category": "Accordion",
+    "status": "ready",
+    "date": "2026-12-07",
+    "golive": true,
+    "ribbon": ""
   }
 ]
