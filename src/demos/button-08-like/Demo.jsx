@@ -19,6 +19,9 @@ export default function Demo() {
   const countRef = useRef(null);
   const countValue = useRef(INITIAL_COUNT);
   const likedRef = useRef(false);
+  const burstPlayed = useRef(false);
+  const burstRef = useRef(null);
+  const burstHideRef = useRef(null);
 
   const formatCount = (value) => value.toLocaleString("en-GB");
 
@@ -32,6 +35,24 @@ export default function Demo() {
 
     gsap.killTweensOf([heartRef.current, fillRef.current, ringRef.current, ...raysRef.current, countRef.current]);
 
+    burstHideRef.current?.kill();
+
+    if (nextLiked) {
+      gsap.set(burstRef.current, { visibility: "visible" });
+      gsap.set(ringRef.current, {
+        attr: { r: 11 },
+        opacity: 1,
+        strokeWidth: 2.5,
+      });
+      gsap.set(raysRef.current, {
+        attr: { y2: -24 },
+        opacity: 1,
+      });
+
+      burstHideRef.current = gsap.delayedCall(0.65, () => {
+        gsap.set(burstRef.current, { visibility: "hidden" });
+      });
+    }
     if (reduced) {
       gsap.set(fillRef.current, { scale: nextLiked ? 1 : 0 });
       countValue.current = nextCount;
@@ -154,6 +175,7 @@ export default function Demo() {
           aria-hidden='true'
         >
           <svg
+            ref={burstRef}
             className={styles.burst}
             viewBox='-60 -60 120 120'
           >

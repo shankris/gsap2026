@@ -2573,5 +2573,31 @@
     "date": "2026-12-07",
     "golive": false,
     "ribbon": ""
+  },
+  {
+    "id": "GSAP-208",
+    "slug": "website-03-word",
+    "name": "The Word on the Reel",
+    "description": "A mechanical word reel with rotating words and spring-driven typography.",
+    "tech": ["React", "GSAP", "CSS"],
+    "star": false,
+    "category": "Website",
+    "status": "ready",
+    "date": "2026-12-07",
+    "golive": false,
+    "ribbon": ""
+  },
+  {
+    "id": "GSAP-209",
+    "slug": "calendar-03",
+    "name": "The Unfolding Calendar",
+    "description": "An interactive calendar with an unfolding month view, animated date selection, and draggable week navigation.",
+    "tech": ["React", "GSAP", "CSS"],
+    "star": false,
+    "category": "Calendar",
+    "status": "ready",
+    "date": "2026-12-07",
+    "golive": false,
+    "ribbon": ""
   }
 ]

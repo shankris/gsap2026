@@ -1,13 +1,24 @@
 /* src/demos/cards-13-loading/Demo.module.css */
 
 .stage {
+  --bone: #eeeef2;
+  --glint: #f9f9fb;
+  --ink: #17171b;
+  --muted: #7c7c86;
+  --line: #ececf1;
+
   min-height: 100vh;
   display: grid;
   place-items: center;
   padding: 32px 16px;
-  background: #fff;
-  color: #17171b;
-  font-family: system-ui, sans-serif;
+  background: #f5f5f2;
+  color: var(--ink);
+  font-family: "Hanken Grotesk Variable", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage * {
+  box-sizing: border-box;
 }
 
 .profile {
@@ -17,36 +28,60 @@
   width: min(360px, 100%);
 }
 
-/* Card */
-
 .card {
-  --glint-position: 0px;
-  --card-width: 360px;
   position: relative;
   width: 100%;
   overflow: hidden;
-  border: 1px solid #ececf1;
+  border: 1px solid var(--line);
   border-radius: 26px;
   background: #fff;
-  box-shadow: 0 1px 2px rgba(23, 23, 27, 0.04),
-    0 16px 40px -18px rgba(23, 23, 27, 0.18);
-}
-
-.loading {
-  /* Loading state marker */
+  box-shadow: 0 1px 2px rgba(23, 23, 27, .04), 0 16px 40px -18px rgba(23, 23, 27, .18);
 }
 
 .cover {
-  display: block;
   position: relative;
   height: 132px;
   overflow: hidden;
+  background: #dfe8e4;
 }
 
-.hills {
-  display: block;
-  width: 100%;
-  height: 100%;
+.cover-art {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  background: linear-gradient(145deg, #dce8e3, #b9cec5);
+}
+
+.hill {
+  position: absolute;
+  left: -10%;
+  width: 120%;
+  border-radius: 50% 50% 0 0;
+}
+
+.hill-back {
+  height: 100px;
+  bottom: -48px;
+  background: #a5bdb0;
+  transform: rotate(-5deg);
+}
+
+.hill-front {
+  height: 95px;
+  bottom: -64px;
+  background: #718f7e;
+  transform: rotate(7deg);
+}
+
+.sun {
+  position: absolute;
+  top: 22px;
+  right: 52px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #f4e8c9;
 }
 
 .body {
@@ -62,158 +97,180 @@
 
 .avatar {
   position: relative;
-  display: grid;
-  place-items: center;
-  flex: 0 0 80px;
   width: 80px;
   height: 80px;
   border: 4px solid #fff;
   border-radius: 50%;
-  background: #fff;
-  overflow: visible;
+  background: #d9e3dd;
+  z-index: 1;
 }
 
-.face {
+.avatar-inner {
   display: grid;
-  place-items: center;
   width: 100%;
   height: 100%;
+  place-items: center;
   border-radius: 50%;
-  background: linear-gradient(140deg, #ffb48f, #e0654c);
-  color: #fff;
-  font-size: 24px;
+  background: #d9e3dd;
+  color: #456555;
+  font-size: 22px;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  opacity: 1;
+  clip-path: circle(0% at 50% 50%);
 }
 
 .follow {
   position: relative;
+  width: 96px;
   height: 40px;
   margin-bottom: 4px;
-  padding: 0 20px;
   border: 0;
   border-radius: 999px;
-  background: #17171b;
+  background: #202c27;
   color: #fff;
   font: inherit;
-  font-size: 15px;
-  font-weight: 650;
+  font-size: 14px;
+  font-weight: 600;
   cursor: pointer;
 }
 
-/* Profile text */
+.follow-content {
+  display: block;
+  opacity: 0;
+  transform: translateY(6px);
+}
 
 .name {
+  position: relative;
   margin: 14px 0 0;
   font-size: 22px;
-  font-weight: 720;
-  letter-spacing: -0.02em;
-  line-height: 1.25;
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+.profile-name,
+.profile-role,
+.bio-line {
+  display: block;
+  opacity: 0;
 }
 
 .role {
-  margin: 2px 0 0;
-  color: #7c7c86;
+  position: relative;
+  margin: 7px 0 0;
+  color: var(--muted);
   font-size: 15px;
-  line-height: 1.4;
+  line-height: 1.3;
 }
 
 .bio {
+  position: relative;
   display: grid;
-  gap: 0;
-  margin: 14px 0 0;
-  font-size: 15px;
-  line-height: 1.5;
+  gap: 7px;
+  margin-top: 17px;
+  color: #55555e;
+  font-size: 14px;
+  line-height: 1.25;
 }
 
-.bio [data-bone] {
-  display: block;
-  width: fit-content;
+.bio p {
+  margin: 0;
 }
-
-/* Stats */
 
 .stats {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(3, 1fr);
   margin: 18px 0 0;
   padding-top: 16px;
-  border-top: 1px solid #ececf1;
+  border-top: 1px solid var(--line);
 }
 
 .stats div {
+  position: relative;
   display: flex;
-  flex-direction: column-reverse;
-  align-items: flex-start;
-  gap: 2px;
+  flex-direction: column;
+  gap: 5px;
 }
 
 .stats dt {
-  font-size: 13px;
-  color: #7c7c86;
+  color: var(--muted);
+  font-size: 12px;
 }
 
 .stats dd {
   margin: 0;
+  color: var(--ink);
   font-size: 19px;
-  font-weight: 720;
+  line-height: 1.2;
+  font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
 
-/* Skeleton veils */
-
-.card [data-bone] {
-  position: relative;
-}
-
-.card span[data-bone],
-.card dt[data-bone],
-.card dd[data-bone] {
-  display: inline-block;
-}
-
-.hidden {
-  color: transparent;
-}
-
-.veil {
+.bone {
   position: absolute;
-  inset: 0.2em 0;
-  border-radius: 7px;
-  background-color: #eeeef2;
-  background-image: linear-gradient(100deg,
-      #eeeef2 0%,
-      #eeeef2 42%,
-      #f9f9fb 50%,
-      #eeeef2 58%,
-      #eeeef2 100%);
-  background-repeat: no-repeat;
-  background-size: calc(var(--card-width) * 2) 100%;
-  background-position:
-    calc(var(--glint-position) - var(--bone-x) - var(--card-width)) 0;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  border-radius: 6px;
+  background: var(--bone);
   pointer-events: none;
 }
 
-.cover>.veil,
-.follow>.veil {
-  inset: -1px;
+.bone::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg,
+      transparent 42%,
+      var(--glint) 50%,
+      transparent 58%);
+  background-size: 360px 100%;
+  background-position-x: calc(var(--sweep, -380px) - var(--bone-x, 0px));
+  background-repeat: no-repeat;
 }
 
-.cover>.veil {
-  border-radius: 0;
-}
-
-.avatar>.veil {
-  inset: -4px;
-  border: 4px solid #fff;
-  border-radius: 50%;
-}
-
-.follow>.veil {
+.follow .bone {
   border-radius: 999px;
 }
 
-/* Load again */
+.name .bone {
+  width: 178px;
+  height: 25px;
+}
+
+.role .bone {
+  width: 154px;
+  height: 16px;
+}
+
+.bio .bone:nth-of-type(1) {
+  width: 100%;
+  height: 15px;
+}
+
+.bio .bone:nth-of-type(2) {
+  top: 22px;
+  width: 88%;
+  height: 15px;
+}
+
+.bio .bone:nth-of-type(3) {
+  top: 44px;
+  width: 43%;
+  height: 15px;
+}
+
+.stats div .bone:nth-of-type(1) {
+  width: 48px;
+  height: 13px;
+}
+
+.stats div .bone:nth-of-type(2) {
+  top: 18px;
+  width: 42px;
+  height: 20px;
+}
 
 .reload {
   display: inline-flex;
@@ -221,10 +278,10 @@
   gap: 8px;
   height: 44px;
   padding: 0 18px 0 14px;
-  border: 1px solid #ececf1;
+  border: 1px solid var(--line);
   border-radius: 999px;
   background: #fff;
-  color: #17171b;
+  color: var(--ink);
   font: inherit;
   font-size: 15px;
   font-weight: 600;
@@ -241,12 +298,43 @@
   stroke-linejoin: round;
 }
 
-.reload:hover {
-  background: #f4f4f7;
+.reload:focus-visible,
+.follow:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
-.follow:focus-visible,
-.reload:focus-visible {
-  outline: 2px solid #17171b;
-  outline-offset: 3px;
+@media (hover: hover) and (pointer: fine) {
+  .reload:hover {
+    background: #f4f4f7;
+  }
+
+  .follow:hover {
+    background: #34483e;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bone::after {
+    display: none;
+  }
+}
+
+.cover>.bone {
+  inset: 0;
+  border-radius: 0;
+}
+
+.avatar {
+  position: relative;
+}
+
+.avatar>.bone {
+  inset: 0;
+  border-radius: 50%;
+}
+
+.avatar-inner {
+  position: relative;
+  z-index: 1;
 }

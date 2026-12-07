@@ -26,6 +26,7 @@ import Button07 from "./button-07/Demo";
 import Button08Like from "./button-08-like/Demo";
 import Calendar01 from "./calendar-01/Demo";
 import Calendar02 from "./calendar-02/Demo";
+import Calendar03 from "./calendar-03/Demo";
 import CardStack01 from "./card-stack-01/Demo";
 import CardStack02 from "./card-stack-02/Demo";
 import CardStack03 from "./card-stack-03/Demo";
@@ -198,6 +199,7 @@ import Users06 from "./users-06/Demo";
 import Users07 from "./users-07/Demo";
 import Website01 from "./website-01/Demo";
 import Website02 from "./website-02/Demo";
+import Website03Word from "./website-03-word/Demo";
 import WelcomeLoader from "./welcome-loader/Demo";
 import Widget01 from "./widget-01/Demo";
 import Widget02 from "./widget-02/Demo";
@@ -389,6 +391,7 @@ const demos = {
   "mis-05-currency": Mis05Currency,
   "calendar-01": Calendar01,
   "calendar-02": Calendar02,
+  "calendar-03": Calendar03,
   "widget-02": Widget02,
   "drawer-01": Drawer01,
   "ripple-01": Ripple01,
@@ -407,6 +410,7 @@ const demos = {
   "pinned-list-01": PinnedList01,
   "website-01": Website01,
   "website-02": Website02,
+  "website-03-word": Website03Word,
   "widget-04-booking": Widget04Booking,
   "widget-05-booking2": Widget05Booking2,
 };

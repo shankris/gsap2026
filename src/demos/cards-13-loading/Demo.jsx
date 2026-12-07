@@ -1,6 +1,6 @@
-/* src/demos/cards-13-loading/Demo.jsx */
-
 "use client";
+
+// src/demos/cards-13-loading/Demo.jsx
 
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
@@ -17,228 +17,163 @@ export default function Demo() {
 
   useEffect(() => {
     const card = cardRef.current;
-    const reload = reloadRef.current;
-    if (!card || !reload) return;
+    if (!card) return;
 
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const $ = (selector) => card.querySelectorAll(selector);
+    let timeline;
 
-    const hills = [...card.querySelectorAll("[data-hill]")];
-    const face = card.querySelector(`.${styles.face}`);
-    const icon = reload.querySelector("svg");
-    const bones = [...card.querySelectorAll("[data-bone]")].map((el) => {
-      const veil = document.createElement("i");
-      veil.className = styles.veil;
-      veil.setAttribute("aria-hidden", "true");
-      el.append(veil);
+    const measureBones = () => {
+      const cardRect = card.getBoundingClientRect();
 
-      if (el.dataset.count) {
-        el.style.minWidth = `${el.getBoundingClientRect().width}px`;
-      }
-
-      return { el, veil, kind: el.dataset.bone || "text" };
-    });
-
-    const short = (value) => (value >= 1000 ? `${(value / 1000).toFixed(1)}k` : String(Math.round(value)));
-
-    const order = () =>
-      bones
-        .map((bone) => ({
-          bone,
-          rect: bone.el.getBoundingClientRect(),
-        }))
-        .sort((a, b) => Math.round(a.rect.top - b.rect.top) || a.rect.left - b.rect.left)
-        .map(({ bone }) => bone);
-
-    const measure = () => {
-      const rect = card.getBoundingClientRect();
-      card.style.setProperty("--card-width", `${rect.width}px`);
-
-      bones.forEach(({ veil }) => {
-        veil.style.setProperty("--bone-x", `${veil.getBoundingClientRect().left - rect.left}px`);
+      $(".bone").forEach((bone) => {
+        const rect = bone.getBoundingClientRect();
+        bone.style.setProperty("--bone-x", `${rect.left - cardRect.left}px`);
       });
     };
 
-    const glint = { progress: 0 };
+    const reset = () => {
+      timeline?.kill();
 
-    const sweep = gsap.to(glint, {
-      progress: 1,
-      duration: SWEEP,
-      ease: "none",
-      repeat: -1,
-      repeatDelay: 0.15,
-      onUpdate: () => {
-        card.style.setProperty("--glint-position", `${((glint.progress * 1.8 - 0.4) * card.offsetWidth).toFixed(1)}px`);
-      },
-    });
+      gsap.set(card, {
+        "--sweep": "-380px",
+        clearProps: "opacity",
+      });
 
-    if (reduced) sweep.pause();
+      gsap.set(".bone", { autoAlpha: 1 });
+      gsap.set($(".reveal"), {
+        autoAlpha: 0,
+        clearProps: "clipPath, y, scale",
+      });
 
-    let busy = true;
-    let revealTimer;
+      gsap.set($(".hill"), { y: 35 });
+      gsap.set(".avatar-inner", { clipPath: "circle(0% at 50% 50%)" });
+      gsap.set(".profile-name, .profile-role, .bio-line", {
+        clipPath: "inset(0 100% 0 0)",
+      });
 
-    function reveal() {
-      const timeline = gsap.timeline({
+      $(".stat-value").forEach((el) => {
+        el.textContent = "0";
+      });
+
+      card.setAttribute("aria-busy", "true");
+    };
+
+    const play = () => {
+      reset();
+      measureBones();
+
+      timeline = gsap.timeline({
+        defaults: { ease: "power2.out" },
         onComplete: () => {
-          sweep.pause();
-          busy = false;
           card.setAttribute("aria-busy", "false");
         },
       });
 
-      card.classList.remove(styles.loading);
-
-      order().forEach(({ el, veil, kind }, i) => {
-        const at = reduced ? 0 : i * STAGGER;
-
-        timeline.call(() => el.classList.remove(styles.hidden), null, at);
-
-        if (reduced) {
-          timeline.to(veil, { opacity: 0, duration: 0.25 }, 0);
-          if (el.dataset.count) {
-            el.firstChild.textContent = short(Number(el.dataset.count));
-          }
-          return;
-        }
-
-        if (kind === "avatar") {
-          timeline.to(veil, { opacity: 0, scale: 1.12, duration: WIPE * 0.7, ease: "power2.out" }, at);
-
-          timeline.fromTo(
-            face,
-            { clipPath: "circle(0% at 50% 50%)", scale: 0.82 },
-            {
-              clipPath: "circle(50% at 50% 50%)",
-              scale: 1,
-              duration: WIPE * 1.3,
-              ease: "power3.out",
-            },
-            at,
-          );
-          return;
-        }
-
-        timeline.to(
-          veil,
-          {
-            scaleX: 0,
-            transformOrigin: "100% 50%",
-            duration: kind === "cover" ? WIPE * 1.4 : WIPE,
-            ease: "power3.inOut",
-          },
-          at,
-        );
-
-        if (kind === "cover") {
-          timeline.fromTo(hills, { y: 34 }, { y: 0, duration: 1, ease: "power3.out", stagger: 0.09 }, at + 0.1);
-        } else if (kind === "text") {
-          timeline.fromTo(el, { y: 5 }, { y: 0, duration: WIPE, ease: "power3.out" }, at);
-        }
-
-        if (el.dataset.count) {
-          const counter = { value: 0 };
-
-          timeline.to(
-            counter,
-            {
-              value: Number(el.dataset.count),
-              duration: 0.9,
-              ease: "power3.out",
-              onUpdate: () => {
-                el.firstChild.textContent = short(counter.value);
-              },
-            },
-            at,
-          );
-        }
-      });
-    }
-
-    function unload() {
-      busy = true;
-      card.setAttribute("aria-busy", "true");
-      card.classList.add(styles.loading);
-
-      if (!reduced) sweep.restart();
-
-      const timeline = gsap.timeline({
-        onComplete: () => {
-          revealTimer = gsap.delayedCall(LOAD, reveal);
+      // One glint moves across all skeleton bones.
+      timeline.to(
+        card,
+        {
+          "--sweep": "380px",
+          duration: SWEEP,
+          ease: "none",
         },
-      });
+        0.25,
+      );
 
-      order().forEach(({ el, veil, kind }, i) => {
-        gsap.set(veil, {
-          scaleX: 0,
-          scaleY: 1,
-          opacity: 0,
-        });
+      // Remove the skeleton and reveal the profile from top to bottom.
+      timeline.to(
+        $(".bone"),
+        {
+          autoAlpha: 0,
+          duration: 0.25,
+          stagger: STAGGER,
+        },
+        LOAD,
+      );
+
+      timeline.to(
+        ".cover-art",
+        {
+          autoAlpha: 1,
+          duration: WIPE,
+        },
+        LOAD,
+      );
+
+      timeline.to(
+        $(".hill"),
+        {
+          y: 0,
+          duration: 0.75,
+          stagger: 0.08,
+          ease: "back.out(1.2)",
+        },
+        LOAD + 0.05,
+      );
+
+      timeline.to(
+        ".avatar-inner",
+        {
+          clipPath: "circle(75% at 50% 50%)",
+          duration: 0.65,
+          ease: "power3.out",
+        },
+        LOAD + 0.12,
+      );
+
+      timeline.to(
+        ".profile-name, .profile-role, .bio-line",
+        {
+          autoAlpha: 1,
+          clipPath: "inset(0 0% 0 0)",
+          duration: WIPE,
+          stagger: STAGGER,
+        },
+        LOAD + 0.2,
+      );
+
+      $(".stat-value").forEach((el, i) => {
+        const counter = { value: 0 };
+        const end = Number(el.dataset.value);
+
         timeline.to(
-          veil,
+          counter,
           {
-            scaleX: 1,
-            scale: 1,
-            opacity: 1,
-            transformOrigin: "0% 50%",
-            duration: reduced ? 0.2 : 0.32,
+            value: end,
+            duration: 0.8,
             ease: "power2.out",
+            onUpdate: () => {
+              const value = Math.round(counter.value);
+              el.textContent = value >= 1000 ? `${(value / 1000).toFixed(1)}k` : value.toLocaleString("en-US");
+            },
           },
-          reduced ? 0 : i * 0.025,
+          LOAD + 0.45 + i * STAGGER,
         );
-
-        if (kind === "text") {
-          timeline.call(() => el.classList.add(styles.hidden));
-        }
       });
-    }
 
-    const handleReload = () => {
-      if (busy) return;
-
-      if (!reduced) {
-        gsap.fromTo(
-          icon,
-          { rotation: 0 },
-          {
-            rotation: 360,
-            duration: 0.7,
-            ease: "power3.inOut",
-            transformOrigin: "50% 50%",
-          },
-        );
-      }
-
-      unload();
+      timeline.to(
+        ".follow-content",
+        {
+          autoAlpha: 1,
+          y: 0,
+          duration: 0.4,
+        },
+        LOAD + 0.55,
+      );
     };
 
-    const resizeObserver = new ResizeObserver(measure);
-    resizeObserver.observe(card);
+    const observer = new ResizeObserver(measureBones);
+    observer.observe(card);
 
-    measure();
+    play();
 
-    bones.forEach(({ el, kind }) => {
-      if (el.dataset.count) el.firstChild.textContent = "0";
-      if (kind === "text") el.classList.add(styles.hidden);
-    });
-
-    if (!reduced) {
-      gsap.from(card, {
-        y: 16,
-        opacity: 0,
-        duration: 0.6,
-        ease: "power3.out",
-        clearProps: "transform,opacity",
-      });
-    }
-
-    revealTimer = gsap.delayedCall(LOAD, reveal);
-    reload.addEventListener("click", handleReload);
+    const reload = () => play();
+    reloadRef.current?.addEventListener("click", reload);
 
     return () => {
-      reload.removeEventListener("click", handleReload);
-      resizeObserver.disconnect();
-      revealTimer?.kill();
-      sweep.kill();
-      gsap.killTweensOf([card, icon, ...hills, face, ...bones.map((b) => b.veil)]);
+      timeline?.kill();
+      observer.disconnect();
+      reloadRef.current?.removeEventListener("click", reload);
     };
   }, []);
 
@@ -247,102 +182,87 @@ export default function Demo() {
       <div className={styles.profile}>
         <article
           ref={cardRef}
-          className={`${styles.card} ${styles.loading}`}
-          aria-busy='true'
+          className={styles.card}
           aria-label='Profile'
+          aria-busy='true'
         >
-          <div
-            className={styles.cover}
-            data-bone='cover'
-          >
-            <svg
-              className={styles.hills}
-              viewBox='0 0 360 132'
-              preserveAspectRatio='none'
-              aria-hidden='true'
-            >
-              <rect
-                width='360'
-                height='132'
-                fill='#ffe3cf'
-              />
-              <path
-                data-hill
-                d='M0 70 C60 40 110 52 170 66 C230 80 290 44 360 58 V132 H0z'
-                fill='#ffc6a6'
-              />
-              <path
-                data-hill
-                d='M0 92 C70 70 130 84 190 92 C250 100 300 76 360 86 V132 H0z'
-                fill='#f59b7a'
-              />
-              <path
-                data-hill
-                d='M0 112 C80 96 150 106 220 112 C280 117 320 102 360 108 V132 H0z'
-                fill='#d9715a'
-              />
-            </svg>
+          <div className={styles.cover}>
+            <span className='bone' />
+            <div className='cover-art reveal'>
+              <div className='hill hill-back' />
+              <div className='hill hill-front' />
+              <div className='sun' />
+            </div>
           </div>
 
           <div className={styles.body}>
             <div className={styles.row}>
-              <span
-                className={styles.avatar}
-                data-bone='avatar'
-              >
-                <span className={styles.face}>EM</span>
-              </span>
+              <div className={styles.avatar}>
+                <span className='bone' />
+                <div className='avatar-inner reveal'>EM</div>
+              </div>
 
               <button
                 className={styles.follow}
                 type='button'
-                data-bone='button'
               >
-                <span>Follow</span>
+                <span className='follow-content reveal'>Follow</span>
+                <span className='bone' />
               </button>
             </div>
 
             <h2 className={styles.name}>
-              <span data-bone>Elena Marchetti</span>
+              <span className='profile-name reveal'>Elena Marchetti</span>
+              <span className='bone' />
             </h2>
 
             <p className={styles.role}>
-              <span data-bone>Illustrator in Bologna</span>
+              <span className='profile-role reveal'>Illustrator in Bologna</span>
+              <span className='bone' />
             </p>
 
-            <p className={styles.bio}>
-              <span data-bone>Draws maps of places that do not</span>
-              <span data-bone>exist yet. Ink, watercolour and far</span>
-              <span data-bone>too much tea.</span>
-            </p>
+            <div className={styles.bio}>
+              <p className='bio-line reveal'>Creating illustrations inspired by</p>
+              <p className='bio-line reveal'>everyday moments, nature and the</p>
+              <p className='bio-line reveal'>little things in life.</p>
+              <span className='bone' />
+              <span className='bone' />
+              <span className='bone' />
+            </div>
 
             <dl className={styles.stats}>
               <div>
-                <dt data-bone>Posts</dt>
+                <dt>Posts</dt>
                 <dd
-                  data-bone
-                  data-count='128'
+                  className='stat-value'
+                  data-value='128'
                 >
-                  128
+                  0
                 </dd>
+                <span className='bone' />
+                <span className='bone' />
               </div>
               <div>
-                <dt data-bone>Followers</dt>
+                <dt>Followers</dt>
                 <dd
-                  data-bone
-                  data-count='14200'
+                  className='stat-value'
+                  data-value='14200'
                 >
-                  14.2k
+                  0
                 </dd>
+                <span className='bone' />
+                <span className='bone' />
               </div>
               <div>
-                <dt data-bone>Following</dt>
+                <dt>Following</dt>
                 <dd
-                  data-bone
-                  data-count='311'
+                  className='stat-value'
+                  data-value='311'
                 >
-                  311
+                  0
                 </dd>
+                <span className='bone' />
+                <span className='bone' />
               </div>
             </dl>
           </div>
