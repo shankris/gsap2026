@@ -11,6 +11,7 @@ import Accordion09Faq from "./accordion-09-faq/Demo";
 import Accordion10Faq from "./accordion-10-faq/Demo";
 import Accordion11Faq from "./accordion-11-faq/Demo";
 import Accordion12Faq from "./accordion-12-faq/Demo";
+import Accordion13Image from "./accordion-13-image/Demo";
 import AddToCart01 from "./add-to-cart-01/Demo";
 import Atsu from "./atsu/Demo";
 import Background01 from "./background-01/Demo";
@@ -24,6 +25,7 @@ import Button05Icon from "./button-05-icon/Demo";
 import Button06Copy from "./button-06-copy/Demo";
 import Button07 from "./button-07/Demo";
 import Button08Like from "./button-08-like/Demo";
+import Button09Subscribe from "./button-09-subscribe/Demo";
 import Calendar01 from "./calendar-01/Demo";
 import Calendar02 from "./calendar-02/Demo";
 import Calendar03 from "./calendar-03/Demo";
@@ -63,6 +65,7 @@ import Chart06 from "./chart-06/Demo";
 import Chart07 from "./chart-07/Demo";
 import Chart08 from "./chart-08/Demo";
 import Chart09Stack from "./chart-09-stack/Demo";
+import Code01 from "./code-01/Demo";
 import Clock01World from "./clock-01-world/Demo";
 import Collapsible01 from "./collapsible-01/Demo";
 import Collapsible02 from "./collapsible-02/Demo";
@@ -92,6 +95,7 @@ import Filter01 from "./filter-01/Demo";
 import Filter02 from "./filter-02/Demo";
 import FlipAccordion01 from "./flip-accordion-01/Demo";
 import Flyout01 from "./flyout-01/Demo";
+import Flyout02 from "./flyout-02/Demo";
 import Gallery01 from "./gallery-01/Demo";
 import Graph01 from "./graph-01/Demo";
 import Graph02 from "./graph-02/Demo";
@@ -115,6 +119,7 @@ import List03Reorder from "./list-03-reorder/Demo";
 import MacosDock01 from "./macos-dock-01/Demo";
 import MacOSDock02 from "./macos-dock-02/Demo";
 import Mcq01 from "./mcq-01/Demo";
+import Minimap from "./mis-07-minimap/Demo";
 import Menu01 from "./menu-01/Demo";
 import Menu02 from "./menu-02/Demo";
 import Menu03 from "./menu-03/Demo";
@@ -219,6 +224,7 @@ const demos = {
   "accordion-10-faq": Accordion10Faq,
   "accordion-11-faq": Accordion11Faq,
   "accordion-12-faq": Accordion12Faq,
+  "accordion-13-image": Accordion13Image,
   "add-to-cart-01": AddToCart01,
   atsu: Atsu,
   "background-01": Background01,
@@ -232,6 +238,7 @@ const demos = {
   "button-06-copy": Button06Copy,
   "button-07": Button07,
   "button-08-like": Button08Like,
+  "button-09-subscribe": Button09Subscribe,
   "card-stack-01": CardStack01,
   "card-stack-02": CardStack02,
   "card-stack-03": CardStack03,
@@ -266,6 +273,7 @@ const demos = {
   "chart-07": Chart07,
   "chart-08": Chart08,
   "chart-09-stack": Chart09Stack,
+  "code-01": Code01,
   "checkbox-01": Checkbox01,
   "clock-01-world": Clock01World,
   "collapsible-01": Collapsible01,
@@ -294,6 +302,7 @@ const demos = {
   "filter-02": Filter02,
   "flip-accordion-01": FlipAccordion01,
   "flyout-01": Flyout01,
+  "flyout-02": Flyout02,
   "gallery-01": Gallery01,
   "graph-01": Graph01,
   "graph-02": Graph02,
@@ -325,6 +334,7 @@ const demos = {
   "mis-01-radar": Mis01Radar,
   "mis-05-invite": Mis05Invite,
   "mis-06-motion-grid": Mis06MotionGrid,
+  "mis-07-minimap": Minimap,
   "nav-01": Nav01,
   "nav-02": Nav02,
   "nav-03": Nav03,
