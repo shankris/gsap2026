@@ -15,6 +15,7 @@ import AddToCart01 from "./add-to-cart-01/Demo";
 import Atsu from "./atsu/Demo";
 import Background01 from "./background-01/Demo";
 import Background02 from "./background-02/Demo";
+import Book01 from "./book-01/Demo";
 import Button01 from "./button-01/Demo";
 import Button02 from "./button-02/Demo";
 import Button03Float from "./button-03-float/Demo";
@@ -40,6 +41,7 @@ import Cards09Flip from "./cards-09-flip/Demo";
 import Cards10 from "./cards-10/Demo";
 import Cards11Steps from "./cards-11-steps/Demo";
 import Cards12Faq from "./cards-12-faq/Demo";
+import Cards13Loading from "./cards-13-loading/Demo";
 import Cart01 from "./cart-01/Demo";
 import Carousel01 from "./carousel-01/Demo";
 import Carousel02 from "./carousel-02/Demo";
@@ -92,6 +94,7 @@ import Gallery01 from "./gallery-01/Demo";
 import Graph01 from "./graph-01/Demo";
 import Graph02 from "./graph-02/Demo";
 import Graph03 from "./graph-03/Demo";
+import Graph04 from "./graph-04/Demo";
 import Heatmap01 from "./heatmap-01/Demo";
 import Heatmap02 from "./heatmap-02/Demo";
 import Heatmap03 from "./heatmap-03/Demo";
@@ -113,11 +116,13 @@ import Mcq01 from "./mcq-01/Demo";
 import Menu01 from "./menu-01/Demo";
 import Menu02 from "./menu-02/Demo";
 import Menu03 from "./menu-03/Demo";
+import Menu04 from "./menu-04/Demo";
 import Mis01PixelTransition from "./mis-01-pixel-transition/Demo";
 import Mis01Radar from "./mis-01-radar/Demo";
 import Mis02Progress from "./mis-02-progress/Demo";
 import Mis03Sign from "./mis-03-sign/Demo";
 import Mis04Heart from "./mis-04-heart/Demo";
+import Mis05Currency from "./mis-05-currency/Demo";
 import Mis05Invite from "./mis-05-invite/Demo";
 import Mis06MotionGrid from "./mis-06-motion-grid/Demo";
 import Nav01 from "./nav-01/Demo";
@@ -157,6 +162,7 @@ import SplitScreen01 from "./split-screen-01/Demo";
 import Sort01 from "./sort-01/Demo";
 import Stepper01 from "./stepper-01/Demo";
 import Star01Github from "./star-01-github/Demo";
+import Status01Update from "./status-01-update/Demo";
 import Switch01 from "./switch-01/Demo";
 import Tab01 from "./tab-01/Demo";
 import Tab02 from "./tab-02/Demo";
@@ -164,6 +170,7 @@ import Tab03 from "./tab-03/Demo";
 import Tab04 from "./tab-04/Demo";
 import Tab05 from "./tab-05/Demo";
 import Table01 from "./table-01/Demo";
+import Table02Expand from "./table-02-expand/Demo";
 import Telephone01 from "./telephone-01/Demo";
 import Text01Scramble from "./text-01-scramble/Demo";
 import Textbox01 from "./textbox-01/Demo";
@@ -213,6 +220,7 @@ const demos = {
   atsu: Atsu,
   "background-01": Background01,
   "background-02": Background02,
+  "book-01": Book01,
   "button-01": Button01,
   "button-02": Button02,
   "button-03-float": Button03Float,
@@ -235,6 +243,7 @@ const demos = {
   "cards-10": Cards10,
   "cards-11-steps": Cards11Steps,
   "cards-12-faq": Cards12Faq,
+  "cards-13-loading": Cards13Loading,
   "carousel-01": Carousel01,
   "carousel-02": Carousel02,
   "carousel-03": Carousel03,
@@ -285,6 +294,7 @@ const demos = {
   "graph-01": Graph01,
   "graph-02": Graph02,
   "graph-03": Graph03,
+  "graph-04": Graph04,
   "heatmap-01": Heatmap01,
   "heatmap-02": Heatmap02,
   "heatmap-03": Heatmap03,
@@ -306,6 +316,7 @@ const demos = {
   "menu-01": Menu01,
   "menu-02": Menu02,
   "menu-03": Menu03,
+  "menu-04": Menu04,
   "mis-01-pixel-transition": Mis01PixelTransition,
   "mis-01-radar": Mis01Radar,
   "mis-05-invite": Mis05Invite,
@@ -351,6 +362,7 @@ const demos = {
   "tab-04": Tab04,
   "tab-05": Tab05,
   "table-01": Table01,
+  "table-02-expand": Table02Expand,
   "text-02-highlight": Text02Highlight,
   "text-03-split": Text03Split,
   "text-04-shimmer": Text04Shimmer,
@@ -372,6 +384,7 @@ const demos = {
   "text-01-scramble": Text01Scramble,
   "mis-03-sign": Mis03Sign,
   "mis-04-heart": Mis04Heart,
+  "mis-05-currency": Mis05Currency,
   "calendar-01": Calendar01,
   "calendar-02": Calendar02,
   "widget-02": Widget02,
@@ -387,6 +400,7 @@ const demos = {
   "cards-06": Cards06,
   "doc-01": Doc01,
   "stepper-01": Stepper01,
+  "status-01-update": Status01Update,
   "telephone-01": Telephone01,
   "pinned-list-01": PinnedList01,
   "website-01": Website01,

@@ -1,0 +1,180 @@
+/* src/demos/menu-04/Demo.module.css */
+
+.stage {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: hidden;
+  background: #f5f5f2;
+  color: #0b0b0b;
+  font-family: system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.button {
+  position: absolute;
+  top: clamp(18px, 3.2vw, 44px);
+  right: clamp(18px, 3.2vw, 44px);
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: 52px;
+  padding: 0 19px 0 23px;
+  border: 0;
+  border-radius: 999px;
+  background: #0b0b0b;
+  color: #fff;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: background-color 0.45s ease, color 0.45s ease;
+}
+
+.button.isOpen {
+  background: #fff;
+  color: #0b0b0b;
+}
+
+.words {
+  display: grid;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.openWord,
+.closeWord {
+  grid-area: 1 / 1;
+}
+
+.icon {
+  position: relative;
+  width: 22px;
+  height: 12px;
+  flex: none;
+}
+
+.line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+.line:first-child {
+  top: 0;
+}
+
+.line:last-child {
+  bottom: 0;
+}
+
+.menu {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 32px;
+  padding: calc(clamp(18px, 3.2vw, 44px) + 84px) clamp(18px, 3.2vw, 44px) clamp(18px, 3.2vw, 44px);
+  background: #0b0b0b;
+  color: #fff;
+  visibility: hidden;
+}
+
+.menu.visible {
+  visibility: visible;
+}
+
+.links {
+  align-self: center;
+  display: grid;
+  justify-items: start;
+  gap: 0.04em;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: clamp(50px, 9.4vw, 136px);
+  font-weight: 760;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2em;
+  color: inherit;
+  text-decoration: none;
+  transition: opacity 0.35s ease;
+}
+
+.pointing .link:not(.here) {
+  opacity: 0.3;
+}
+
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+
+.word {
+  display: block;
+}
+
+.arrow {
+  width: 0.4em;
+  height: 0.24em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 28px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.footer a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.25s ease;
+}
+
+.footer a:hover {
+  color: #fff;
+}
+
+@media (max-width: 640px) {
+  .button {
+    height: 48px;
+    padding: 0 17px 0 20px;
+  }
+
+  .links {
+    font-size: clamp(46px, 14.5vw, 90px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .button,
+  .link,
+  .footer a {
+    transition: none;
+  }
+}

@@ -1,0 +1,416 @@
+/* src/demos/table-01-expand/Demo.module.css */
+
+.stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px 12px;
+  background: #f5f5f2;
+  color: #141414;
+  font-family: system-ui, sans-serif;
+}
+
+.card {
+  width: min(560px, 100%);
+  padding: 16px 14px 10px;
+  border: 1px solid rgba(20, 20, 20, 0.08);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(20, 20, 20, .04),
+    0 18px 46px -20px rgba(20, 20, 20, .18);
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 4px 12px;
+}
+
+.cardMark {
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+  border-radius: 8px;
+  background: #141414;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex: none;
+}
+
+.brand {
+  font-size: 14px;
+  font-weight: 640;
+  letter-spacing: -0.01em;
+}
+
+.brand span {
+  color: #a3a3a8;
+  font-weight: 480;
+}
+
+.subtitle {
+  margin-top: 1px;
+  color: #6e6e73;
+  font-size: 12px;
+}
+
+.thead,
+.rowLine {
+  display: grid;
+  grid-template-columns: 62px 1.3fr 74px 72px 86px 22px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 8px;
+}
+
+.thead {
+  height: 28px;
+  border-bottom: 1px solid rgba(20, 20, 20, .08);
+  color: #a3a3a8;
+  font-size: 11px;
+  font-weight: 560;
+}
+
+.colNum,
+.total {
+  text-align: right;
+}
+
+.row {
+  position: relative;
+  border-bottom: 1px solid rgba(20, 20, 20, .08);
+}
+
+.row:last-child {
+  border-bottom: 0;
+}
+
+.rowLine {
+  position: relative;
+  width: 100%;
+  height: clamp(34px, 8.2vh, 42px);
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 12.5px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.rowLine:focus-visible {
+  outline: 2px solid #2e7d5b;
+  outline-offset: -2px;
+  border-radius: 10px;
+}
+
+.orderId {
+  font-weight: 600;
+}
+
+.customer {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.date {
+  color: #6e6e73;
+  white-space: nowrap;
+}
+
+.total {
+  font-weight: 560;
+}
+
+.tag {
+  justify-self: start;
+  display: inline-flex;
+  align-items: flex-start;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 580;
+  overflow: hidden;
+}
+
+.paid {
+  background: #f4efe4;
+  color: #8a6a24;
+}
+
+.shipped {
+  background: #e6f2ec;
+  color: #2e7d5b;
+}
+
+.chevron {
+  width: 16px;
+  height: 16px;
+  justify-self: end;
+  fill: none;
+  stroke: #6e6e73;
+  stroke-width: 2;
+  stroke-linecap: round;
+  transition: transform .25s ease;
+}
+
+.rotated {
+  transform: rotate(180deg);
+}
+
+.open {
+  background: #fafaf8;
+  border-radius: 10px;
+}
+
+/* Expanded details */
+
+.panel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 18px;
+  padding: 2px 10px 12px;
+}
+
+.items {
+  display: grid;
+  gap: 5px;
+  align-content: start;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 12px;
+}
+
+.itemPic {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border-radius: 7px;
+  background: #f6f6f4;
+}
+
+.itemPic svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #141414;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.itemName {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.itemQty {
+  color: #a3a3a8;
+}
+
+.itemPrice {
+  font-weight: 560;
+}
+
+.shipping {
+  display: flex;
+  justify-content: flex-end;
+  align-items: flex-start;
+}
+
+.shippingLabel {
+  color: #6e6e73;
+  font-size: 11px;
+  font-weight: 560;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.button,
+.solidButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 11px;
+  border: 1px solid rgba(20, 20, 20, .08);
+  border-radius: 8px;
+  background: #fff;
+  color: #141414;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 580;
+  cursor: pointer;
+}
+
+.solidButton {
+  border-color: #141414;
+  background: #141414;
+  color: #fff;
+}
+
+.solidButton svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.button:focus-visible,
+.solidButton:focus-visible {
+  outline: 2px solid #2e7d5b;
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .rowLine:hover {
+    background: #f6f6f4;
+    border-radius: 8px;
+  }
+
+  .button:hover {
+    filter: brightness(.96);
+  }
+
+  .solidButton:hover {
+    filter: brightness(1.08);
+  }
+}
+
+@media (max-width: 520px) {
+
+  .thead,
+  .rowLine {
+    grid-template-columns: 52px 1fr 64px 76px 18px;
+    gap: 6px;
+    padding: 0 6px;
+  }
+
+  .colDate {
+    display: none;
+  }
+
+  .rowLine {
+    font-size: 12px;
+  }
+
+  .panel {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 4px 8px 10px;
+  }
+}
+
+
+/* Expand / collapse */
+
+.details {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.32s ease;
+}
+
+.detailsExpanded {
+  grid-template-rows: 1fr;
+}
+
+.detailsInner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .details {
+    transition: none;
+  }
+
+  .chevron {
+    transition: none;
+  }
+}
+
+.lastName {
+  color: #92928e;
+  font-size: 11px;
+  font-weight: 550;
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+.shipLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: #777872;
+  font: inherit;
+  font-size: 11px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.shipLink svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.shipLink:hover {
+  color: #222;
+}
+
+.tag {
+  height: 20px;
+  overflow: hidden;
+}
+
+.tagRoll {
+  display: flex;
+  flex-direction: column;
+}
+
+.tagRoll span {
+  display: block;
+  flex: 0 0 20px;
+  height: 20px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.shipLink:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.shipLink:disabled:hover {
+  color: #777872;
+}

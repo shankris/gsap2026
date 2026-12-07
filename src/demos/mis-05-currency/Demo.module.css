@@ -1,0 +1,382 @@
+/* src/demos/mis-05-currency/Demo.module.css */
+
+.stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  background: #f5f5f2;
+  color: #0a0a0a;
+  font-family: "Mona Sans Variable", "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.stage * {
+  box-sizing: border-box;
+}
+
+.card {
+  width: min(380px, 100%);
+  padding: 16px;
+  border: 1px solid rgba(10, 10, 10, .07);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgba(10, 10, 10, .04),
+    0 18px 40px -18px rgba(10, 10, 10, .16);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding: 2px 4px 12px;
+}
+
+.title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+}
+
+.brand {
+  color: #a1a1aa;
+  font-size: 12px;
+  letter-spacing: .01em;
+}
+
+.rows {
+  position: relative;
+  display: grid;
+  gap: 6px;
+}
+
+.row {
+  min-height: 92px;
+  padding: 12px 14px 14px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  background: #f4f4f5;
+}
+
+.rowLabel {
+  display: block;
+  margin-bottom: 6px;
+  color: #71717a;
+  font-size: 12.5px;
+}
+
+.amount {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 46px;
+}
+
+.number {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: clamp(26px, 8.6vw, 32px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pill {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 9px 0 5px;
+  border: 1px solid rgba(10, 10, 10, .07);
+  border-radius: 999px;
+  background: #fff;
+  color: #0a0a0a;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(10, 10, 10, .06);
+}
+
+.pillSymbol {
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: rgba(59, 91, 253, .12);
+  color: #3b5bfd;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.pillCode {
+  min-width: 2.4em;
+}
+
+.pill svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #71717a;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.swap {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  margin: -20px 0 0 -20px;
+  padding: 0;
+  border: 4px solid #fff;
+  border-radius: 50%;
+  background: #efeff1;
+  color: #0a0a0a;
+  cursor: pointer;
+  box-shadow: 0 2px 6px -2px rgba(10, 10, 10, .14);
+}
+
+.swap svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 4px;
+  color: #71717a;
+  font-size: 12px;
+}
+
+.meta p {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.rate {
+  gap: 5px;
+  font-variant-numeric: tabular-nums;
+}
+
+.rate span {
+  color: #a1a1aa;
+}
+
+.rate strong {
+  color: #0a0a0a;
+  font-weight: 550;
+}
+
+.lock {
+  gap: 6px;
+  color: #a1a1aa;
+}
+
+.lock svg {
+  width: 14px;
+  height: 14px;
+  transform: rotate(-90deg);
+}
+
+.track,
+.ring {
+  fill: none;
+  stroke-width: 2;
+}
+
+.track {
+  stroke: rgba(10, 10, 10, .08);
+}
+
+.ring {
+  stroke: #3b5bfd;
+  stroke-linecap: round;
+  stroke-dasharray: 37.7;
+  stroke-dashoffset: 0;
+}
+
+.lock strong {
+  color: #71717a;
+  font-weight: 500;
+}
+
+.cta {
+  width: 100%;
+  height: 46px;
+  display: block;
+  border: 0;
+  border-radius: 14px;
+  background: #0a0a0a;
+  color: #fafafa;
+  font: inherit;
+  font-size: 14.5px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, .12),
+    0 6px 14px -8px rgba(10, 10, 10, .5);
+}
+
+@media (hover: hover) {
+  .pill:hover {
+    box-shadow: 0 2px 8px rgba(10, 10, 10, .1);
+  }
+
+  .swap:hover {
+    box-shadow: 0 6px 16px -4px rgba(10, 10, 10, .22);
+  }
+
+  .cta:hover {
+    background: #1f1f23;
+  }
+}
+
+@media (max-width: 420px) {
+  .card {
+    padding: 12px;
+    border-radius: 22px;
+  }
+
+  .header {
+    padding-bottom: 8px;
+  }
+
+  .row {
+    min-height: 82px;
+    padding: 10px 12px 12px;
+  }
+
+  .rowLabel {
+    margin-bottom: 4px;
+  }
+
+  .meta {
+    padding: 10px 2px;
+    font-size: 11.5px;
+  }
+
+  .cta {
+    height: 42px;
+  }
+}
+
+/* Currency converter interactions */
+
+.row {
+  position: relative;
+}
+
+.pillWrap {
+  position: relative;
+  flex: none;
+}
+
+.menu {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% + 7px);
+  right: 0;
+  width: 142px;
+  padding: 5px;
+  border: 1px solid rgba(10, 10, 10, .08);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(10, 10, 10, .14);
+}
+
+.menuOption {
+  width: 100%;
+  height: 38px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #0a0a0a;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.menuOption:hover:not(:disabled),
+.menuSelected {
+  background: #f4f4f5;
+}
+
+.menuOption:disabled {
+  opacity: .35;
+  cursor: not-allowed;
+}
+
+.menuOption .pillSymbol {
+  width: 24px;
+  height: 24px;
+}
+
+.check {
+  margin-left: auto;
+  color: #3b5bfd;
+}
+
+.numberInput {
+  width: 100%;
+  min-width: 0;
+  height: 46px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #0a0a0a;
+  font: inherit;
+  font-size: clamp(26px, 8.6vw, 32px);
+  font-weight: 600;
+  letter-spacing: -.025em;
+  font-variant-numeric: tabular-nums;
+}
+
+.number {
+  display: block;
+  flex: 1;
+  min-width: 0;
+}
+
+.numberRoll {
+  display: inline-flex;
+  font-variant-numeric: tabular-nums;
+}
+
+.swap:active,
+.cta:active {
+  transform: scale(.97);
+}
+
+@media (max-width: 420px) {
+  .numberInput {
+    font-size: clamp(26px, 8.6vw, 32px);
+  }
+}
