@@ -2990,5 +2990,18 @@
     "date": "2026-12-08",
     "golive": false,
     "ribbon": ""
+  },
+  {
+    "id": "GSAP-240",
+    "slug": "info-01-update",
+    "name": "Boarding Pass",
+    "description": "A detailed airline boarding pass with route, flight information, QR stub and interactive status.",
+    "tech": ["React", "CSS", "GSAP"],
+    "star": 2,
+    "category": "Info",
+    "status": "ready",
+    "date": "2026-12-08",
+    "golive": false,
+    "ribbon": ""
   }
 ]
