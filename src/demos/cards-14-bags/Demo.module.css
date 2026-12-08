@@ -1,0 +1,269 @@
+/* src/demos/cards-14-bags/Demo.module.css */
+
+.stage {
+  min-height: 100vh;
+  background: #f5f5f2;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  color: #17181b;
+  font-family: system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  width: min(312px, 100%);
+  display: grid;
+  gap: 11px;
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.what {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.what strong {
+  font-size: 15px;
+  line-height: 19px;
+  font-weight: 720;
+}
+
+.what span {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 580;
+  color: rgba(23, 24, 27, .58);
+}
+
+.pill {
+  flex: none;
+  height: 28px;
+  min-width: 96px;
+  padding: 6px 11px;
+  border-radius: 14px;
+  background: rgba(23, 24, 27, .06);
+  font-size: 12px;
+  font-weight: 700;
+  text-align: center;
+  transition: background .4s, color .4s;
+}
+
+.bags {
+  height: 64px;
+  padding: 0 8px 0 14px;
+  border-radius: 18px;
+  background: rgba(23, 24, 27, .045);
+  box-shadow: inset 0 0 0 1px rgba(23, 24, 27, .05);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.shelf {
+  height: 34px;
+  display: grid;
+  grid-template-columns: repeat(5, 24px);
+  gap: 5px;
+  align-items: end;
+  padding-bottom: 1px;
+  border-bottom: 1.5px solid rgba(23, 24, 27, .2);
+}
+
+.bag {
+  width: 24px;
+  height: 30px;
+  fill: none;
+  stroke: #17181b;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-origin: 50% 100%;
+}
+
+.step {
+  flex: none;
+  height: 36px;
+  display: grid;
+  grid-template-columns: 36px 30px 36px;
+  align-items: center;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(23, 24, 27, .14),
+    inset 0 0 0 1px rgba(23, 24, 27, .06);
+  transition: opacity .4s;
+}
+
+.step button {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  cursor: pointer;
+}
+
+.step button:disabled {
+  opacity: .3;
+  cursor: default;
+}
+
+.step svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: #17181b;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+
+.step span {
+  font-size: 15px;
+  font-weight: 740;
+  text-align: center;
+}
+
+.times {
+  position: relative;
+  height: 36px;
+  padding: 3px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-radius: 18px;
+  background: rgba(23, 24, 27, .06);
+  transition: opacity .4s;
+}
+
+.times button {
+  position: relative;
+  z-index: 1;
+  height: 30px;
+  border: 0;
+  border-radius: 15px;
+  background: transparent;
+  color: rgba(23, 24, 27, .58);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 680;
+  cursor: pointer;
+  transition: color .3s;
+}
+
+.times button[aria-checked="true"] {
+  color: #17181b;
+}
+
+.times button:disabled {
+  cursor: default;
+}
+
+.timePill {
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  bottom: 3px;
+  width: calc((100% - 6px) / 3);
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(23, 24, 27, .16),
+    0 0 0 .5px rgba(23, 24, 27, .06);
+  pointer-events: none;
+}
+
+.go {
+  position: relative;
+  height: 46px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 23px;
+  background: #17181b;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 720;
+  cursor: pointer;
+  transition: background .4s, color .4s, box-shadow .4s;
+}
+
+.go span {
+  position: relative;
+  z-index: 1;
+  display: block;
+  padding: 0 14px;
+}
+
+.progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: #b5532a;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.stored .pill {
+  background: rgba(181, 83, 42, .13);
+  color: #b5532a;
+}
+
+.stored .bag {
+  stroke: #b5532a;
+}
+
+.stored .step,
+.stored .times {
+  opacity: .5;
+}
+
+.stored .go {
+  background: #fff;
+  color: #b5532a;
+  box-shadow: inset 0 0 0 1.5px #b5532a;
+}
+
+.step button:focus-visible,
+.times button:focus-visible,
+.go:focus-visible {
+  outline: 2px solid #17181b;
+  outline-offset: 3px;
+}
+
+@media (hover: hover) {
+  .step button:not(:disabled):hover {
+    background: rgba(23, 24, 27, .06);
+  }
+
+  .times button:hover {
+    color: #17181b;
+  }
+}
+
+@media (max-width: 340px) {
+  .shelf {
+    grid-template-columns: repeat(5, 22px);
+    gap: 3px;
+  }
+
+  .bags {
+    padding: 0 6px 0 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pill, .step, .times, .times button, .go {
+    transition: none;
+  }
+}

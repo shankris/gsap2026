@@ -27,6 +27,8 @@ import Button06Copy from "./button-06-copy/Demo";
 import Button07 from "./button-07/Demo";
 import Button08Like from "./button-08-like/Demo";
 import Button09Subscribe from "./button-09-subscribe/Demo";
+import Button10Request from "./button-10-request/Demo";
+import Button11Pay from "./button-11-pay/Demo";
 import Calendar01 from "./calendar-01/Demo";
 import Calendar02 from "./calendar-02/Demo";
 import Calendar03 from "./calendar-03/Demo";
@@ -47,6 +49,9 @@ import Cards10 from "./cards-10/Demo";
 import Cards11Steps from "./cards-11-steps/Demo";
 import Cards12Faq from "./cards-12-faq/Demo";
 import Cards13Loading from "./cards-13-loading/Demo";
+import Cards14Bags from "./cards-14-bags/Demo";
+import Cards15Park from "./cards-15-park/Demo";
+import Cards16Parking from "./cards-16-parking/Demo";
 import Carousel01 from "./carousel-01/Demo";
 import Carousel02 from "./carousel-02/Demo";
 import Carousel03 from "./carousel-03/Demo";
@@ -111,6 +116,7 @@ import Heatmap03 from "./heatmap-03/Demo";
 import Hover01 from "./hover-01/Demo";
 import Hover02 from "./hover-02/Demo";
 import Icon01 from "./icon-01/Demo";
+import Invoice01 from "./invoice-01/Demo";
 import IosDock01 from "./ios-dock-01/Demo";
 import Landing01 from "./landing-01/Demo";
 import Landing02 from "./landing-02/Demo";
@@ -138,6 +144,7 @@ import Mis06MotionGrid from "./mis-06-motion-grid/Demo";
 import Mis08CardSwipe from "./mis-08-card-swipe/Demo";
 import Mis09Faq from "./mis-09-faq/Demo";
 import Mis10Clinic from "./mis-10-clinic/Demo";
+import Mis11Diet from "./mis-11-diet/Demo";
 import Nav01 from "./nav-01/Demo";
 import Nav02 from "./nav-02/Demo";
 import Nav03 from "./nav-03/Demo";
@@ -175,6 +182,7 @@ import SliderNocturne from "./slider-nocturne/Demo";
 import Sort01 from "./sort-01/Demo";
 import SplitScreen01 from "./split-screen-01/Demo";
 import Star01Github from "./star-01-github/Demo";
+import Star02 from "./star-02/Demo";
 import Status01Update from "./status-01-update/Demo";
 import Stepper01 from "./stepper-01/Demo";
 import Switch01 from "./switch-01/Demo";
@@ -251,6 +259,8 @@ const demos = {
   "button-07": Button07,
   "button-08-like": Button08Like,
   "button-09-subscribe": Button09Subscribe,
+  "button-10-request": Button10Request,
+  "button-11-pay": Button11Pay,
   "calendar-01": Calendar01,
   "calendar-02": Calendar02,
   "calendar-03": Calendar03,
@@ -271,6 +281,9 @@ const demos = {
   "cards-11-steps": Cards11Steps,
   "cards-12-faq": Cards12Faq,
   "cards-13-loading": Cards13Loading,
+  "cards-14-bags": Cards14Bags,
+  "cards-15-park": Cards15Park,
+  "cards-16-parking": Cards16Parking,
   "carousel-01": Carousel01,
   "carousel-02": Carousel02,
   "carousel-03": Carousel03,
@@ -335,6 +348,7 @@ const demos = {
   "hover-01": Hover01,
   "hover-02": Hover02,
   "icon-01": Icon01,
+  "invoice-01": Invoice01,
   "ios-dock-01": IosDock01,
   "landing-01": Landing01,
   "landing-02": Landing02,
@@ -362,6 +376,7 @@ const demos = {
   "mis-08-card-swipe": Mis08CardSwipe,
   "mis-09-faq": Mis09Faq,
   "mis-10-clinic": Mis10Clinic,
+  "mis-11-diet": Mis11Diet,
   "nav-01": Nav01,
   "nav-02": Nav02,
   "nav-03": Nav03,
@@ -399,6 +414,7 @@ const demos = {
   "sort-01": Sort01,
   "split-screen-01": SplitScreen01,
   "star-01-github": Star01Github,
+  "star-02": Star02,
   "status-01-update": Status01Update,
   "stepper-01": Stepper01,
   "switch-01": Switch01,
