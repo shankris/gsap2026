@@ -1,0 +1,256 @@
+/* src/demos/button-13-check/Demo.module.css */
+
+.stage {
+  min-height: 100vh;
+  background: #f5f5f2;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  color: #1d1b19;
+  font-family: system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.wrap {
+  display: grid;
+  justify-items: center;
+  gap: 1.05em;
+  padding: 1.6em 1em;
+}
+
+.pill {
+  position: relative;
+  width: 16em;
+  max-width: 94vw;
+  height: 3.75em;
+  padding: 0;
+  border: 0;
+  border-radius: 99em;
+  color: #fbf8f4;
+  background: none;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pill:focus-visible {
+  outline: 2px solid #c4643d;
+  outline-offset: 4px;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background: linear-gradient(180deg, #2b2825, #1d1b19 62%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .12) inset,
+    0 -1px 0 rgba(0, 0, 0, .35) inset,
+    0 2px 3px rgba(29, 27, 25, .12),
+    0 14px 26px -14px rgba(29, 27, 25, .55);
+  transition: transform .5s cubic-bezier(.34, 1.56, .64, 1);
+}
+
+.sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(60% 120% at 30% -20%, rgba(255, 255, 255, .16), transparent 60%);
+}
+
+.face,
+.scanFace {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55em;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility .25s;
+  pointer-events: none;
+}
+
+.face[data-active="true"],
+.scanFace[data-active="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+.icon {
+  width: 1.2em;
+  height: 1.2em;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.scanFace {
+  flex-direction: column;
+  gap: .1em;
+}
+
+.scanLabel {
+  color: #bcb4aa;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: .04em;
+}
+
+.reelWin {
+  position: relative;
+  width: 14em;
+  height: 2em;
+  overflow: hidden;
+}
+
+.reel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  height: 100%;
+  will-change: transform;
+}
+
+.day {
+  width: 2.3em;
+  flex: 0 0 2.3em;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  color: #f4eee7;
+  font-size: 10px;
+  line-height: 1.15;
+}
+
+.day span {
+  color: #a9a198;
+  font-size: 9px;
+}
+
+.day strong {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dayOut {
+  opacity: .3;
+}
+
+.dayFree {
+  color: #f0a17f;
+}
+
+.dayFree span {
+  color: #e9a17f;
+}
+
+.foundText,
+.heldText {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.foundText strong {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.foundText small,
+.heldText small {
+  color: #bcb4aa;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.book {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-left: 5px;
+  padding: 8px 11px;
+  border-radius: 99px;
+  background: #c4643d;
+  color: #fff8f2;
+  font-size: 11px;
+  font-weight: 650;
+}
+
+.book svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.heldIcon {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: #e9a17f;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.heldText strong {
+  font-size: 17px;
+  font-weight: 650;
+  letter-spacing: .02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.meta {
+  position: relative;
+  width: 22em;
+  max-width: 92vw;
+  min-height: 16px;
+  color: #8d877f;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+}
+
+.meta span {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .2s ease, visibility .2s;
+}
+
+.meta span[data-active="true"] {
+  opacity: 1;
+  visibility: visible;
+}
+
+@media (hover: hover) {
+  .pill:hover .bg {
+    transform: scale(1.025, 1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .bg,
+  .face,
+  .scanFace,
+  .meta span {
+    transition: none;
+  }
+}

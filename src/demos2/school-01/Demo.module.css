@@ -1,0 +1,272 @@
+/* src/demos2/school-01/Demo.module.css */
+
+.stage {
+  --here: #1f9d6b;
+  --late: #d98a0b;
+  --away: #d8452f;
+  min-height: 100vh;
+  background: #f5f5f2;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  color: #18191c;
+  font-family: system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.card {
+  display: grid;
+  gap: 12px;
+  width: min(352px, 100%);
+  padding: 16px 14px 10px;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: inset 0 0 0 1.5px rgba(24, 25, 28, .1),
+    0 30px 44px -30px rgba(24, 25, 28, .4);
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 0 4px;
+}
+
+.heading {
+  display: grid;
+  gap: 1px;
+  min-width: 0;
+}
+
+.heading strong {
+  font-size: 16px;
+  line-height: 20px;
+  font-weight: 740;
+  white-space: nowrap;
+}
+
+.heading span {
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 600;
+  color: rgba(24, 25, 28, .58);
+}
+
+.all {
+  flex: none;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: 15px;
+  background: #18191c;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2),
+    0 8px 12px -8px rgba(24, 25, 28, .7);
+}
+
+.summary {
+  display: grid;
+  gap: 7px;
+  padding: 0 4px;
+}
+
+.bar {
+  display: flex;
+  gap: 2px;
+  height: 10px;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.barPart {
+  display: block;
+  flex: 0 1 0%;
+  min-width: 0;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.here {
+  color: var(--here);
+}
+
+.late {
+  color: var(--late);
+}
+
+.away {
+  color: var(--away);
+}
+
+.bar .here {
+  background: var(--here);
+}
+
+.bar .late {
+  background: var(--late);
+}
+
+.bar .away {
+  background: var(--away);
+}
+
+.none {
+  flex-grow: 5;
+  background: repeating-linear-gradient(135deg,
+      rgba(24, 25, 28, .16) 0 3px,
+      rgba(24, 25, 28, .07) 3px 6px);
+}
+
+.counts {
+  display: flex;
+  gap: 12px;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 620;
+  color: rgba(24, 25, 28, .58);
+  white-space: nowrap;
+}
+
+.counts span {
+  display: flex;
+  gap: 4px;
+}
+
+.counts b {
+  font-weight: 780;
+}
+
+.toMark {
+  margin-left: auto;
+  color: #18191c;
+}
+
+.list {
+  display: grid;
+  border-top: 1.5px solid rgba(24, 25, 28, .1);
+  list-style: none;
+}
+
+.pupil {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 2px 0 4px;
+  border-bottom: 1.5px solid rgba(24, 25, 28, .1);
+}
+
+.pupil:last-child {
+  border-bottom: 0;
+}
+
+.pupil strong {
+  min-width: 0;
+  font-size: 13.5px;
+  font-weight: 680;
+  white-space: nowrap;
+}
+
+.segment {
+  position: relative;
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(3, 52px);
+  height: 28px;
+  padding: 2px;
+  border-radius: 14px;
+  background: rgba(24, 25, 28, .055);
+}
+
+.segment i {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 52px;
+  height: 24px;
+  border-radius: 12px;
+  background: var(--here);
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 4px 8px -5px currentColor;
+}
+
+.segment[data-state="late"] i {
+  background: var(--late);
+}
+
+.segment[data-state="away"] i {
+  background: var(--away);
+}
+
+.segment button {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  height: 24px;
+  border-radius: 12px;
+  color: #55565a;
+  font-size: 11.5px;
+  font-weight: 660;
+  background: transparent;
+  cursor: pointer;
+}
+
+.segment button[aria-checked="true"] {
+  color: #fff;
+  font-weight: 740;
+}
+
+.segment button:focus-visible,
+.all:focus-visible {
+  outline: 2px solid #18191c;
+  outline-offset: 2px;
+}
+
+.live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 350px) {
+  .card {
+    padding: 14px 10px 8px;
+  }
+
+  .segment {
+    grid-template-columns: repeat(3, 48px);
+  }
+
+  .segment i {
+    width: 48px;
+  }
+
+  .counts {
+    gap: 9px;
+  }
+}
+
+@media (max-height: 400px) {
+  .card {
+    gap: 10px;
+  }
+
+  .pupil {
+    height: 38px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segment i {
+    transition: none;
+  }
+}

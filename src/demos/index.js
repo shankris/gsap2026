@@ -1,4 +1,6 @@
 /* src/demos/index.js */
+import { demos2 } from "../demos2";
+
 import Accordion01 from "./accordion-01/Demo";
 import Accordion02 from "./accordion-02/Demo";
 import Accordion03 from "./accordion-03/Demo";
@@ -29,6 +31,8 @@ import Button08Like from "./button-08-like/Demo";
 import Button09Subscribe from "./button-09-subscribe/Demo";
 import Button10Request from "./button-10-request/Demo";
 import Button11Pay from "./button-11-pay/Demo";
+import Button12Rent from "./button-12-rent/Demo";
+import Button13Check from "./button-13-check/Demo";
 import Calendar01 from "./calendar-01/Demo";
 import Calendar02 from "./calendar-02/Demo";
 import Calendar03 from "./calendar-03/Demo";
@@ -163,12 +167,14 @@ import NumberRoll05 from "./number-roll-05/Demo";
 import Pagination01 from "./pagination-01/Demo";
 import Pagination02 from "./pagination-02/Demo";
 import PaperCraft from "./paper-craft/Demo";
+import Parking01 from "./parking-01/Demo";
 import PinnedList01 from "./pinned-list-01/Demo";
 import Popover01 from "./popover-01/Demo";
 import Popover02 from "./popover-02/Demo";
 import Popover03 from "./popover-03/Demo";
 import Preloader01 from "./preloader-01/Demo";
 import Preloader02 from "./preloader-02/Demo";
+import Recent01 from "./recent-01/Demo";
 import Ripple01 from "./ripple-01/Demo";
 import Scroll01 from "./scroll-01/Demo";
 import Showcase01 from "./showcase-01/Demo";
@@ -204,6 +210,7 @@ import Text07Split from "./text-07-split/Demo";
 import Text08Swap from "./text-08-swap/Demo";
 import Textbox01 from "./textbox-01/Demo";
 import Timeline01 from "./timeline-01/Demo";
+import Timer01Sleep from "./timer-01-sleep/Demo";
 import Toast01 from "./toast-01/Demo";
 import Toast02 from "./toast-02/Demo";
 import Toggle01 from "./toggle-01/Demo";
@@ -261,6 +268,8 @@ const demos = {
   "button-09-subscribe": Button09Subscribe,
   "button-10-request": Button10Request,
   "button-11-pay": Button11Pay,
+  "button-12-rent": Button12Rent,
+  "button-13-check": Button13Check,
   "calendar-01": Calendar01,
   "calendar-02": Calendar02,
   "calendar-03": Calendar03,
@@ -395,12 +404,14 @@ const demos = {
   "pagination-01": Pagination01,
   "pagination-02": Pagination02,
   "paper-craft": PaperCraft,
+  "parking-01": Parking01,
   "pinned-list-01": PinnedList01,
   "popover-01": Popover01,
   "popover-02": Popover02,
   "popover-03": Popover03,
   "preloader-01": Preloader01,
   "preloader-02": Preloader02,
+  "recent-01": Recent01,
   "ripple-01": Ripple01,
   "scroll-01": Scroll01,
   "showcase-01": Showcase01,
@@ -436,6 +447,7 @@ const demos = {
   "text-08-swap": Text08Swap,
   "textbox-01": Textbox01,
   "timeline-01": Timeline01,
+  "timer-01-sleep": Timer01Sleep,
   "toast-01": Toast01,
   "toast-02": Toast02,
   "toggle-01": Toggle01,
@@ -461,6 +473,7 @@ const demos = {
   "widget-07-price-drop": Widget07PriceDrop,
   "widget-08-trip": Widget08Trip,
   "widget-09-delete": Widget09Delete,
+  ...demos2,
 };
 
 export default demos;

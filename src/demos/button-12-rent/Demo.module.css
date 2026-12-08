@@ -1,0 +1,202 @@
+/* src/demos/button-12-rent/Demo.module.css */
+
+.stage {
+  min-height: 100vh;
+  background: #f5f5f2;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  color: #17181b;
+  font-family: system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.pr {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  width: min(292px, 100%);
+}
+
+.btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:focus-visible .body {
+  box-shadow: 0 0 0 3px #fff, 0 0 0 5px #17181b;
+}
+
+.body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+  padding: 0 16px 0 11px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: #17181b;
+  color: #fff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16),
+    0 1px 2px rgba(23, 24, 27, .2),
+    0 18px 26px -16px rgba(23, 24, 27, .55);
+  transition: background-color .45s ease, box-shadow .45s ease;
+}
+
+.isPaid .body {
+  background: #1c8f62;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .22),
+    0 1px 2px rgba(23, 24, 27, .2),
+    0 18px 26px -16px rgba(28, 143, 98, .8);
+}
+
+.plate {
+  position: relative;
+  flex: none;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .13);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .14);
+  transition: background-color .45s ease;
+}
+
+.isPaid .plate {
+  background: rgba(255, 255, 255, .22);
+}
+
+.key, .ok {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24px;
+  height: 24px;
+  margin: -12px 0 0 -12px;
+  overflow: visible;
+}
+
+.key circle, .key path, .ok path {
+  fill: none;
+  stroke: #fff;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.key circle, .key path {
+  stroke-width: 1.9;
+}
+
+.ok path {
+  stroke-width: 2.4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.text {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  gap: 1px;
+}
+
+.clip {
+  display: block;
+  min-width: 0;
+  height: 16px;
+  overflow: hidden;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.clip span {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.label, .amountClip {
+  height: 21px;
+  line-height: 21px;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.label {
+  font-weight: 720;
+}
+
+.sub {
+  color: rgba(255, 255, 255, .68);
+  font-size: 12px;
+  font-weight: 580;
+}
+
+.amount {
+  flex: none;
+  text-align: right;
+}
+
+.amountClip {
+  font-weight: 700;
+}
+
+.lineBox {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, .12);
+  opacity: 0;
+}
+
+.line {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.note {
+  max-width: 100%;
+  color: rgba(23, 24, 27, .58);
+  font-size: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 320px) {
+  .body {
+    gap: 9px;
+    padding: 0 12px 0 9px;
+  }
+
+  .label, .amountClip {
+    font-size: 15px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .body, .plate {
+    transition: none;
+  }
+}

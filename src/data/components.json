@@ -2912,5 +2912,83 @@
     "date": "2026-12-08",
     "golive": false,
     "ribbon": ""
+  },
+  {
+    "id": "GSAP-234",
+    "slug": "parking-01",
+    "name": "Parking Expiry Alert",
+    "description": "An interactive parking alert with an expiry countdown, time extensions and animated status changes.",
+    "tech": ["React", "CSS", "GSAP"],
+    "star": 2,
+    "category": "Widget",
+    "status": "ready",
+    "date": "2026-12-08",
+    "golive": false,
+    "ribbon": ""
+  },
+  {
+    "id": "GSAP-235",
+    "slug": "button-12-rent",
+    "name": "Pay Rent Button",
+    "description": "An animated rent payment button with a key-turn interaction and payment confirmation.",
+    "tech": ["React", "CSS", "GSAP"],
+    "star": 2,
+    "category": "Button",
+    "status": "ready",
+    "date": "2026-12-08",
+    "golive": false,
+    "ribbon": ""
+  },
+  {
+    "id": "GSAP-236",
+    "slug": "button-13-check",
+    "name": "Check Availability Button",
+    "description": "An animated hotel availability button with a date reel, room selection, and booking hold.",
+    "tech": ["React", "CSS", "GSAP"],
+    "star": 2,
+    "category": "Button",
+    "status": "ready",
+    "date": "2026-12-08",
+    "golive": false,
+    "ribbon": ""
+  },
+  {
+    "id": "GSAP-237",
+    "slug": "timer-01-sleep",
+    "name": "Sleep Schedule",
+    "description": "A circular 24-hour sleep planner with bedtime and wake-up controls.",
+    "tech": ["React", "CSS", "GSAP"],
+    "star": 3,
+    "category": "Widget",
+    "status": "ready",
+    "date": "2026-12-08",
+    "golive": false,
+    "ribbon": ""
+  },
+  {
+    "id": "GSAP-238",
+    "slug": "recent-01",
+    "name": "Recently Viewed",
+    "description": "A recently viewed colour strip with a paint palette.",
+    "tech": ["React", "CSS", "GSAP"],
+    "star": false,
+    "category": "Widget",
+    "status": "ready",
+    "date": "2026-12-08",
+    "golive": false,
+    "ribbon": ""
+  },
+  {
+    "id": "GSAP-239",
+    "slug": "school-01",
+    "name": "Class Attendance",
+    "description": "A class attendance dashboard with pupil status controls and a summary bar.",
+    "tech": ["React", "CSS", "GSAP"],
+    "star": 2,
+    "category": "Widget",
+    "status": "ready",
+    "date": "2026-12-08",
+    "golive": false,
+    "ribbon": ""
   }
 ]

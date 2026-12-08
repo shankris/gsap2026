@@ -1,0 +1,359 @@
+/* src/demos/parking-01/Demo.module.css */
+
+.stage {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 10px 14px;
+  background: #f5f5f2;
+  color: #15171c;
+  font-family: system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.frame {
+  position: relative;
+  width: min(352px, 100%);
+  height: 228px;
+  z-index: 1;
+}
+
+.kb {
+  position: absolute;
+  top: 78px;
+  left: 0;
+  right: 0;
+  width: 100%;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #fff, #fbfbfc);
+  box-shadow: 0 0 0 1px rgba(21, 23, 28, .08),
+    0 1px 0 #fff inset,
+    0 26px 44px -28px rgba(21, 23, 28, .42),
+    0 8px 16px -10px rgba(21, 23, 28, .16);
+  visibility: visible;
+}
+
+.head {
+  width: 100%;
+  height: 72px;
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) 18px;
+  align-items: center;
+  column-gap: 12px;
+  padding: 0 14px 0 13px;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dial {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8f5ed;
+}
+
+.ring {
+  position: absolute;
+  inset: 0;
+  width: 46px;
+  height: 46px;
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.track {
+  stroke: rgba(20, 160, 90, .17);
+}
+
+.arc {
+  stroke: #14a05a;
+  stroke-dasharray: 1;
+  stroke-dashoffset: .333;
+}
+
+.p {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #14a05a;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.copy {
+  display: grid;
+  min-width: 0;
+}
+
+.top {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: rgba(21, 23, 28, .38);
+  font-size: 11.5px;
+  line-height: 14px;
+  font-weight: 620;
+}
+
+.app {
+  color: rgba(21, 23, 28, .56);
+}
+
+.title {
+  margin-top: 2px;
+  overflow: hidden;
+  font-size: 15.5px;
+  line-height: 21px;
+  font-weight: 700;
+  letter-spacing: -.012em;
+  white-space: nowrap;
+}
+
+.number {
+  color: #14a05a;
+  font-variant-numeric: tabular-nums;
+}
+
+.sub {
+  margin-top: 1px;
+  overflow: hidden;
+  color: rgba(21, 23, 28, .56);
+  font-size: 12.5px;
+  line-height: 16px;
+  font-weight: 540;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.sub b {
+  color: #15171c;
+  font-weight: 640;
+}
+
+.chev {
+  width: 16px;
+  height: 16px;
+  justify-self: end;
+  fill: none;
+  stroke: rgba(21, 23, 28, .38);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.more {
+  height: 0;
+  overflow: hidden;
+}
+
+.inner {
+  padding: 2px 13px 12px;
+}
+
+/* Selection slider */
+.opts {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border-radius: 15px;
+  background: #f2f3f5;
+  box-shadow: inset 0 0 0 1px rgba(21, 23, 28, .08);
+}
+
+.opt {
+  height: 44px;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  row-gap: 1px;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: rgba(21, 23, 28, .56);
+  font: inherit;
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+}
+
+.opt span {
+  font-size: 13.5px;
+  line-height: 17px;
+  font-weight: 700;
+}
+
+.opt small {
+  color: rgba(21, 23, 28, .38);
+  font-size: 11.5px;
+  line-height: 14px;
+  font-weight: 560;
+}
+
+.opt.selected {
+  background: transparent;
+  box-shadow: none;
+  color: #15171c;
+}
+
+.go {
+  width: 100%;
+  height: 44px;
+  margin-top: 8px;
+  border: 0;
+  border-radius: 14px;
+  background: linear-gradient(180deg, #2a2d35, #15171c);
+  color: #fff;
+  font: 680 14px system-ui, sans-serif;
+  cursor: pointer;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .16),
+    0 12px 20px -14px rgba(21, 23, 28, .8);
+}
+
+.later {
+  display: block;
+  width: 100%;
+  height: 30px;
+  margin-top: 2px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: rgba(21, 23, 28, .56);
+  font: 620 12.5px system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.base {
+  position: absolute;
+  top: 4px;
+  bottom: 4px;
+  left: 4px;
+  width: calc((100% - 16px) / 3);
+  border-radius: 11px;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(21, 23, 28, .07),
+    0 6px 12px -8px rgba(21, 23, 28, .4);
+  pointer-events: none;
+}
+
+/* Header and card states */
+.kb {
+  top: 78px;
+  touch-action: pan-y;
+  will-change: transform;
+}
+
+.head {
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.title {
+  position: relative;
+  display: block;
+  height: 21px;
+  overflow: hidden;
+}
+
+.lineA,
+.lineB {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: block;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.lineB {
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+.number {
+  color: #14a05a;
+  font-variant-numeric: tabular-nums;
+}
+
+.dial {
+  transition: background .25s ease;
+}
+
+.arc {
+  stroke: #14a05a;
+  stroke-dasharray: 1;
+  stroke-dashoffset: .3333;
+  transition: stroke .25s ease;
+}
+
+.p,
+.tick {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: #14a05a;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tick {
+  opacity: 0;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.warn .dial {
+  background: #fbf1df;
+}
+
+.warn .arc,
+.warn .p {
+  stroke: #e3920e;
+}
+
+.warn .track {
+  stroke: rgba(227, 146, 14, .17);
+}
+
+.late .dial {
+  background: #fbe9e7;
+}
+
+.late .arc,
+.late .p {
+  stroke: #e0453a;
+}
+
+.late .track {
+  stroke: rgba(224, 69, 58, .17);
+}
+
+.isDone .dial {
+  background: #e8f5ed;
+}
+
+.isDone .arc,
+.isDone .tick {
+  stroke: #14a05a;
+}
+
+.say {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
